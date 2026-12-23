@@ -18,7 +18,7 @@
 
 Reviewed against P17–P19, P27/P28, P31/P32 and K03. Fixed seed rollback on fixture mismatch and added staging-area coverage to the masked secret scan. The clean local rerun used a cached package store and no existing node_modules or dist. Frozen install, dependency audit, `pnpm verify`, both targeted test suites and the staged diff check each exited 0. The full suite passed 29 tests with zero skips (25 security and four SQLite integration). Three CLI negative cases exited 1 with generic output. The staged-secret canary was rejected without logging its value.
 
-Both pinned action commits resolved on GitHub. Main reported no required status checks. Billing and Actions configuration reads returned HTTP 403. Hosted execution was skipped because the free allowance could not be verified. D064 records the gate. See the handoff for the remaining I02 sandbox and connection-boundary proof.
+[PR #2](https://github.com/zaid5098/Allvariants-/pull/2) carries the reviewed implementation and this evidence. Both pinned action commits resolved on GitHub. Main reported no required status checks. Billing and Actions configuration reads returned HTTP 403. Hosted execution was skipped because the free allowance could not be verified. D064 records the gate. See the handoff for the remaining I02 sandbox and connection-boundary proof.
 
 ## Historical restoration checkpoint
 
@@ -47,7 +47,7 @@ Both pinned action commits resolved on GitHub. Main reported no required status 
 
 | Milestone | Deferred item and action |
 |---|---|
-| I01 | Local verification recorded above. Founder review pending. Confirm free quota before any remote CI use. |
+| I01 | Local verification and review recorded above. Confirm free quota before any remote CI use. |
 | I02 | The direct namespace probe failed. Rootless Docker is reachable but the image cache is empty. Establish an approved fixture network and verify browser sandboxing, independent egress denial, and allowed fixture connections before browser execution. |
 | I07 | Select any hosted provider only after approval and evidence for adapter parity, isolated egress, private access, and cost limits. |
 | I08 | Recover the opportunity-validation inputs and source ledger when relying on their claims, or verify against documented sources directly. Confirm permission, outreach rules, and review gates before external activity. |

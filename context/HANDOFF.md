@@ -1,6 +1,6 @@
 # Allvariant — Current handoff V16
 
-**I00 ACCEPTED · I01 VERIFIED_AWAITING_REVIEW · Stop before I02**
+**I00 ACCEPTED · I01 local review passed · Stop before I02**
 
 Local branch `i01/scaffold` starts at merged main `dcce3da`. D063 records the runtime and storage decisions. See [I01 evidence](PROGRESS.md#i01-fixture-scaffold) for changed paths and checks. The root workspace, CLI, strict contracts, migration and disposable synthetic fixture passed local verification. The workflow is manual. GitHub denied access to Actions billing and settings, so the free allowance and hosted execution remain unverified. No persistent database, execution authority or paid catalog exists.
 

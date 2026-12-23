@@ -10,6 +10,7 @@ const cancel = new AbortController();
 for (const event of ["SIGINT", "SIGTERM"] as const)
 	process.on(event, () => cancel.abort());
 const now = Date.now();
+let pendingEvidence: string | undefined;
 async function run() {
 	const config = runnerConfig.safeParse(process.env);
 	if (
@@ -37,7 +38,9 @@ async function run() {
 	using db = new DatabaseSync(path);
 	const worker = metered(
 		db,
-		qemu,
+		qemu((record) => {
+			pendingEvidence = record;
+		}),
 		Number(config.data.GLOBAL_DAILY_BROWSER_SECONDS) * 1000,
 	);
 	const website = process.argv[2] === "--website-checks";
@@ -66,6 +69,7 @@ async function run() {
 	);
 }
 const result = await run().catch(() => "containment-failed");
+if (result === "verified" && pendingEvidence) console.log(pendingEvidence);
 console.log(
 	JSON.stringify({
 		mode: "fixture",

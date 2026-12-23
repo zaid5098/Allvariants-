@@ -68,7 +68,11 @@ test("ambiguity, transport and uncorroborated missing assets are inconclusive", 
 test("result must include fresh bounded observations and per-request evidence", () => {
 	const records = [
 		"LIVE GATE PASS",
-		...Array.from(statuses, ([path, code]) => `SERVED ${path} ${code}`),
+		"GET 8080 /gate",
+		...Array.from(statuses, ([path, code]) => [
+			`GET 8080 ${path}`,
+			`SERVED ${path} ${code}`,
+		]).flat(),
 		"GET 8080 /slow",
 		"GET 8080 /complete",
 		`WEBSITE ${JSON.stringify(data)}`,
@@ -153,4 +157,11 @@ test("website mode cannot inherit six-request authority or alter the fixture URL
 		fixtureScope.safeParse({ ...grant, url: "http://127.0.0.1:8080/purchase" })
 			.success,
 	).toBe(false);
+});
+
+test("unexpected visibility of an optional element does not produce a layout candidate", () => {
+	const changed = structuredClone(data);
+	changed.layout[0][2] = "covered";
+	changed.layout[1][2] = "covered";
+	expect(inspect(changed, statuses).layout[2]?.state).toBe("inconclusive");
 });

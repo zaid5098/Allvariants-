@@ -118,56 +118,58 @@ export function evidence(
 	return "verified";
 }
 
-export const qemu: Worker = async (scope, signal) => {
-	const website = scope.revision === "i03-v1";
-	const directory = `/tmp/av-preflight.${randomUUID().replaceAll("-", "")}`;
-	try {
-		const result = await boundedProcess(
-			"/bin/bash",
-			[
-				"scripts/preflight/check.sh",
-				website ? "website" : "fixture",
-				directory,
-			],
-			signal,
-		);
-		const outcome = evidence(result, website);
-		const report =
-			website && outcome === "verified"
-				? websiteReport(result.output)
-				: undefined;
-		if (website && outcome === "verified" && !report)
-			return "containment-failed";
-		if (outcome === "verified") {
-			const metrics = result.output
-				.split("\n")
-				.filter(
-					(line) =>
-						/^(?:[a-f0-9]{64} {2}(?:base\.cpio|init|rules|probe\.py|run\.sh|website\.html)|worker tasks \d+|peak bytes \d+|renderer \d+ uid=10001 seccomp=2 nnp=1 caps=0 separate user,pid,net)$/.test(
-							line,
-						) ||
-						/^\s*meta skuid 10001 ip daddr 127\.0\.0\.1 tcp dport 808[012] [a-z0-9 ()&|=]*counter packets \d+ bytes \d+ (drop|accept)$/.test(
-							line,
-						) ||
-						/^\s*meta skuid 10001 udp dport 53 counter packets \d+ bytes \d+ drop$/.test(
-							line,
-						),
-				);
-			console.log(
-				JSON.stringify({
-					isolation: metrics,
-					website: report,
-					runId: scope.id,
-					policyRevision: scope.revision,
-					browser: "Chromium Headless Shell 156.0.8078.79",
-				}),
+export const qemu =
+	(stage: (record: string) => void): Worker =>
+	async (scope, signal) => {
+		const website = scope.revision === "i03-v1";
+		const directory = `/tmp/av-preflight.${randomUUID().replaceAll("-", "")}`;
+		try {
+			const result = await boundedProcess(
+				"/bin/bash",
+				[
+					"scripts/preflight/check.sh",
+					website ? "website" : "fixture",
+					directory,
+				],
+				signal,
 			);
+			const outcome = evidence(result, website);
+			const report =
+				website && outcome === "verified"
+					? websiteReport(result.output)
+					: undefined;
+			if (website && outcome === "verified" && !report)
+				return "containment-failed";
+			if (outcome === "verified") {
+				const metrics = result.output
+					.split("\n")
+					.filter(
+						(line) =>
+							/^(?:[a-f0-9]{64} {2}(?:base\.cpio|init|rules|probe\.py|run\.sh|website\.html)|worker tasks \d+|peak bytes \d+|renderer \d+ uid=10001 seccomp=2 nnp=1 caps=0 separate user,pid,net)$/.test(
+								line,
+							) ||
+							/^\s*meta skuid 10001 ip daddr 127\.0\.0\.1 tcp dport 808[012] [a-z0-9 ()&|=]*counter packets \d+ bytes \d+ (drop|accept)$/.test(
+								line,
+							) ||
+							/^\s*meta skuid 10001 udp dport 53 counter packets \d+ bytes \d+ drop$/.test(
+								line,
+							),
+					);
+				stage(
+					JSON.stringify({
+						isolation: metrics,
+						website: report,
+						runId: scope.id,
+						policyRevision: scope.revision,
+						browser: "Chromium Headless Shell 156.0.8078.79",
+					}),
+				);
+			}
+			return outcome;
+		} finally {
+			rmSync(directory, { recursive: true, force: true });
 		}
-		return outcome;
-	} finally {
-		rmSync(directory, { recursive: true, force: true });
-	}
-};
+	};
 
 export function websiteReport(serial: string) {
 	const lines = serial.split("\n");
@@ -188,6 +190,10 @@ export function websiteReport(serial: string) {
 	try {
 		const data = observation.parse(JSON.parse(report.slice(8)));
 		const served = new Map<string, number>();
+		const requests = lines
+			.slice(gate + 1, completion)
+			.filter((line) => line.startsWith("GET 8080 "))
+			.map((line) => line.slice(9));
 		for (const line of lines.slice(gate + 1, completion)) {
 			const match = /^SERVED (\/[a-z-]+) (\d{3})$/.exec(line);
 			if (match?.[1] && match[2]) {
@@ -207,7 +213,8 @@ export function websiteReport(serial: string) {
 		if (
 			served.size !== included.length ||
 			!included.every((path) => served.has(path)) ||
-			!lines.slice(gate + 1, completion).includes("GET 8080 /slow")
+			requests.length !== included.length + 2 ||
+			![...included, "/slow", "/gate"].every((path) => requests.includes(path))
 		)
 			return undefined;
 		return inspect(data, served);

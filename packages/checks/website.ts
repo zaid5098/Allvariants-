@@ -98,12 +98,14 @@ export function inspect(
 			const state: State =
 				first !== repeat
 					? "inconclusive"
-					: first === "clear"
-						? "pass"
-						: first === "covered"
-							? "candidate"
-							: first === "hidden" && id === "hidden"
-								? "not-applicable"
+					: id === "hidden"
+						? first === "hidden"
+							? "not-applicable"
+							: "inconclusive"
+						: first === "clear"
+							? "pass"
+							: first === "covered"
+								? "candidate"
 								: "inconclusive";
 			return {
 				check: registry[2],

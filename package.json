@@ -12,12 +12,14 @@
 		"format:check": "biome format .",
 		"typecheck": "tsc --noEmit",
 		"build": "tsc -p tsconfig.build.json",
-		"test": "vitest run --dir tests",
+		"test": "vitest run --dir tests && python3 -IB tests/security/guest.py",
 		"test:integration": "vitest run tests/integration",
-		"test:security": "vitest run tests/security",
+		"test:security": "vitest run tests/security && python3 -IB tests/security/guest.py",
 		"scan": "node scripts/scan.mjs",
 		"fixture": "node --env-file=.env.example dist/apps/runner/cli.js",
-		"verify": "pnpm scan && pnpm lint && pnpm format:check && pnpm typecheck && pnpm build && pnpm test && pnpm fixture"
+		"verify": "pnpm scan && pnpm lint && pnpm format:check && pnpm typecheck && pnpm build && pnpm test && pnpm fixture",
+		"audit:fixture": "node --env-file=db/seeds/runner.env dist/apps/runner/fixture.js",
+		"verify:i02": "pnpm verify && pnpm audit:fixture"
 	},
 	"dependencies": {
 		"zod": "4.6.7"

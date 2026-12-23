@@ -184,3 +184,24 @@ Direct dependencies checked against npm metadata include Zod 4.6.7 (MIT), TypeSc
 Keep manual dispatch and the read-only token. The GitHub API confirmed both pinned action commits. It reported zero required checks for main, while billing and Actions permissions endpoints returned HTTP 403. A hosted run requires verified access to included minutes and workflow dispatch. Local verification is the I01 acceptance evidence available for this review.
 
 Fixture consistency is checked inside the seed transaction. Verification scans staged blobs as well as local files and reachable history. The scan detects selected credential patterns and private paths. Local SQLite and the synthetic catalog remain the only implemented persistence and catalog paths.
+
+## D065 — I02 infrastructure preflight, pending founder review, 2026-12-23
+
+Use the current Codex computer for ordinary development. For a fixed synthetic security probe, run a fresh Debian guest with QEMU software emulation, no NIC, an in-guest root supervisor and a dedicated unprivileged Chromium Headless Shell cgroup. This uses existing compute and public Debian packages without a new paid service. D034 and D036 still govern external execution. The [review and reproduction guide](../scripts/preflight/README.md) records alternatives and the [progress entry](PROGRESS.md#i02-infrastructure-review) records results.
+
+- Native namespace creation and rootless Docker on this host failed the earlier gate. The guest supplies a distinct kernel without changes to the host security policy. The default-drop firewall is outside Chromium's control. The VM has no uplink even if guest policy fails. Guest root owns the test instruments, so this topology is restricted to the fixed synthetic scenario.
+- Prefer the opt-in local probe over hosted execution for now. The GitHub I01 workflow is active, but free allowance, settings and available self-hosted runners could not be confirmed. D064 still applies. The VM requires neither a persistent runner nor an externally managed account.
+- Standard guest time exposed Chromium startup timeouts under software emulation. The selected configuration uses instruction-based virtual time with a separate 480-second host cutoff. Actual business budgets, expiry and cancellation deadlines must use trusted clocks outside the guest. Guest timings cannot establish customer latency, cost or capacity.
+- Review the fixture exception for guest loopback, the exact browser build, control-plane separation and limits before adopting this topology for I02. Revalidate after any kernel, browser, VM or policy change. Keep browser execution disabled in the application. External traffic requires a separately approved environment with independently observable destination enforcement and all relevant P27/P28 gates.
+
+## D066 — Approved QEMU topology and I02 implementation choices
+
+The founder approved D065 for synthetic development. Use its offline guest and direct Chromium Headless Shell launch. Recheck the live sandbox, cgroups, allowed request, worker firewall counters and listener controls before releasing the fixed GET. Verify cancellation, listener histories and resource events before accepting results. A previous run cannot authorize a new one. The host owns expiry, cancellation, billing-independent limits and the checkout lock. Guest root owns fixture enforcement. Only the kernel can permit the worker connection.
+
+Review defaults are one concurrent VM per checkout, one page, six permitted GETs including probes, one MiB aggregate loopback traffic, zero retries, zero monetary budget, 480 seconds per VM, 710 seconds including setup and a 720-second grant. A local SQLite ledger reserves against 3,600 host seconds per UTC start day and settles elapsed usage. A crash leaves the full reservation charged for that day. These are local development choices. No commercial allowance, external network or production credentials are involved.
+
+## D067 — I02 final security review
+
+Retain the D065/D066 fixture topology. Restrict guest serial devices to the supervisor and verify the worker cannot write them, the supervisor's firewall snapshot or cgroup membership. Compare the live policy with the loaded policy at the gate and at completion. Require positive allow and denial counters from the final report before accepting success.
+
+Bound host package preparation and preserve signal handling across repeated cancellation requests. Require owner-only local state and a regular single-link ledger. Reconcile late outcomes against the expiry and monotonic wall budget. The checkout, local OS user and guest kernel remain trusted. The daily ledger covers this checkout and attributes usage to the UTC start day. The fixture permits no external uplink. Keep production policy, external scope and real-site authorization at their existing review gates.

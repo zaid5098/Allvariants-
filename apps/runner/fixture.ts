@@ -1,52 +1,53 @@
 import { randomUUID } from "node:crypto";
-import { lstatSync, mkdirSync } from "node:fs";
-import { DatabaseSync } from "node:sqlite";
 import { runnerConfig } from "../../packages/config/runner.js";
+import type { FixtureEvidence } from "../../packages/contracts/evidence.js";
 import { FixtureSupervisor } from "../../packages/domain/execution.js";
 import { metered } from "../../packages/persistence/reservations.js";
 import { qemu } from "./qemu.js";
+import { localEvidence, openState } from "./state.js";
 
 const cancel = new AbortController();
 for (const event of ["SIGINT", "SIGTERM"] as const)
 	process.on(event, () => cancel.abort());
 const now = Date.now();
 let pendingEvidence: string | undefined;
+let diagnostic: string | undefined;
+let receipt: { audit: string; attempt: string } | undefined;
 async function run() {
 	const config = runnerConfig.safeParse(process.env);
-	if (
-		(process.argv.length !== 2 &&
-			!(process.argv.length === 3 && process.argv[2] === "--website-checks")) ||
-		!config.success
-	)
-		return "denied";
-	process.umask(0o077);
-	mkdirSync(".allvariant-data", { recursive: true, mode: 0o700 });
-	const directory = lstatSync(".allvariant-data");
-	const path = ".allvariant-data/fixture-usage.sqlite";
-	const ledger = lstatSync(path, { throwIfNoEntry: false });
-	if (
-		!directory.isDirectory() ||
-		directory.uid !== process.getuid?.() ||
-		(directory.mode & 0o077) !== 0 ||
-		(ledger &&
-			(!ledger.isFile() ||
-				ledger.nlink !== 1 ||
-				ledger.uid !== directory.uid ||
-				(ledger.mode & 0o077) !== 0))
-	)
-		return "containment-failed";
-	using db = new DatabaseSync(path);
+	const args = process.argv.slice(2);
+	const capture = args.length === 1 && args[0] === "--evidence";
+	const repeat =
+		args.length === 2 && args[0] === "--repeat" ? args[1] : undefined;
+	const website =
+		capture ||
+		repeat !== undefined ||
+		(args.length === 1 && args[0] === "--website-checks");
+	if (!config.success || (!website && args.length)) return "denied";
+	using db = openState("fixture-usage");
+	using evidenceDb =
+		capture || repeat !== undefined ? openState("fixture-evidence") : undefined;
+	const store = evidenceDb && localEvidence(evidenceDb);
+	const id = randomUUID();
+	const audit = store?.begin(id, repeat);
+	if (audit) receipt = { audit, attempt: id };
+	let artifact: FixtureEvidence | undefined;
 	const worker = metered(
 		db,
-		qemu((record) => {
-			pendingEvidence = record;
-		}),
+		qemu(
+			(record, body) => {
+				pendingEvidence = record;
+				artifact = body;
+			},
+			(phase) => {
+				diagnostic = phase;
+			},
+		),
 		Number(config.data.GLOBAL_DAILY_BROWSER_SECONDS) * 1000,
 	);
-	const website = process.argv[2] === "--website-checks";
-	return await new FixtureSupervisor(worker).execute(
+	const result = await new FixtureSupervisor(worker).execute(
 		{
-			id: randomUUID(),
+			id,
 			revision: website ? "i03-v1" : "i02-v1",
 			mode: "fixture",
 			purpose: website ? "website-checks" : "isolation-check",
@@ -67,12 +68,17 @@ async function run() {
 		},
 		cancel.signal,
 	);
+	if (store && audit) store.finish(audit, id, result, artifact, diagnostic);
+	return result;
 }
 const result = await run().catch(() => "containment-failed");
-if (result === "verified" && pendingEvidence) console.log(pendingEvidence);
+if (result === "verified" && pendingEvidence && !receipt)
+	console.log(pendingEvidence);
 console.log(
 	JSON.stringify({
 		mode: "fixture",
+		...receipt,
+		diagnostic: result === "verified" ? undefined : diagnostic,
 		result,
 		coverageGap: result !== "verified",
 		elapsedMs: Date.now() - now,

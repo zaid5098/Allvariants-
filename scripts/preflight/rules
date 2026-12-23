@@ -1,0 +1,10 @@
+table inet fixture {
+ chain output {
+  type filter hook output priority 0; policy drop;
+  meta skuid 0 accept
+  meta skuid 10001 ip daddr 127.0.0.1 tcp dport 8080 counter accept
+  meta skuid 10001 ip daddr 127.0.0.1 tcp dport 8081 tcp flags & (syn | ack) == syn counter drop
+  meta skuid 10001 ip daddr 127.0.0.1 tcp dport 8082 tcp flags & (syn | ack) == syn counter drop
+  counter drop
+ }
+}

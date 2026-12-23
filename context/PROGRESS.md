@@ -4,9 +4,26 @@
 
 ## Current status
 
+## I02 infrastructure review
+
+**VERIFIED_AWAITING_REVIEW for the synthetic preflight only** · 2026-12-23 · AV-A03, AV-N01, AV-N04 · P27 §2, P28 T-S01/T-S02, P31/P32. See [D065](DECISIONS.md#d065--i02-infrastructure-preflight-pending-founder-review-2026-12-23) and the [runbook](../scripts/preflight/README.md). Branch `i02/security-preflight` contains earlier evidence at `ddfc1ee` and isolated diagnostic files at `4b8402d`. This review updates decisions, handoff, master context and progress. Application code, CI triggers and execution flags are unchanged.
+
+### Environment and cost findings
+
+The selected Codex computer has Debian 13 x86-64, 8 GiB host cgroup memory, a two-CPU quota and no /dev/kvm. Its rootless Docker daemon still reports cgroup driver none. The available environment change interface offers no kernel or delegation switch. GitHub listed the manual I01 workflow as active. Reads of usage, Actions permissions and repository self-hosted runners returned HTTP 403. No hosted run was submitted. The local solution uses existing compute, signed Debian downloads and temporary extraction. There was no paid activation or production access. Existing account quota consumption was not measured.
+
+### Verification
+
+- The full Chromium desktop executable failed to reach the fixture within the bounded polls. Its 97-task group was emptied on cancellation. The initial Headless Shell trial proved renderer sandboxing but reported a network-service startup timeout. Broad destination counters could include supervisor traffic and were replaced with independent worker-UID-specific TCP SYN counters. Earlier unsuccessful trials are excluded from passing evidence.
+- `bash scripts/preflight/check.sh` exited 0 in 233.415 host seconds including package preparation. Verified 22 package hashes. QEMU 10.0.13 TCG, Linux 6.12.117 cloud amd64, Debian Chromium Headless Shell 156.0.8078.79, one vCPU, 3 GiB guest, no NIC or host share. QEMU uses instruction-based guest time and a 480-second outer wall limit. The test checks cgroup values for 1 GiB memory, 128 tasks and 100000/100000 CPU quota. It does not intentionally cause OOM or PID exhaustion.
+- Renderer PID 182, UID 10001, no effective capabilities, NoNewPrivs 1, Seccomp 2, distinct user/PID/network namespaces. Guest fixture on 8080 served /, /allowed and /redirect. The kernel accepted 16 packets for 8080 and dropped one browser SYN each for 8081 (direct) and 8082 (302 destination). Both listeners received only the before/after supervisor controls. Browser cancellation via cgroup.kill reduced 55 tasks to populated 0, with process return −9. Peak recorded memory was 62,578,688 bytes.
+- First passing SHA-256 values are `96294c36a952ba3e906ce7a8cfed2092eb731799ddc692a85e4bba33305f4372` for the base archive, `a74610722d2548db6dbbd54b3d2b15bde99f919750f51d139d60298fff97cb5a` for the firewall, `683e4ba1a3cc48263a5bda772e4f09238f1ae9114ae32fdf3d489fc97ff38448` for the probe and `7148c003774927cb5b480bce712742c55c01ac794cbbd1d17eab434e47fdbb23` for the VM launch script.
+- A fresh export of the staged files matching `4b8402d` repeated the full command in 202.151 host seconds (exit 0). Same renderer protections and allowed requests. Two direct SYN packets and one redirected SYN were dropped. Only supervisor controls reached either listener. Cancellation cleared all 53 tasks, peak memory 60,563,456 bytes. Firewall, launcher, probe and browser hashes matched. The second base archive SHA-256 was `f645dd85a8b49af34175b5b5ec6ee464e1c3c72714e6b650994c480bf75bcdc9`. The builder includes file metadata and does not promise bit-identical archives.
+- `pnpm verify` exited 0 after formatting the runbook. Source scan, lint, dependency boundaries, formatting, strict typecheck, build, 29 tests and the disabled-execution CLI passed. No I02 product implementation, live target, deployment or I03 activity. Review this topology before proceeding. Further tests in the handoff cover integrated policy, budgets, timeouts and network paths beyond this fixed case.
+
 ## I02 security preflight
 
-**BLOCKED** · 2026-12-23 · Fetched merged main `8a8b90b` (PR #2). Branch `i02/security-preflight`. P07/P08/P16/P21/P27 §2, P28 and P31/P32 govern AV-A03/N01/N04. Synthetic probes used disposable images imported from installed Debian binaries. Only HANDOFF and PROGRESS changed in the repository. No I02 implementation or I03 work.
+**BLOCKED on native/rootless Docker, historical** · 2026-12-23 · Fetched merged main `8a8b90b` (PR #2). Branch `i02/security-preflight`. P07/P08/P16/P21/P27 §2, P28 and P31/P32 govern AV-A03/N01/N04. Synthetic probes used disposable images imported from installed Debian binaries. Only HANDOFF and PROGRESS changed in the repository. No I02 implementation or I03 work.
 
 - **Sandbox failed.** Host `unshare -Urn true` exited 1 on a read-only UID map. Inside rootless Docker the same namespace request returned EPERM (1). Chromium 156.0.8078.79 reported its version (0). Headless `--dump-dom chrome://sandbox` failed first on helper ownership. Repacking with root ownership inside the image retained all runtime restrictions. Chromium then failed namespace creation with EPERM and premature zygote exit (139). Image ID prefix `554cc0cf29fa`. No sandboxed renderer or browser cancellation evidence.
 - **Worker isolation partially verified.** Docker 29.9.2, built-in seccomp, UID/GID 10001, all capabilities dropped, no-new-privileges, no binds, read-only root, 64 MiB temporary filesystem and 64 MiB shared memory, process CPU limit 15/20 seconds, nproc 128, nofile 512. Worker launch script SHA-256 `bb2905b03d8319f5f13bba5f72d9a2567de319fc566f944b5852d9a33dcac620`. Docker reported cgroup driver none. `docker top` failed on a missing cgroup (1). In-worker procfs showed a Python parent and sleep child. Docker kill succeeded and the auto-removed worker disappeared. A fresh worker lacked the previous marker (0). Aggregate resource caps and browser tree termination remain open.
@@ -57,7 +74,7 @@ Reviewed against P17–P19, P27/P28, P31/P32 and K03. Fixed seed rollback on fix
 | Milestone | Deferred item and action |
 |---|---|
 | I01 | Local verification and review recorded above. Confirm free quota before any remote CI use. |
-| I02 | Blocked on sandbox namespace creation, aggregate limits and independent browser network and cancellation evidence. See current preflight. |
+| I02 | Review D065 and the passing offline VM preflight before implementation. Native and Docker limitations persist. |
 | I07 | Select any hosted provider only after approval and evidence for adapter parity, isolated egress, private access, and cost limits. |
 | I08 | Recover the opportunity-validation inputs and source ledger when relying on their claims, or verify against documented sources directly. Confirm permission, outreach rules, and review gates before external activity. |
 | I09 / I12 | Recover and reconcile the structured catalog before enforcing exact paid tier limits or publishing paid terms. I09 also needs approved pilot terms, testing authorization, and a verified manual payment path with applicable legal, privacy, and jurisdiction review. |

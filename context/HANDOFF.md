@@ -1,22 +1,23 @@
 # Allvariant — Current handoff V16
 
-**I00 ACCEPTED · I01 merged · I02 preflight BLOCKED**
+**I00 ACCEPTED · I01 merged · I02 infrastructure preflight awaiting review**
 
-[PR #2](https://github.com/zaid5098/Allvariants-/pull/2) merged at `8a8b90b`. The authorized I02 preflight on `i02/security-preflight` stopped at the P32 security gate. Rootless Docker ran non-root disposable workers. Chromium failed to create its sandbox namespaces and Docker lacks cgroup enforcement. Browser cancellation and browser egress remain unverified. Execution stays disabled. See [preflight evidence](PROGRESS.md#i02-security-preflight) and D064 for the separate hosted CI limit.
+Branch `i02/security-preflight` starts at merged main `8a8b90b`. Commit `ddfc1ee` preserves the earlier native and rootless Docker failures. Commit `4b8402d` adds only the [offline guest diagnostic](../scripts/preflight/README.md). See [D065](DECISIONS.md#d065--i02-infrastructure-preflight-pending-founder-review-2026-12-23) and [verification results](PROGRESS.md#i02-infrastructure-review).
 
-Next review a dedicated disposable Linux VM on existing hardware, with an offline fixture network, supported unprivileged user namespaces, default seccomp and delegated cgroup v2 limits. Use a non-root Chromium worker with a separate supervisor. Enforce a default-deny firewall outside the worker and permit only the owned fixture endpoint. Validate a second controlled listener from an independent peer before and after the denial tests. Re-run the gates below before implementing I02.
+Run `bash scripts/preflight/check.sh` on this Codex computer. The disposable software-emulated Linux guest demonstrated non-root renderer sandboxing, cgroup limits, allowed fixture access, independent denial of direct and redirected TCP attempts, and process-tree cancellation. The passing runtime uses Chromium Headless Shell and instruction-based guest time. The host clock bounds the whole VM. Rootless Docker remains unsuitable here. D064 still gates hosted CI.
 
-## I02 readiness and evidence required
+**Stop for review.** Decide whether to approve this specific synthetic VM topology before starting I02. Product execution stays disabled. The fixture-only guest has a root supervisor with synthetic listeners and zero external interfaces. Production needs a separate control plane, an independently enforced egress layer and a new review on the intended runtime.
 
-- Prove a supported, patched Chromium runs as non-root with its browser sandbox enabled inside a separate ephemeral OS or container boundary. Keep host mounts, Docker socket, privileged credentials and internal services outside the worker. Bound its resources and prove cancellation kills the process tree.
-- Prove default-deny egress independently of Playwright. Permit only the owned fixture topology. Enforce approved origins, ports, DNS resolutions and actual connections at a firewall or proxy that the worker cannot bypass. Deny host services, metadata and unrelated networks. Cover redirects, subresources, WebSockets, background requests and service workers, or block unsupported paths.
-- Record the runner and network configuration digest plus connection evidence for a successful owned fixture and controlled denied destination and redirect cases. Test denied actions, expired scope, atomic concurrent budget reservations, timeouts and reconciliation. Keep execution disabled until containment is demonstrated. The current rootless Docker configuration failed preflight.
+## Remaining I02 work after approval
+
+- Reconfirm containment on the actual integrated runner and browser version. Keep Playwright sandboxing explicit. Enforce scope revisions, expiry, permitted actions, URL and redirect validation and unsupported protocol denial. Validate DNS changes, alternate paths, WebSockets, service workers and background traffic using only controlled fixtures.
+- Prove host-clock timeout and cancellation, no lingering workers, atomic shared budgets, concurrent reservations and reconciliation. Capture redacted configuration digests and independent enforcement evidence. See P28 T-A02/T-S01/T-S02 and the P32 I02 stop rule.
 
 ## Start here
 
 - The cloud Git checkout contains the 65 supplied Markdown documents in their specified locations, plus safe root configuration templates. P33 is registered as a supplemental founder administration proposal. D062 records its place in the roadmap.
 - Restoration commit `bec6f6f` is in [PR #1](https://github.com/zaid5098/Allvariants-/pull/1). The GitHub tree matched every committed path, file mode and blob ID.
-- The founder accepted I00. See [progress](PROGRESS.md#i00-preflight--accepted) for the evidence and [deferred blockers by milestone](PROGRESS.md#deferred-blockers-by-milestone). I02 is blocked at preflight. I03–I13 remain unstarted.
+- The founder accepted I00. See [progress](PROGRESS.md#i00-preflight--accepted) for the evidence and [deferred blockers by milestone](PROGRESS.md#deferred-blockers-by-milestone). I02 implementation awaits review. I03–I13 remain unstarted.
 - Load root AGENTS, this section, the applicable current decisions and one [task route](TASK_ROUTES.md). Open only the matching P31/P32 sections and linked domain contracts. Skip archived handoffs for current instructions.
 
 ## Product direction and constraints

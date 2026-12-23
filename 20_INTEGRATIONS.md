@@ -1,0 +1,53 @@
+# Allvariant — Integrations and provider selection (P20)
+
+**Checkpoint 07 | 2026-12-22 | Desk research and provisional selections.** All URLs in evidence ledger E40–E54 are official sources checked on this date. Limits and terms change; confirm account eligibility, geography, data processing and permitted use before activation. No accounts created, subscriptions ordered, APIs called or third-party code installed. Commercial-use clearance and runtime isolation are independent gates.
+
+## 1. Provider decision matrix
+
+| Capability | Initial choice | Hosted candidate / alternative | Decision condition |
+|---|---|---|---|
+| Browser execution | Local Node + official Playwright, fixture-only until P27/P28 pass | Isolated Linux runner; Cloudflare Browser Run conditional | Verified network isolation, required browser APIs, region, time/byte/request caps |
+| Web UI | React/Vite local | Cloudflare static assets / Pages with Worker API | Same-origin private delivery, no cache leakage |
+| API/control | Hono on Node | Hono Workers adapter | Runtime-specific tests, short requests, no long browser work inline |
+| Domain database | SQLite local | D1; Postgres via Supabase fallback | Atomic invariant and migration parity tests |
+| Artifact store | Restricted local filesystem | Private R2 standard storage | Access, retention/deletion, signed capability and data-processing review |
+| Dispatch | SQLite job table, local supervisor | DB outbox + Cron; optional Queues | Durable job authority and recovery, no mandatory queue before scale |
+| Identity | Loopback-only operator fixture | Supabase Auth preferred candidate | MFA for operator, verified JWT/session and live tenant membership, invite-only flow |
+| Email | Local rendered preview; manual prospect outreach | Resend transactional for authorized clients | Verified domain, account terms, delivery/suppression, privacy review |
+| Performance | Browser timing; optional local Lighthouse | Dedicated runner for compatible Lighthouse execution | Comparable profiles and budget; not a field-data substitute |
+| Accessibility | Optional axe-core | Same adapter | Review license, bounded diagnostic checks; no compliance guarantee |
+| AI | Disabled deterministic baseline | Provider-independent optional adapter P13 | Verified uplift, data-use rights and budget; no confidential data on unknown free tiers |
+| Git hosting/CI | Private GitHub repo candidate | Actions for development tests, not production browser fleet | CI terms, workflow permissions, minutes/billing, no public push |
+| Coding agents | Markdown/JSON export | GitHub issue adapter, MCP/API/CLI later | Demand and explicit repo/project authorization, read-first |
+
+Do not require all integrations to start. If a provider disappears, local fixture runs, report rendering and existing data exports remain functional. No silent fallback to insecure provider, extra spend or different testing conditions. Record adapter name/version and capabilities with each run.
+
+## 2. Browser provider investigation
+
+Cloudflare documents a modified Playwright package for Workers and CDP access from Node (E41/E42). It has feature differences from standard Playwright. Its price is attractive (E40), but docs alone do not prove enforcement of Allvariant's egress policy. Run a controlled compatibility matrix: context isolation, deterministic locators, viewport support, console/network events, screenshot, trace capability, cancellation, redirects, subresource and request/byte caps, service-worker disabling, navigation timeout, lifecycle cleanup, and network-level denial for restricted destinations including DNS changes. Verify actual egress geography and site allowlists; provider IP challenges are BLOCKED, never bypassed. Browser contexts are not a network security boundary. A provider lacking mandatory controls is ineligible for external audits; it can still be used in a restricted fixture environment where appropriate. No use of Quick Actions/custom arbitrary scripts as an escape hatch. Record missing capabilities and block dependent check profiles.
+
+Dedicated runner alternative: standard Playwright on an isolated Linux VM/container with a hardened network sandbox and explicit egress proxy, no private networks/metadata access or direct outbound connections from browser. The supervisor authenticates job traffic separately; no host mounts, no Docker socket, no platform credentials in browser process. VM/container pricing and region are not yet quoted, so budget only planning ranges (P21). Do not expose CDP or remote debugging ports. Use supported Chromium with sandbox enabled, process limits and patching. Prove isolation before public scans; do not treat a container alone as sufficient. Local user hardware unknown, so R1 capacity to be measured.
+
+## 3. Control plane providers, limits and trade-offs
+
+Cloudflare Workers free request/CPU allowances can be useful for early control-plane work, not long-running Chromium. D1 free includes 5M rows read/day, 100k written/day, 5 GB aggregate storage (E43); per-DB limits also apply. D1 supports atomic statement batches but rejects interactive transaction statements (E47). Use P17 conditional writes with tested parity; Postgres is fallback if semantics or workload make D1 inappropriate. R2 standard has 10 GB-month included; operations and storage beyond quota billed (E44). Do not enable public buckets. Queue free includes 10k operations/day and 24h retention (E45); DB ledger/outbox remains authoritative. Delayed jobs recover from DB, not queue retention. Workers paid starts at $5/mo with included quotas, verify per account before purchase (E46). Provider free services can change or end under terms (E48). No assumption of free SLA.
+
+Supabase Auth candidate: verify asymmetric JWT signatures via official SDK/JWKS and check issuer, audience, expiry, subject, session status where necessary; cached signatures alone do not revoke memberships. D1 membership remains authority if using Supabase Auth. Never use Supabase service role key in browser. If switching domain DB to Supabase Postgres, RLS and server-side authorization together, test service-role bypass and migrations. Free tier database 500 MB and low-activity pausing after seven days (E49/E50); paid plan currently advertised from $25/mo; do not depend on free paused projects for contracted delivery. Verify custom SMTP, MFA, invite and session behavior against real account. Avoid homemade password/identity system. No persistent real credentials in local fixture mode.
+
+Resend: free transactional quota 3,000/month, 100/day according to official pricing/free tier references (E51); verify current domain and overage terms. Use only approved service messages, no cold bulk outreach. Domain authentication, bounce handling, recipient preferences, dedup, redacted email content and link access required. Disable tracking where appropriate. If provider outage, persist outbox and alert operator; no duplicate notifications on ambiguous send result without reconciliation. Manual authorized delivery is fallback. GitHub Actions use only repository CI/deployment, not production service execution; check plan and ToS (E52). Vercel Hobby explicitly personal/non-commercial; exclude from commercial demos/service (E53). No loophole through multiple accounts or quota evasion.
+
+## 4. Adapter contracts and resource policy
+
+`Runner.capabilities()` returns supported modes/observations, isolation-verification status and configuration version. `execute(leasedSpec, signal)` returns typed attempts/usage and bounded evidence refs. `ArtifactStore.putStaged` validates media type/size/hash, returns opaque key; `getAuthorized` called only after control-plane access check. `IdentityVerifier.verify` maps validated token to principal, not tenant authority. `NotificationSender.send` accepts event key, approved template, verified recipient and redacted context, returns provider ref/status; retries use recorded key. `JobDispatcher.enqueue` transmits references only, no secrets or page payload. `Clock` and `Meter` injectable for deterministic tests. `AIProvider` future adapter only receives allowed, minimized structured data; no permission decisions or automatic code execution.
+
+Each adapter has timeout, resource cap, typed failure, health/readiness and contract tests. Exponential bounded backoff only for safe transient operations; no retry on denied/429 targets per P08 policy. Do not retry state-changing workflow unless explicitly approved idempotent/cleanup-safe. Provider circuit breaker stops new work, preserves partial results and alerts. Configured spend hard cap enforced by application reservations in addition to vendor billing alerts. Do not send target data to new third party without purpose/terms review. Secrets via service credentials scoped per environment; rotate and revoke, no broad CI token.
+
+## 5. Future developer integrations and open source
+
+Current value is portable verified issue packets for Codex, Claude Code, Cursor and other tools; no vendor-specific account connection needed. Preserve stable schema and evidence references, provenance and acceptance criteria. Later GitHub Issues requires least-privilege installation and customer-selected repo, explicit issue creation approval, deduplication and audit; read-only MCP/CLI/SDK first, no repo mutation or production deployment. Treat external content as untrusted input and guard against prompt injection. Any autonomous remediation requires separate scope and approval, isolated branch and independent retest. Optional specialized models and training datasets are research, not current external dependencies.
+
+Open-source due diligence: check exact dependency/version/license, transitive dependency notices, maintenance/security posture, runtime compatibility and whether redistribution is allowed. Cloudflare security audit skill and founder references remain learning inputs, not automatically installed or run against customers. P27 separately establishes Allvariant's own security review; customer codebase audits outside initial service.
+
+## 6. Pre-activation checklist
+
+Founder approves cost, account eligibility, terms/AUP/data handling (including target authorization and region), secrets and domain setup; small controlled provider spike passes capability/security and measured cost tests; no unresolved blocker; fallback and export tested; provider status, version, pricing date and limitations recorded. Free quota is a resource constraint, not a revenue model or guarantee. No commercial deployment until required P27/P28 tests and legal/service scope checks pass.

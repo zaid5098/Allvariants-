@@ -1,0 +1,168 @@
+# Allvariant — Decision Log
+
+**Version:** 1.1 | **Date:** 2026-12-22 | **Status:** Initial working register
+
+Accepted = direction explicitly supported by founder in discussion; Proposed = advisory choice/hypothesis requiring validation or confirmation at its decision gate. Deferred = out of current scope. Acceptance is not evidence of market demand or implementation. Historical proposals are preserved below to avoid silently treating illustrative examples as final commitments. New entries use stable IDs; supersede rather than erase material decisions. Dates indicate recording date, not necessarily the original discussion date.
+
+| ID | Status | Decision | Rationale / alternative | Revisit trigger |
+|---|---|---|---|---|
+| D001 | Accepted | Working name Allvariant; supersedes RevenueGuard | Founder selected Allvariant; minimize naming work; keep configurable | Before significant brand investment/public release; clearance needed |
+| D002 | Accepted | Cash-flow track: first paying US customer, then 4–5 recurring customers and $2K–$5K gross MRR | Protect time for learning and separate venture-scale startup; do not optimize for valuation now | Founder changes target or actual workload/economics invalidate it |
+| D003 | Accepted | Managed website reliability/QA as initial business | Demonstrable public-facing problems and reusable browser automation; not generic freelance development or a SaaS launch | B02–B04 reveal weak paid demand or unsafe demo feasibility |
+| D004 | Superseded by D019/D020 | Start with independent Shopify development/maintenance agencies; direct stores adjacent | Portfolio leverage and technical buyer; direct stores may be easier to close or more profitable | Compare actual agency alternatives, prospect access and sales outcomes |
+| D005 | Accepted | Prioritize prospect qualification, audit, verification and personalized demo engine before full operations/client platform | Founder explicitly prioritizes best possible demo for suitable prospects; avoid building full SaaS before sales | Evidence that minimal secure delivery requires an earlier component |
+| D006 | Accepted | Reusable core with per-account configuration; controlled managed-service scope | Avoid custom application for every prospect; support 4–5 accounts without consuming all founder time | Actual onboarding and maintenance hours show templates insufficient |
+| D007 | Accepted | Create organized context documents before development prompts | Founder explicitly asked for detailed context first; separate founder/engineering/runtime concerns | Founder authorizes implementation; relevant gates met |
+| D008 | Accepted | Product content, policies, pricing restrictions and docs included in lifecycle; verify against actual product | Founder requested complete commercialization, actual usage review and organized files | Each feature or provider change; before claims or policies published |
+| D009 | Proposed | First paid pilot: $199, seven days, one authorized storefront, three scoped journeys | Reduce initial trust barrier; alternative fixed-scope audit or different price | B05 price research and buyer response; define delivery/support and payment scope |
+| D010 | Proposed | Recurring prices: $499 direct; agency $749 or $999 examples, scope unresolved | Goal arithmetic; not validated competitor parity or demand; price examples varied in earlier discussion | B05 and K02 approve canonical plan catalog; record supersession |
+| D011 | Proposed | Local-first Node/TypeScript and Playwright; SQLite; React/Vite; cloud adapters later | Use existing Codex credits, open-source tools, portable execution; alternative managed monitoring or other stack | P16/P20/P21 compatibility, security, cost and operating evaluation |
+| D012 | Proposed | Deterministic checks first; AI optional, no paid deep research model required by default | Reliable evidence, predictable costs; AI-assisted summaries may help but not establish facts | Controlled evaluations demonstrate measurable benefit and safe processing |
+| D013 | Accepted boundary | Unsolicited public checks only where permitted, low-impact and read-only; separate authorization for interactive/recurring workflows | Respect scope, minimize disruption and avoid fabricated claims | New capability requires P27 review and appropriate authorization; not relaxed by sales pressure |
+| D014 | Proposed | Manual personalized outreach, private links and human-reviewed findings; no bulk sending | Trust and cost control; avoid generic scans and unsolicited attachments | B06 channel testing and current compliance review |
+| D015 | Deferred | Brand protection/reseller intelligence and future developer infrastructure company | Founder is interested but acquisition/QA is first priority; reuse modules only when justified | Stable recurring income or explicit change of priority |
+| D016 | Accepted | Universal guidance plus project-specific context and handoffs; model-independent Markdown | Founder requested cross-chat continuity, separate implementation specs and broader learning | When actual repository workflow requires consolidation or reorganization |
+| D017 | Proposed | Manual invoicing and configurable account entitlements before automated subscriptions | Low number of customers; backend limits still necessary; alternative automated billing after demand | B05, K03–K06, payment/legal feasibility and actual administrative burden |
+| D018 | Proposed | Human review during prospect sales and material incident publication; scoped business-hour support | Avoid alert noise and 24/7 founder obligations; alternative escalation tiers later | Pilot feedback, actual incident frequency and customer expectations |
+
+## Batch 02 decisions (2026-12-22)
+
+| ID | Status | Decision | Rationale / alternatives | Revisit trigger |
+|---|---|---|---|---|
+| D019 | Accepted | Platform-independent web reliability engine; agencies, SaaS/AI web products, commerce as research cohorts; Shopify not required | Founder clarified and accepted broader audience. No promise of automatic universal coverage. Supersedes D004's narrow direction. | New application types or authorization constraints require profile review. |
+| D020 | Proposed | Agency-first candidate priority with parallel direct SaaS and commerce research; suggested 10 candidates per cohort | B02–B04, E01–E22 show existing competition and named vendor-reported adoption; no proven best cohort. | Actual qualified replies, paid pilots, workload and retention. |
+| D021 | Accepted workflow | Preserve universal files during project-specific batches; consolidate only when useful near final handoff | Founder requested no repetitive universal edits; update project decisions/index/handoff as needed to avoid stale instructions. | Universal contradiction or explicit founder request; record any future change. |
+
+## Decision conflicts to resolve explicitly
+
+- D009/D010 are not authorized prices or promises. The later pricing matrix with $999 and earlier $749 agency package are both examples. No silent default in implementation or public copy.
+- D011 is a stack candidate. Earlier Hono/Cloudflare architecture illustrations did not establish production vendor selection. Verify supported browser features, regions, concurrency, data terms, cost and portability.
+- Historical D004 narrowed market exploration but does not establish that agencies have unfilled demand. Evaluate competing tools, internal QA and service alternatives.
+- D005 prioritizes acquisition but does not postpone safety, access control or evidence review needed for external sharing.
+
+## New entry template
+
+### D022 — [decision title]
+- Date / owner:
+- Status: Proposed / Accepted / Deferred / Superseded
+- Decision and scope:
+- Alternatives and reasoning:
+- Evidence IDs or source references:
+- Implications / affected documents:
+- Revisit trigger:
+- Supersedes:
+
+The canonical record of live product restrictions will be the approved plan catalog, not this log. The log records why the policy changed and what must be updated. No runtime prompt, provider purchase, external outreach, test authorization or legal approval is conferred by these entries.
+
+## Batch 03 pricing proposals (2026-12-22)
+
+| ID | Status | Decision | Rationale / revisit |
+|---|---|---|---|
+| D022 | Accepted direction | Managed setup, support and maintenance are central to pricing, not self-service seats | Founder explicitly distinguishes managed service; scope must be bounded |
+| D023 | Proposed, supersedes D009/D010 as current quote hypothesis | $199 seven-day pilot, one-time conversion credit within 14 days; $499 Essential, $799 Professional, $999 Agency monthly, standard setup included | B05/K02 and draft JSON own values; confirm founder capacity, buyer response and deliverability before publication |
+| D024 | Proposed | Backend entitlements separate authorization, scheduled service, client extra usage and operator retry costs; no surprise overages | K03; verify with acceptance tests before real delivery |
+
+## Batch 04 — acquisition and introductory pricing (2026-12-22)
+
+| ID | Status | Decision | Reason / revisit |
+|---|---|---|---|
+| D025 | Current planning direction, not published or validated | Retain D023 standard rates; founding offer first three distinct accounts, $99 pilot and $399/$599/$799 for first three monthly billing periods, then disclosed standard rates. Credit actual paid pilot amount once within 14 days of completion. | Reduce trust friction without another blanket reduction; validate through collected payment, workload and renewal. Three-account cap supersedes earlier illustrative five-founding-account scenario. |
+| D026 | Proposed scope defaults | Private $249 Starter, one property/two journeys/two cycles/day, no public tier or founding discount. Additional limits in draft catalog/K02/K03. | Offer narrower scope rather than discount everything; confirm deliverability and scope before quote. |
+| D027 | Proposed engineering direction | P06/P07: manual-first acquisition, versioned source and scope policy, fit separate from permission/readiness, deterministic read-only discovery, explicit shared resource budgets, no AI dependency or automated sending. | Quality and safety first; benchmark fixtures and finalize P27/P28 before public testing. |
+
+No change to universal guidance. No new vendor commitment or testing authorization.
+
+## Batch 05 — core acquisition engines (2026-12-22)
+
+| ID | Status | Decision | Rationale / revisit |
+|---|---|---|---|
+| D028 | Proposed engineering defaults | Deterministic versioned check registry, shared P07/P08/P09 acquisition budget, separate result and verification states; fixture-first. | Prevent cost multiplication and misclassification; benchmark and validate P27/P28 before any external execution. |
+| D029 | Proposed quality policy | Confirmed external findings require independent repeat, corroboration and human approval. Severity, business relevance, confidence and fit independent; no overall health score or invented financial loss. | Credibility and accurate coverage outweigh finding count. Revisit after labeled fixture evaluation. |
+| D030 | Proposed demo policy | Immutable reviewed snapshots; real evidence distinct from simulations; seven-day default private grants, restricted evidence, expiry/revocation; no automatic outreach or scan-on-view. | Validate access and redaction gates, retention obligations and operator workload before sharing. |
+
+No price or universal guidance change. All technical thresholds remain proposed, not measured.
+
+## Batch 06 — product, agent handoff and future options (2026-12-22)
+
+| ID | Status | Decision | Rationale / revisit |
+|---|---|---|---|
+| D031 | Founder-directed scope; technical details proposed | Include AI-assisted builders in ICP; portable verified issue exports in acquisition MVP, independent authorized retest in pilot/recurring delivery. Later GitHub/MCP/CLI/API and patch proposals are optional, gated. | Close the QA loop without requiring repository access or paid AI. Agent handoff addendum and P01–P05/P12. |
+| D032 | Founder-directed strategic option | Allvariant may evolve into venture-scale SaaS/infrastructure, or remain cash flow. Defensibility via execution, evidence, convenience, rights-cleared data, and measured substitution benchmarks. | Supersedes any earlier absolute separation of future startup. No model training budget or community/marketplace commitment; no client training data by default. |
+| D033 | Proposed delivery defaults | P12 durable occurrence state, bounded safe retry, verified incidents, independent retests, no backlog flood, DST policy, coverage and cost accounting. | Benchmark P21/P28/P29 before approving; no SLA or provider commitment. |
+| D034 | Accepted sequencing | Security references retained for later detailed P27; essential isolation, egress, authorization and redaction required before external execution. No customer security testing by default. | Do not confuse own production security with optional customer security product. |
+
+Pricing D025–D026 and universal files unchanged. No runtime/development prompts, code, external scans, or models trained.
+
+## Batch 07 — architecture and provider candidates (2026-12-22)
+
+| ID | Status | Decision | Rationale / revisit |
+|---|---|---|---|
+| D035 | Proposed architecture | TypeScript modular monolith, separate isolated browser runner; local Node/Playwright/SQLite first. React/Vite and Hono; hosted Workers/D1/R2 candidate, Supabase Auth candidate, Postgres fallback if atomic contracts fail. | Keep no-cost fixture path; prove adapter parity and identity before hosting. No paid provider approved. |
+| D036 | Proposed safety gate | Browser Run price is attractive but external execution blocked until actual network-level egress, isolation and compatibility are proven. Dedicated isolated runner fallback; no laptop production uptime promise. | P27/P28 controls required before any external use. No unsafe failover. |
+| D037 | Proposed consistency contracts | Durable DB jobs/outbox, conditional reservations and leases/fences, tenant/project composite keys, private artifact grants, versioned APIs. Seven-day demo default from D030; 14-day catalog value treated as maximum, shorter retention wins. | Reconcile grant policy pending product/security review; no price/catalog changes. Verify concurrency and revocation. |
+| D038 | Proposed infrastructure economics | Free tiers for eligible development; paid reliable hosting after approval; no required AI API. Browser cost sensitivity and storage examples in P21, VM reserve unquoted. | Verify actual billable duration, workload, commercial terms and account eligibility; preserve current prices. |
+
+No implementation, purchase, provider activation, runtime or Codex prompts.
+
+## Batch 08 — security and evaluation (2026-12-22)
+
+| ID | Status | Decision | Rationale / revisit |
+|---|---|---|---|
+| D039 | Proposed mandatory safety gate | P27 SEC-01–06: independent network/process isolation, fail-closed scopes, tenant and grant checks, redaction, supply-chain review and AI outside authority. Preserve 63-item audit coverage; actual read-only audit and approved remediation later. | External scans and real data blocked until applicable tests and manual configuration verification pass. |
+| D040 | Proposed evaluation defaults | P28/P15 controlled fixtures, clean negatives, seeded recall/precision, comparable agent baseline, review, uncertainty and security invariants. Numerical quality targets provisional; no measured claim. | Refine with actual held-out results, operator effort and cost. No relaxation of security gates. |
+| D041 | Proposed optional AI/research policy | AI disabled by default, paid cap $0 pending approval, typed evidence-bound tasks and deterministic fallback; no customer training by default. Future specialized research rights and evaluation gated. | Enable only after measurable benefit, approved provider policy and P15 tests. No prompts, model spend or training now. |
+
+## Batch 09 — functional UX before aesthetic design (2026-12-22)
+
+| ID | Status | Decision | Rationale / revisit |
+|---|---|---|---|
+| D042 | Founder direction accepted; implementation details proposed | Defer final brand identity, palette, typography, landing page, animations, premium dashboard/demo styling and final marketing copy to a dedicated founder-reviewed design phase after core functional build. P22–P26 specify neutral replaceable UI, workflow and report contracts now. | Avoid premature styling and rework; preserve founder learning and input. Minimum accessible, clear and credible recipient experience, approved offer, evidence and secure sharing required before external outreach. No full visual-design phase as a coding prerequisite. |
+
+## Batch 10 — operational readiness (2026-12-22)
+
+| ID | Status | Decision | Rationale / revisit |
+|---|---|---|---|
+| D043 | Proposed reliability defaults | P29 structured redacted events, separate platform/target outcomes, explicit coverage, bounded circuits and internal alert thresholds. | Tune to measured workload and support hours; no SLA or 24/7 human response claim. |
+| D044 | Proposed release/recovery controls | P30 staged release manifest, least-privilege CI, separate environments, daily backup target and isolated recovery drill with grant/scope/lease reconciliation. | Validate chosen providers and actual recovery; provisional RPO/RTO not contractual. No unsafe fallback or unreviewed spend. |
+| D045 | Proposed build sequence | P31 I00–I13: minimal fixture vertical slice first, approved isolated external acquisition and private demo next, limited authorized pilot and recurring operations afterward. | Preserve D042 visual deferral, optional AI off, manual processes; commercial/legal stage gates and explicit founder authorization required. No prompts created. |
+
+## Batch 11 — customer evidence and manual commercial operations (2026-12-22)
+| ID | Status | Decision | Rationale / revisit |
+|---|---|---|---|
+| D046 | Proposed | Prioritize small multi-client maintenance agencies; test launched SaaS second and commerce third; build horizontally. | E71–E98 directional evidence, strong substitutes; reassess after interviews and pilots. No ICP exclusivity. |
+| D047 | Founder direction accepted | Manual commercial invoicing and payment confirmation outside product, no self-serve checkout, auto subscriptions, gateway integration or automatic refund initially. K04–K06 simplify around entitlements, usage, invoice references, manual lifecycle and exceptions. | Low customer count; retain payment/compliance checks and server-side limits. Supersedes automated billing assumptions, not pricing. |
+| D048 | Proposed | Keep catalog prices unchanged; benchmark independent verified outcomes against DIY and competing services; no feature expansion from desk research alone. | No purchase evidence yet. Revisit after actual objections, cost and renewals. |
+
+## Batch 12 — manual commercial engineering (2026-12-22)
+
+| ID | Status | Decision | Rationale / revisit |
+|---|---|---|---|
+| D049 | Founder direction preserved; proposed controls | K04–K06 implement manual external invoices, verified receipt records and explicit service activation; no gateway integration, automated checkout/subscriptions/refunds. Keep authorization, payment and operational budgets independent. | Minimal operator workflows for first 4–5 clients; prove account eligibility and terms before real payment. |
+| D050 | Proposed operational defaults | Requested-run reservations, separate actual provider meter, no automatic overages; renewal reminders at 7/3 days and due date, manually approved terms and periods. No default grace or midterm proration automation. | Revisit after measured economics, contract review and customer demand; preserve catalog 0.2-draft. |
+| D051 | Proposed payment readiness gate | PayPal Business candidate only; verify actual KYC, bank, purpose code, tax/export/invoice and legal requirements with appropriate professionals. No personal transfers or payment credentials in app. | E99–E104 provider desk research; no account activation, tax determination or actual receipt. |
+
+## Batch 13 — documentation framework
+| ID | Status | Decision | Rationale |
+|---|---|---|---|
+| D052 | Founder direction; details proposed | Agency agreements and manual signatures, SaaS-grade docs, technical internal specs; final text after product review. | No final promises before evidence. |
+| D053 | Proposed release gate | L01–L04 stage-specific legal/privacy/authorization checks before relevant external actions; qualified counsel/CA review. | Public availability/payment is not testing authorization. |
+| D054 | Proposed | Six page families from creator source; publish useful verified content only, separate public search from private data and training policy. | No guaranteed AI referrals or SEO outcomes. |
+
+## Batch 14 — repository and context consolidation (2026-12-23)
+| ID | Status | Decision | Rationale |
+|---|---|---|---|
+| D055 | Founder direction accepted | Universal and project files may be maintained as needed; record material changes and keep reusable knowledge separate. | Supersedes blanket freeze, not privacy or safety controls. U07 updated. |
+| D056 | Proposed repository guidance | Root AGENTS, README, fail-closed env template, ignore rules, task reading routes and readiness review; no scaffold or toolchain install until authorized I00/I01. | Avoid excessive context, speculative packages and claims of executable readiness. |
+| D057 | Consolidation, no new commercial decision | Latest decision/owner rules resolve historical next-action drift; K04–K06 manual billing, L01–L04 staged legal gates, D042 visual deferral, P27/P28 mandatory security; P14/P32 deferred. | Preserve pricing and safety; next P32 only on request. |
+
+## Batch 15 — implementation prompts and continuity (2026-12-23)
+| ID | Status | Decision | Rationale |
+|---|---|---|---|
+| D058 | Founder request; task briefs drafted | Prepare P32 I00–I13 using P31; authorize each unit separately; P14 remains conditional. | Separate prompt preparation from actual execution, preserve local-first and external gates. |
+| D059 | Continuity process | Keep a short current handoff, archive V14 handoff, use a session checkpoint template for detailed actual evidence. | Fresh Codex sessions can resume without historical chat or duplicate work. |
+
+## Batch 16 — master prompt expansion and product strategy
+| ID | Status | Decision | Rationale |
+|---|---|---|---|
+| D060 | Founder clarification; proposed task decomposition | P32 remains concise index; detailed master task files per I00–I13 plus shared contract. | Better execution detail without loading all future tasks. Same milestone gates. |
+| D061 | Documentation consolidation | Strategy master and private repository setup guide added; V15 handoff archived. | One present/future vision entrypoint; no new feature or pricing commitment. |

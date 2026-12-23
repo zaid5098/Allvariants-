@@ -1,0 +1,88 @@
+# Allvariant — Progress and Milestone Register
+
+**Version:** 1.15 | **Checkpoint:** 2026-12-23 | **Stage:** Implementation briefs prepared; no code
+
+## Current status — V15 (authoritative)
+
+P32 drafted with 14 milestone briefs. All I00–I13 NOT_STARTED. No unit accepted, no product tests run. Next action: founder explicitly authorizes I00 only. P14 runtime prompts remain conditional. Current handoff is authoritative; older tables/notes below describe historical checkpoints.
+
+## 1. Actual artifacts and state
+
+| Workstream | Status | Evidence / next action |
+|---|---|---|
+| Universal founder guidance (U01–U08) | DRAFT — EXISTS | Eight Markdown files under `../universal/`; preserved from prior batches |
+| Master register (C00) | DRAFT — EXISTS | `../CONTEXT_INDEX.md` updated for this batch |
+| Project continuity (C01–C05) | DRAFT — EXISTS | Five files in this directory, including refreshed handoff |
+| Business context (B01) | DRAFT — EXISTS | `../docs/business/BUSINESS_CONTEXT.md` |
+| Market research (B02) | DRAFT — EXISTS | E01–E22 dated public desk research; no buyer validation |
+| Business strategy and customer intelligence (B03–B04) | DRAFT — EXISTS | Broader cohort hypotheses, qualification rubric and offer positioning |
+| B05 pricing/economics, K02–K03 and draft catalog | DRAFT — EXISTS | Proposed managed plans, comparison, cost scenarios, quota logic; not approved or implemented |
+| Business specs (B06–B07) | DRAFT — EXISTS | Sales/distribution and project learning exercises |
+| Acquisition specs (P06–P07) | DRAFT — EXISTS | Prospect contracts, source gates and bounded website intelligence |
+| Audit/evidence/scoring/demo (P08–P11) | DRAFT — EXISTS | P08–P11; typed check registry, verification, scoring and publication workflow; no code |
+| Product vision, PRD, features, journeys, scope (P01–P05) and monitoring (P12) | DRAFT — EXISTS | Batch 06; requirements IDs, release gates, agent exports, independent retest and recurring delivery contracts |
+| Agent and research addenda | DRAFT — EXISTS | Three post-V05 documents now included; no integrations or training |
+| Architecture/design/engineering specs | DRAFT — EXISTS | P16–P31, functional UX only; P13/P15 optional AI specs drafted; no code |
+| Runtime and Codex prompts | P32 DRAFT — EXISTS; P14 CONDITIONAL | I00–I13 briefs prepared; no unit executed |
+| Actual application source, implementation and tests | NOT STARTED / NOT VERIFIED | No implementation repository state established here |
+| Customer acquisition and paid delivery | NOT STARTED / NOT VERIFIED | No actual prospect audit, outreach, payment or renewal established |
+| Legal, billing, guides, copy, actual product review | PLANNED | Create at relevant stages; not final policies or claims |
+
+No percentages are assigned to unimplemented systems. Document existence is not approval, engineering verification or commercial success. Current files constitute a local downloadable snapshot; no remote repository synchronization is claimed.
+
+## 2. Milestones and acceptance gates
+
+| Milestone | Exit criteria | Dependencies |
+|---|---|---|
+| M0 Context foundation | Universal files, index, project context, decision log, question log, B01 and handoff exist; reconcile statuses | Complete as drafts in this batch |
+| M1 Evidence-driven opportunity | Dated first-party/independent sources; alternatives incl. do nothing; credible paying category; agency/SaaS/commerce comparison; permitted prospect sources; revised assumptions | B02–B04 and evidence ledger |
+| M2 Acquisition specification | Prospect eligibility and sources; bounded target discovery; check catalog and authorization modes; evidence and severity rubric; private demo; test metrics; clear outreach offer | P06–P11, B05–B06, P27/P28 minimum safety criteria |
+| M3 Implementation readiness | Scoped PRD, architecture, schemas, API interfaces, dependency choices, cost caps, acceptance tests and relevant design; founder permits coding; AGENTS and task briefs | Relevant P/K/W specs, current provider checks |
+| M4 Working acquisition slice | Controlled fixtures with known defects; automated tests; bounded audits; redaction; genuine evidence; reproducible private report; manual approval; measured cost/time | Implementation and security review; not yet started |
+| M5 First outreach and paid pilot | Suitable candidates; permitted audits; reviewed evidence; compliant manual outreach; actual payment; agreed scope, authorization, payment path and support boundaries | M4, B06, commercial/legal minimums |
+| M6 Repeatable recurring service | Scheduled authorized tests, deduplicated incidents, alerts, secure workspace/report delivery, metering/limits, recovery; actual renewals and bounded labor | P12, client operations, commercial and legal readiness |
+| M7 Stable 4–5 client operation | Target income assessed against collected revenue, direct costs, labor, renewal and founder time; refine or pause expansion | Real operating evidence |
+
+Milestones are gates, not a calendar promise. M1–M3 may overlap where independent. M5 does not require a public self-service launch or full billing automation. A secure limited paid service can be offered before later optional features, only if agreed scope is deliverable. Do not declare a gate complete without evidence.
+
+## 3. Metrics to establish once work begins
+
+Acquisition: qualified accounts, permitted audits completed, verified material findings, approved demos, delivered outreach, relevant replies, paid pilots and recurring conversions. Use unique account denominators and report the period; distinguish bounced mail and non-response. Track why prospects were excluded and what objections recur. Do not invent conversion forecasts as actuals.
+
+Quality: known-defect recall and false positives on controlled fixtures, verification pass rate, blocked/inconclusive rate, runtime, retries, redaction and private link access tests. A high finding count is not a quality goal. See future P09/P10/P28 for exact thresholds and benchmark design.
+
+Operations: browser minutes, storage, model calls, direct provider cost, manual minutes per audit, onboarding hours, test repair hours, incidents and time to verified notification within the contracted service window. Finance: cash collected, recurring revenue excluding one-time pilots, direct expenses, fees, refunds, unpaid invoices and labor value. B05 defines draft budget assumptions.
+
+No baseline measurements exist yet. A metric is recorded only when the relevant activity is actually observed.
+
+## 4. Next task and session update format
+
+Next: K04/K05/K06 and applicable commercial/legal readiness, repository preparation and prompts only when explicitly requested. P29–P31 drafted. P16–P21 drafted. P08–P11 drafted. B06/B07/P06/P07 exist as drafts. M1 desk-research artifacts exist as drafts; actual paid demand remains unvalidated. D019 supersedes D004; D023 supersedes D009/D010 as the current provisional quote hypothesis. Batch 02 created B02–B04 and E01–E22, refreshed project continuity and preserved all universal files. No code, prospect scans or outreach.
+
+For each session append: date, objective, actual artifacts/changed paths, checks and observed results, decisions affected, unresolved blockers and next concrete action. Update index and handoff; do not rewrite all universal files. For code work include commit/branch if available, commands run, actual test results and deployment state. No claimed build or test completion without execution evidence.
+
+Batch 04: D025–D027 and E30–E35 recorded; pricing draft catalog 0.2, introductory and private Starter rules reconciled. No scans, code, outreach, payment or tests executed.
+
+Batch 05: P08–P11 created; E36–E39 and D028–D030 recorded. Acquisition engine specifications P06–P11 now exist as drafts. No code, fixtures, external tests, published demos, prospects contacted or paid customers. Remaining gate work includes P27/P28 safe execution and publishing tests.
+
+Batch 06: P01–P05 and P12 created; incorporated three post-V05 addenda, D031–D034. Restored canonical V05 ZIP baseline because individually mounted files were older. No implementation, product tests, external audits, outreach or revenue. Documentation gates only.
+
+Batch 07: P16–P21 drafted; official provider desk research E40–E54, D035–D038. Proposed stack and contracts only. No code, migrations, provider deployment, actual test execution, outreach or payments. Q08/Q22 remain open pending compatibility and network isolation tests.
+
+Batch 08: P27/P28/P13/P15 drafted, E55–E65 and D039–D041 recorded. 63 checklist rows mapped to future checks; none tested. Fixture and AI evaluation plans only, no actual product, benchmark, security audit, provider activation, training, outreach or payment. Next P22–P26 design then P29–P31; prompts deferred.
+
+Batch 09: P22–P26 functional UI/report specs drafted; D042 records founder-directed visual deferral. V08 canonical archive restored because individually mounted files were older. No final design decisions, UI implementation, generated customer reports, scans, model training or outreach. Next P29–P31; prompts deferred until requested.
+
+Batch 10: P29/P30/P31 drafted; E66–E70 and D043–D045 added. Reliability targets, restore design and I00–I13 build increments remain proposals. V09 baseline matched all 55 archived files before changes. No actual tests, repository scaffold, production deployment, paid service or outreach. Next commercial/legal readiness; no final design or prompts.
+
+Batch 11: three research documents drafted, E71–E98 (28 URLs) logged; D046–D048 recorded. Desk research across Reddit, HN, G2, Capterra, Product Hunt, GitHub issues and vendor sources. V10 restored as canonical baseline because seven mounted files differed. No user interviews, competitor hands-on trials, live prospect scans, code, payments or benchmark execution. Next Batch 12 simplified usage metering and manual invoice/account lifecycle, then legal minimums and repo preparation. Universal and pricing unchanged.
+
+Batch 12: K04–K06 drafted, E99–E104 and D049–D051 recorded. All 61 canonical V11 files matched before changes. Manual commercial flow, usage accounting, renewal and exceptions specified, no automated payment features. Pricing and universal guidance unchanged. No live invoice, merchant onboarding, code, actual product test or legal/tax conclusion. Next Batch 13 applicable legal/service/privacy readiness, then repository/context consolidation and Codex prompts only when requested.
+
+Batch 13: four framework documents plus one deduplicated founder-reference intake created; E105–E118 and D052–D054 added. No final policy, agreement, public documentation, legal approval, code or external activity. Next repository consolidation (Batch 14), prompts only when explicitly authorized.
+
+Batch 14: V13 69-file archive verified and matched. Six repository/context artifacts prepared; U07 context protocol updated; P19/P31 references and control files reconciled. E119–E121 and D055–D057 logged. No product code, Git init, toolchain selection, actual application tests, deployment or external activities. Packaging checks verify archive integrity and source changes only. Next P32 on request, then authorized local I00/I01.
+
+Batch 15: P32, session checkpoint template and archived V14 handoff created. Current handoff, task routes, index, master context, decisions, questions, progress, README, AGENTS and P19/P31 reconciled. D058–D059 added. Pricing and universal files unchanged. All I00–I13 NOT_STARTED. No actual code, Git init, installation, tests, deployment or external activity. Next explicit I00 approval only.
+
+Batch 16: restored canonical V15 archive (five individually mounted files differed). Expanded I00–I13 into task-specific master files, shared contract, strategy synthesis and repository setup. Updated current routing, handoff and controls; D060–D061. No code, Git init, installs, product tests, external actions or paid AI. Next I00 only after founder authorization.

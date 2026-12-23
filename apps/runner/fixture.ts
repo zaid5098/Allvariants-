@@ -12,7 +12,12 @@ for (const event of ["SIGINT", "SIGTERM"] as const)
 const now = Date.now();
 async function run() {
 	const config = runnerConfig.safeParse(process.env);
-	if (process.argv.length !== 2 || !config.success) return "denied";
+	if (
+		(process.argv.length !== 2 &&
+			!(process.argv.length === 3 && process.argv[2] === "--website-checks")) ||
+		!config.success
+	)
+		return "denied";
 	process.umask(0o077);
 	mkdirSync(".allvariant-data", { recursive: true, mode: 0o700 });
 	const directory = lstatSync(".allvariant-data");
@@ -35,19 +40,20 @@ async function run() {
 		qemu,
 		Number(config.data.GLOBAL_DAILY_BROWSER_SECONDS) * 1000,
 	);
+	const website = process.argv[2] === "--website-checks";
 	return await new FixtureSupervisor(worker).execute(
 		{
 			id: randomUUID(),
-			revision: "i02-v1",
+			revision: website ? "i03-v1" : "i02-v1",
 			mode: "fixture",
-			purpose: "isolation-check",
+			purpose: website ? "website-checks" : "isolation-check",
 			profile: "offline-qemu",
 			action: "GET",
-			url: "http://127.0.0.1:8080/check",
+			url: website ? "http://127.0.0.1:8080/" : "http://127.0.0.1:8080/check",
 			issuedAt: now,
 			expiresAt: now + 720000,
 			budget: {
-				requests: 6,
+				requests: website ? 13 : 6,
 				bytes: 1048576,
 				pages: 1,
 				concurrency: 1,

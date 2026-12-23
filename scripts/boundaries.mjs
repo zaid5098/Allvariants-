@@ -3,6 +3,7 @@ import { dirname, relative, resolve } from "node:path";
 import ts from "typescript";
 
 const allowed = {
+	checks: ["contracts"],
 	contracts: ["zod"],
 	domain: ["contracts"],
 	config: ["zod"],

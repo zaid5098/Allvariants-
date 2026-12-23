@@ -9,12 +9,12 @@ flock -n -E 75 9
 if [[ $# == 0 ]]; then
     work=$(mktemp -d /tmp/av-preflight.XXXXXXXX)
 else
-    [[ $# == 2 && $1 == fixture && $2 =~ ^/tmp/av-preflight\.[a-zA-Z0-9]+$ ]]
+    [[ $# == 2 && ( $1 == fixture || $1 == website ) && $2 =~ ^/tmp/av-preflight\.[a-zA-Z0-9]+$ ]]
     work=$2
     mkdir -m 700 "$work"
 fi
 trap 'rm -rf -- "$work"' EXIT
-cp init rules probe.py build.sh run.sh packages.sha256 isolation.sha256 "$work/"
+cp init rules probe.py website.html build.sh run.sh packages.sha256 isolation.sha256 "$work/"
 cd "$work"
 sha256sum --strict --check isolation.sha256
 mkdir -p lists/partial cache/archives/partial tools empty
@@ -39,6 +39,6 @@ dpkg-query -W chromium chromium-common chromium-sandbox python3.13
 sha256sum tools/usr/lib/chromium/chromium-headless-shell
 test "$(dpkg-query -W -f='${Version}' chromium-common)" = "$(dpkg-deb -f chromium-headless-shell_*.deb Version)"
 timeout --foreground -k 5 75 bash build.sh
-sha256sum base.cpio init rules probe.py run.sh
+sha256sum base.cpio init rules probe.py run.sh website.html
 bash run.sh "${1:-}" | tee serial.log
 grep -qx 'PREFLIGHT PASS' < <(tr -d '\r' < serial.log)

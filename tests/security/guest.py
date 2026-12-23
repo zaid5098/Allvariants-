@@ -43,6 +43,23 @@ class GuestTests(unittest.TestCase):
                 handler.rfile = BytesIO(b"Host: 127.0.0.1:8080\r\n\r\n")
                 self.assertFalse(handler.parse_request())
 
+    def test_website_routes_use_the_same_gate_and_reservation_lock(self):
+        original = Path.read_text
+
+        def read(path, *args, **kwargs):
+            if str(path) == "/proc/cmdline":
+                return "avfixture=1 avwebsite=1"
+            return original(path, *args, **kwargs)
+
+        with patch.object(Path, "read_text", read):
+            guest = runpy.run_path(str(GUEST))
+        self.assertEqual(len(guest["paths"]), 13)
+        authority = "127.0.0.1:8080"
+        self.assertFalse(guest["reserve"]("/healthy", authority))
+        self.assertTrue(guest["failure"].is_set())
+        guest["release"].set()
+        self.assertFalse(guest["reserve"]("/healthy", authority))
+
     def test_wrong_order(self):
         self.guest["release"].set()
         self.assertFalse(self.reserve("/complete", "127.0.0.1:8080"))

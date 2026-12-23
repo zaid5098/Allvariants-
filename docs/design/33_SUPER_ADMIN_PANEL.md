@@ -7,7 +7,7 @@ Owner: Platform founder. Scope: private platform administration, distinct from i
 
 Provide one private, convenient control center for operating the SaaS without routine database edits or code changes. Reuse the existing application shell, design tokens, authorization, data models, job infrastructure and operational services. Do not build a second application or duplicate the internal dashboard unless an accepted architecture requires it. Internal operators manage their assigned business workflows; platform administrators manage platform-wide configuration and exceptions; clients manage only their own permitted resources. A platform administrator does not automatically receive unrestricted access to customer content.
 
-This document supplements `23_INTERNAL_DASHBOARD.md`, `24_CLIENT_PORTAL.md`, `25_DEMO_EXPERIENCE.md`, commercial, legal, security and operational specifications. These filenames are based on the uploaded file list; confirm their actual paths, contents, phase definitions and decisions before implementation. Do not override existing product scope, pricing, provider choices or architecture. Reconcile overlap with the internal dashboard rather than implementing duplicate screens. All later features below remain gated by their accepted roadmap dependencies.
+This proposal supplements [P23](23_INTERNAL_DASHBOARD.md), [P24](24_CLIENT_PORTAL.md), [P25](25_DEMO_EXPERIENCE.md) and the applicable commercial, legal, security and operational specifications. [P31](../engineering/31_IMPLEMENTATION_PLAN.md#founder-administration-follow-on) sets sequence and gates, and [P32](../engineering/32_CODEX_PROMPTS.md#founder-administration-follow-on) provides the execution brief. Use the [active route](../../context/TASK_ROUTES.md#founder-administration-p33). Module priorities describe the needs of enabled capabilities. Current commercial delivery uses manual invoices and explicit activation under D049–D051.
 
 ## 2. Navigation and interaction
 
@@ -81,11 +81,9 @@ List APIs use bounded pagination, allowlisted filters/sorts and permission-scope
 - Verify accessible navigation, keyboard/focus behavior, desktop and mobile layouts, pagination and filters; test real seeded data in an isolated environment. Synthetic demo data stays out of production business metrics.
 - Document operational runbooks, recovery/backup evidence, support and escalation path, and any unavailable features. Run actual applicable lint, typecheck, build, unit, integration and end-to-end checks. Report failures honestly. Never mark production ready without evidence.
 
-## 8. Codex task prompt (documentation reconciliation first)
+## 8. Codex task routing
 
-> Read AGENTS.md, the current canonical handoff, task routes, context index, implementation plan and the internal dashboard/admin-relevant security, commercial, data and operations specs. Inspect the actual repository. Identify overlap with the internal dashboard and existing routes/services; propose the smallest coherent integration, document conflicts and update the existing roadmap/index/prompt routing references once accepted. Treat this file as a proposed supplement, not permission to expand launch scope. Do not load all docs unnecessarily.
->
-> When the current roadmap permits, implement a single P0 vertical slice: secure private admin shell, server-enforced founder access, redacted platform overview, essential work queue, canonical customer/site/engine read views, and auditable controls only for currently working services. Split into independently testable tasks; do not implement unsupported billing, AI, monitoring or future controls. Reuse existing services and UI. Add permission and negative tests before enabling mutations. Use safe synthetic development data, no secrets or production mutations. Report changed files, actual test results, deferred modules, remaining risks and next task. Update the canonical handoff/progress/decision records and follow repository commit/review rules.
+Use the P32 founder administration follow-on brief for execution and P31 for dependencies. Reconciliation of the documentation is complete pending review. The first authorized slice is a founder-only read view in the existing shell after I06. The module and acceptance tables govern any later capabilities when their owning services are enabled and separately approved.
 
 ## 9. Documentation integration checklist
 

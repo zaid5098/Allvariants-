@@ -1,6 +1,6 @@
 # I00 — Preflight and private workspace
 
-**V16 | Task-specific execution prompt | NOT_STARTED at packaging.** Read `MASTER_TASK_CONTRACT.md` in this directory first. This is a detailed expansion of P32; P31 and current decisions govern.
+**V16 | Task-specific execution prompt | NOT_STARTED at packaging.** Use the shared completion contract in [P32](../docs/engineering/32_CODEX_PROMPTS.md#shared-completion-contract-applies-to-every-unit). The separate master contract is missing from this checkout. This is a detailed expansion of P32; P31 and current decisions govern.
 
 ## Source task and boundaries
 
@@ -19,7 +19,7 @@
 
 ## Execution plan (perform in order)
 
-1. Inventory actual extracted directory; verify AGENTS, HANDOFF, index, P31/P32, catalog and hidden config are present. Confirm whether this is new or existing workspace and whether uncommitted files need preservation.
+1. Inventory actual extracted directory; verify AGENTS, HANDOFF, index, P31/P32 and hidden config. Record the missing catalog and other archive gaps listed in the context index. Confirm whether this is new or existing workspace and whether uncommitted files need preservation.
 2. Inspect OS, architecture, CPU/RAM/disk and executable availability using read-only commands appropriate to OS. Record Git, Node, pnpm versions or absence, browser/runtime and container/VM prerequisites. Check existing local config without printing secrets.
 3. Identify supported toolchain candidates and security topology. Distinguish a browser context from independent process/network containment; list evidence still needed for I02. Do not install, launch scans, create Git metadata or run application scripts that do not exist.
 4. Record privacy and repo destination (local/private remote optional), available credits/budget as user-confirmed or unknown, and exact proposed I01 setup. A requested push or install needs separate approval.
@@ -32,4 +32,4 @@
 
 ## Deliverables and checkpoint
 
-Record actual changed files, commands/results, requirement IDs, test evidence, skipped checks, blockers and next bounded action in the session checkpoint/handoff; follow the shared master contract. Stop for founder review. Do not advance automatically.
+Record actual changed files, commands/results, requirement IDs, test evidence, skipped checks, blockers and next bounded action in the session checkpoint/handoff; follow the P32 shared completion contract. Stop for founder review. Do not advance automatically.

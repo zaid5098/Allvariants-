@@ -2,7 +2,7 @@
 
 **Version:** 1.0 | **Date:** 2026-12-22 | **Status:** researched working draft
 
-Evidence: `../../research/EVIDENCE_LEDGER.md` (E01–E22). This is focused desk research, not a representative survey, a market-size estimate or validation of our price. No prospective client websites tested and no buyer interviews performed. The product supports diverse web properties, not only Shopify. The initial sales wedge remains a decision to test through useful outreach rather than months of research.
+Evidence IDs E01–E22 refer to the missing archive ledger listed in the context index. This is focused desk research, not a representative survey, a market-size estimate or validation of our price. No prospective client websites tested and no buyer interviews performed. The product supports diverse web properties, not only Shopify. The initial sales wedge remains a decision to test through useful outreach rather than months of research.
 
 ## 1. What category are we entering?
 

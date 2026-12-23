@@ -1,6 +1,6 @@
 # Allvariant — Plan comparison (K02)
 
-**Status:** Draft, proposed 2026-12-22. No listed feature is asserted implemented. All values are proposed USD and must match `plan-catalog.draft.json`, the draft structured commercial catalog. B05 owns rationale; K03 owns behavior. Custom quotes require written scope. Do not publish as live pricing until accepted and tested.
+**Status:** Draft, proposed 2026-12-22. No listed feature is asserted implemented. All values are proposed USD. Reconcile exact values when the missing structured draft catalog is recovered. B05 owns rationale; K03 owns behavior. Custom quotes require written scope. Do not publish as live pricing until accepted and tested.
 
 | Feature / limit | Pilot | Essential | Professional | Agency |
 |---|---|---|---|---|

@@ -1,12 +1,17 @@
 # Allvariant — Progress and Milestone Register
 
-**Version:** 1.15 | **Checkpoint:** 2026-12-23 | **Stage:** Implementation briefs prepared; no code
+**Version:** 1.16 | **Stage:** V16 repository restoration
 
-## Current status — V15 (authoritative)
+## Current status
 
-P32 drafted with 14 milestone briefs. All I00–I13 NOT_STARTED. No unit accepted, no product tests run. Next action: founder explicitly authorizes I00 only. P14 runtime prompts remain conditional. Current handoff is authoritative; older tables/notes below describe historical checkpoints.
+The existing cloud checkout is the review workspace. I00–I13 remain unstarted. The current handoff and the gap inventory in the context index supersede availability claims in historical checkpoints.
 
-## 1. Actual artifacts and state
+- Cloud inventory: Linux x86_64, 5 logical CPUs, approximately 34 GB RAM and 60 GB free workspace disk. Git 2.56.1, Node 24.22.3, pnpm 11.25.0, Chromium 156.0.8078.79, Python 3.12.14 and Docker CLI 29.9.2 reported available. Browser launch, Docker daemon access and independent egress have yet to be proven. The executable workspace will choose and pin its own supported toolchain.
+- Repository checks passed: `git fsck --full` and `git diff HEAD --check`. Python standard-library checks confirmed 65 preserved, readable Markdown files (40 byte-for-byte unchanged, 25 edited), 53 resolved local links including 11 heading anchors, all 14 P31/P32/task-route rows aligned, and 32 present numbered specs plus conditional P14. P33 and the current L01–L04 ownership were verified.
+- Configuration checks passed: `git check-ignore` covered eight local secret, state, dependency and output examples. The environment template remains trackable and contains blank or fail-closed values. The 24 external Markdown URLs were left unqueried. Application install, lint, typecheck, build and product tests are inapplicable at this checkpoint.
+- Pending review: V16 restoration. Next separately authorized unit: I00.
+
+## 1. Historical workstream records
 
 | Workstream | Status | Evidence / next action |
 |---|---|---|
@@ -55,7 +60,7 @@ Operations: browser minutes, storage, model calls, direct provider cost, manual 
 
 No baseline measurements exist yet. A metric is recorded only when the relevant activity is actually observed.
 
-## 4. Next task and session update format
+## 4. Historical next actions and session update format
 
 Next: K04/K05/K06 and applicable commercial/legal readiness, repository preparation and prompts only when explicitly requested. P29–P31 drafted. P16–P21 drafted. P08–P11 drafted. B06/B07/P06/P07 exist as drafts. M1 desk-research artifacts exist as drafts; actual paid demand remains unvalidated. D019 supersedes D004; D023 supersedes D009/D010 as the current provisional quote hypothesis. Batch 02 created B02–B04 and E01–E22, refreshed project continuity and preserved all universal files. No code, prospect scans or outreach.
 

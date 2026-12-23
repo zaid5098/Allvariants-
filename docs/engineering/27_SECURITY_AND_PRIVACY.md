@@ -2,7 +2,7 @@
 
 **Version:** 0.1-draft | **Date:** 2026-12-22 | **Owner:** security/engineering | **Status:** requirements, not audit results
 
-Read P16–P21, P07–P12, K03, P28 and `research/AI_CAPABILITIES_AND_SECURITY_REFERENCES.md`. This document owns security invariants and release gates. The supplied 63-item checklist is preserved below as a coverage register. OWASP ASVS 5.0.0 provides a broader verification reference (E55); this is not an ASVS certification or a promise of complete protection. No application code or production configuration exists to audit yet.
+Read P16–P21, P07–P12, K03 and P28. The supplemental AI/security research is missing from this checkout. This document owns security invariants and release gates. The supplied 63-item checklist is preserved below as a coverage register. OWASP ASVS 5.0.0 provides a broader verification reference (E55); this is not an ASVS certification or a promise of complete protection. No application code or production configuration exists to audit yet.
 
 ## 1. Scope, assets and attacker model
 

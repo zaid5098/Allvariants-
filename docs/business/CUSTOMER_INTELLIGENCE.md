@@ -2,7 +2,7 @@
 
 **Version:** 1.0 | **Date:** 2026-12-22 | **Status:** ICP and qualification hypotheses; no prospect list or audit results yet
 
-This file defines who is worth contacting and what to learn about them. P06 defines implementation of discovery, enrichment and source adapters; P10 defines technical issue severity and impact. Do not confuse account fit, bug severity, authorization and buying intent. Sources in `../../research/EVIDENCE_LEDGER.md`; see B02 and B03 for rationale.
+This file defines who is worth contacting and what to learn about them. P06 defines implementation of discovery, enrichment and source adapters; P10 defines technical issue severity and impact. Do not confuse account fit, bug severity, authorization and buying intent. Source IDs refer to the archive ledger listed as missing in the context index. See B02 and B03 for rationale.
 
 ## 1. Ideal customer profiles
 

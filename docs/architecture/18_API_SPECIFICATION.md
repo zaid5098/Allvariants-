@@ -18,7 +18,7 @@ Error taxonomy: 400 INVALID_REQUEST, 401 UNAUTHENTICATED, 403 ACTION_DENIED (no 
 
 ## 2. Internal acquisition and review routes
 
-All `/ops` routes require assigned operator; owner only for sensitive budget and membership settings. List routes scoped; no contact details outside internal workspace.
+All `/ops` routes require assigned operator; owner only for sensitive budget and membership settings. List routes scoped; no contact details outside internal workspace. [P33](../design/33_SUPER_ADMIN_PANEL.md) is a proposed platform capability boundary. Assigned operator or tenant roles confer no platform-wide authorization. Resolve any future admin endpoints through P31 and P27 before exposing platform data.
 
 | Method + path (relative to prefix) | Request / response contract |
 |---|---|

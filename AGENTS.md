@@ -7,8 +7,8 @@ Build a platform-independent managed web QA service, first proving a local fixtu
 
 ## Read only what the task needs
 1. Read `context/HANDOFF.md` (current section first), `context/MASTER_CONTEXT.md` and `context/DECISIONS.md` for applicable decisions; use `CONTEXT_INDEX.md` to locate owners.
-2. Read `docs/engineering/31_IMPLEMENTATION_PLAN.md` for the requested I00–I13 unit and `context/TASK_ROUTES.md` for its specific requirements and contracts; use the matching authorized prompt in `docs/engineering/32_CODEX_PROMPTS.md` with `prompts/MASTER_TASK_CONTRACT.md` and the corresponding `prompts/Ixx_MASTER.md`. Inspect actual files and any nearer AGENTS guidance before edits.
-3. For new code or a security-sensitive change read the applicable sections of P27/P28 and `universal/ENGINEERING_STANDARDS.md`. Use other universal files only for relevant research or mentoring. Do not ingest all documents by default.
+2. Use the active row in [task routes](context/TASK_ROUTES.md) to locate the P31 gate, P32 brief, available master prompt and relevant domain sections. Use the P32 shared completion contract while the separate master contract is missing. Inspect actual files and any nearer AGENTS guidance before edits.
+3. For new code or a security-sensitive change read the applicable sections of P27/P28 and the universal engineering standards if recovered. Follow P19, P27 and P28 for project-specific engineering standards in this checkout. Use other universal files only for relevant research or mentoring. Do not ingest all documents by default.
 4. Current explicit decisions and mandatory safety/legal constraints govern intended behavior; domain specs own detailed behavior; actual code/test evidence governs what exists. Historical next actions are history. Resolve inconsistencies with the decision log; never treat proposal numbers as approved promises. Stop affected work if material conflict remains.
 
 ## Hard boundaries

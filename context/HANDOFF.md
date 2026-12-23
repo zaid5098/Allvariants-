@@ -1,12 +1,12 @@
 # Allvariant — Current handoff V16
 
-**I00 accepted · I01–I03 merged · I04 evidence verified, awaiting review**
+**I00 accepted · I01–I03 merged · I04 final review passed**
 
 Branch `i04/evidence` starts from merged `0e626d3`. See D070 and the [I04 results](PROGRESS.md#i04-evidence-and-review). The evidence CLI captures and independently repeats only the preapproved offline I03 fixture. A separate operator decision is required to confirm any eligible candidate. Layout remains an observation without visual corroboration.
 
 Use `pnpm verify` for the local suite and `pnpm verify:i04` on the approved Debian host for the two-run acceptance. [README](../README.md#i04-local-evidence) records operator commands. The ignored private SQLite file and usage ledger must be retained across runs. Keep the fixture policy and host budgets in force.
 
-Stop for review before merge or I05. Hosted identity, real website evidence, screenshot redaction and report publication remain out of scope.
+I05 requires separate authorization. D071 records screenshot redaction, automatic purge, hosted identity and publication release gates.
 
 ## Start here
 

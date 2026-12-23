@@ -15,6 +15,14 @@
 - Original I02 fixture CLI exited 0 in 143,619 ms with its six-request scope, six direct and six redirected TCP drops, two UDP drops and cleanup of the 54-task cgroup. No pending usage reservations or VM workdirs remained. No compatibility failure recurred on this trial.
 - Rollback: use merged `0e626d3` and retain the ignored evidence file. Local operator identity is the owner OS UID. Hashes detect mismatches and do not attest to a compromised host. Readback expires after seven days. Automatic purge, real-site identity, screenshot redaction, public artifacts and I05 remain outside scope. No services, live site, push or merge.
 
+### I04 final review
+
+[PR #5](https://github.com/zaid5098/Allvariants-/pull/5) and D071 record the final review against P09/P10, P27/P28 and P32. Restrict dismissal to eligible states and allow a revision-bound operator revocation without reading expired or missing evidence. Approval still requires readable, intact artifacts. Tests cover stale and repeated revocation plus cross-tenant denial.
+
+Final `pnpm verify:i04` exited 0 with 73 TypeScript tests, 12 guest-policy tests and two fresh offline VM runs (146,187 and 143,860 host ms). Audit `13d6f027-c606-4a88-a6b5-86802f6400df` persisted distinct attempts and two 1,148-byte integrity-checked artifacts. Navigation and image remained reviewable, layout observation-only, zero confirmed. The suite retained the I02 isolation and policy regressions. GitHub configured no required hosted checks. The earlier full I02 smoke is recorded above. No signed-off finding or external publication was created.
+
+I05 may start with separate authorization and structured synthetic evidence. D071 tracks screenshot redaction, expiry and purge, hosted identity, and local and hosted publication gates.
+
 ## I03 fixture checks
 
 **VERIFIED_AWAITING_REVIEW** · Branch `i03/fixture-checks` starts at merged `c8ce4d3`. D068 records the bounded scope. Reviewed P06 §§2–5/8, P07 §§2–4/6/8, P08 §§3–7, P27/P28 and P31/P32 against AV-A01/A02/A04–A06/A13.

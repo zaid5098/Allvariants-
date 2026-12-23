@@ -1,0 +1,57 @@
+import { randomUUID } from "node:crypto";
+import { mkdirSync } from "node:fs";
+import { DatabaseSync } from "node:sqlite";
+import { runnerConfig } from "../../packages/config/runner.js";
+import { FixtureSupervisor } from "../../packages/domain/execution.js";
+import { metered } from "../../packages/persistence/reservations.js";
+import { qemu } from "./qemu.js";
+
+const cancel = new AbortController();
+for (const event of ["SIGINT", "SIGTERM"] as const)
+	process.once(event, () => cancel.abort());
+const now = Date.now();
+async function run() {
+	const config = runnerConfig.safeParse(process.env);
+	if (process.argv.length !== 2 || !config.success) return "denied";
+	process.umask(0o077);
+	mkdirSync(".allvariant-data", { recursive: true, mode: 0o700 });
+	using db = new DatabaseSync(".allvariant-data/fixture-usage.sqlite");
+	const worker = metered(
+		db,
+		qemu,
+		Number(config.data.GLOBAL_DAILY_BROWSER_SECONDS) * 1000,
+	);
+	return await new FixtureSupervisor(worker).execute(
+		{
+			id: randomUUID(),
+			revision: "i02-v1",
+			mode: "fixture",
+			purpose: "isolation-check",
+			profile: "offline-qemu",
+			action: "GET",
+			url: "http://127.0.0.1:8080/check",
+			issuedAt: now,
+			expiresAt: now + 720000,
+			budget: {
+				requests: 6,
+				bytes: 1048576,
+				pages: 1,
+				concurrency: 1,
+				retries: 0,
+				costMicroUsd: 0,
+				wallMs: 710000,
+			},
+		},
+		cancel.signal,
+	);
+}
+const result = await run().catch(() => "containment-failed");
+console.log(
+	JSON.stringify({
+		mode: "fixture",
+		result,
+		coverageGap: result !== "verified",
+		elapsedMs: Date.now() - now,
+	}),
+);
+if (result !== "verified") process.exitCode = 1;

@@ -1,8 +1,25 @@
 # Allvariant — Progress and Milestone Register
 
-**Version:** 1.16 | **Stage:** I02 security preflight
+**Version:** 1.16 | **Stage:** I02 implementation review
 
 ## Current status
+
+## I02 implementation
+
+Branch `i02/implementation` preserves the review branch at `d283bbc`. D066 records the approved fixture topology and local budget choices. P07/P08, P16/P21, P27 §2, P28 T-A02/T-S01/T-S02 and P31/P32 apply.
+
+- **AV-A03.** Strict scope and dedicated startup profile in `packages/contracts/scope.ts`, `packages/config/runner.ts`, `db/seeds/runner.env` and `apps/runner/fixture.ts`. Exact literal URLs exclude arbitrary hosts, names, ports, ambiguous encodings, credentials and user actions. Six one-use paths cover the page, probes, gate, fixed GET and completion. Only the controlled redirect test issues a redirect. The action uses redirect rejection.
+- **AV-N01.** `scripts/preflight/` verifies isolation input hashes before downloads. An offline VM enforces the firewall independently of browser callbacks. It checks a non-root renderer, direct and redirected denial, UDP denial, live controls and cgroup cleanup. `apps/runner/qemu.ts` bounds output, checks ordered evidence and kills the process group on abort. The only supported browser path is the approved Chromium Headless Shell guest. Service workers, forms and frames are restricted by fixture CSP. Upgrade requests are refused. There are no configurable DNS names.
+- **AV-N04.** `packages/domain/execution.ts` freezes scope and handles expiry, abort and deadlines. `packages/persistence/reservations.ts` atomically reserves per UTC start day and reconciles once. An advisory file lock serializes invocations in the checkout. nftables caps aggregate loopback bytes. Guest cgroups cap memory, CPU and tasks. A missing budget or failed reservation prevents dispatch.
+- **Review and rollback.** Tests in `tests/security/execution.test.ts` and `tests/security/guest.py` cover negative cases. README and package scripts document entry points. The first CLI run failed closed when host proxy settings were absent. Permit them for package acquisition and clear them before preparing the VM. The UDP probe handles local firewall EPERM and independently requires the packet counter. Return to the preserved branch to disable the integrated workflow. Retain the ignored local usage database. No customer schema migration, external target, hosted run, merge or I03 work.
+
+### Verification on the approved host
+
+**VERIFIED_AWAITING_REVIEW** · Final `pnpm verify:i02` exited 0. The metered CLI took 155,429 host ms including setup. It reported verified, 54 worker tasks before cancellation, 63,447,040 peak bytes, 32 allowed packets, five direct and five redirected SYN drops and two UDP drops. The printed counts were rechecked after fixing the output filter for TCP flags. A separate SIGTERM during CLI setup returned cancelled with exit 1 and removed the work directory. No pending ledger reservations or temporary guest directories remained. Host timeout testing used a real subprocess group. The successful guest run exercised live Chromium cgroup cancellation.
+
+- `pnpm verify` exited 0. Scan, import boundaries, lint, formatting, typecheck, build, 57 Vitest cases, nine guest-policy tests and the disabled I01 CLI passed. The guest test suite includes a tampered firewall input. The host suite exercises twenty contenders for one remaining reservation, replay, expiry, cancellation, real subprocess timeouts, output exhaustion, interrupted reservations and rejected evidence. Quota exhaustion tests use controlled inputs without driving the host into OOM.
+- The integrated Node CLI passed in 211,968 ms. Renderer UID 10001, seccomp 2, no effective capabilities, no new privileges and separate user/PID/network namespaces. The allowed fixture served the gate, check and completion in order. nftables counted six denied direct TCP SYNs, five redirected SYNs and two UDP drops. The aggregate quota recorded 12,820 bytes. Both control listeners saw only before/after verification. The browser cgroup had 55 tasks and 61,497,344 peak bytes. Cancellation returned −9 and populated 0. A concurrent invocation exited 1 as busy. Four direct CLI checks rejected extra target arguments, disabled execution, production mode and zero allowance.
+- Reproduction hashes are pinned in `scripts/preflight/isolation.sha256`. Local script and package integrity depends on a trusted checkout. Verification covers fixed fixture connections and the configured local deny policy. The guest simulates time, the ledger is scoped to one local checkout and historical usage is charged on the starting UTC day. No production identity, real DNS target or external egress validation is implied.
 
 ## I02 infrastructure review
 
@@ -74,7 +91,7 @@ Reviewed against P17–P19, P27/P28, P31/P32 and K03. Fixed seed rollback on fix
 | Milestone | Deferred item and action |
 |---|---|
 | I01 | Local verification and review recorded above. Confirm free quota before any remote CI use. |
-| I02 | Review D065 and the passing offline VM preflight before implementation. Native and Docker limitations persist. |
+| I02 | D065 approved. Review I02 fixture implementation under D066. |
 | I07 | Select any hosted provider only after approval and evidence for adapter parity, isolated egress, private access, and cost limits. |
 | I08 | Recover the opportunity-validation inputs and source ledger when relying on their claims, or verify against documented sources directly. Confirm permission, outreach rules, and review gates before external activity. |
 | I09 / I12 | Recover and reconcile the structured catalog before enforcing exact paid tier limits or publishing paid terms. I09 also needs approved pilot terms, testing authorization, and a verified manual payment path with applicable legal, privacy, and jurisdiction review. |

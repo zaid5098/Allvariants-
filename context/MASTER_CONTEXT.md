@@ -6,7 +6,7 @@
 
 ## Current checkpoint — V16
 
-The restored V16 checkout contains the P32 I00–I13 briefs, the detailed I00 master prompt, the session checkpoint template, product strategy and setup guide. See the context index for missing artifacts and D062 for P33 routing. Current priorities: manual commercial service, fixture-first implementation, security from first code, final design/legal/customer docs deferred to actual behavior and applicable release gates. Founder allows maintained universal files. See D055–D061 and current HANDOFF. I00 is accepted. I01 fixture scaffold passed local review under D063 and D064. D065 records the I02 infrastructure preflight. Stop for review before I02 implementation. P14 remains conditional. Earlier next actions below are historical.
+The restored V16 checkout contains the P32 I00–I13 briefs, the detailed I00 master prompt, the session checkpoint template, product strategy and setup guide. See the context index for missing artifacts and D062 for P33 routing. Current priorities: manual commercial service, fixture-first implementation, security from first code, final design/legal/customer docs deferred to actual behavior and applicable release gates. Founder allows maintained universal files. See D055–D061 and current HANDOFF. I00 is accepted. I01 fixture scaffold passed local review under D063 and D064. D066 records approval of the D065 fixture topology. I02 awaits review before merge or I03. P14 remains conditional. Earlier next actions below are historical.
 
 ## 1. Identity and mission
 

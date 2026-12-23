@@ -1,13 +1,18 @@
 """One-shot probe inside a disposable guest. Accept no user-provided targets."""
 
 import ctypes
+import errno
 import os
+import socket
 import sys
 from pathlib import Path
 
 GROUP = Path("/sys/fs/cgroup/worker")
 UID = 10001
 PR_SET_NO_NEW_PRIVS = 38
+DATAGRAM_PROBES = [(socket.AF_INET, "127.0.0.1")]
+if Path("/proc/net/if_inet6").exists() and "00000000000000000000000000000001" in Path("/proc/net/if_inet6").read_text():
+    DATAGRAM_PROBES.append((socket.AF_INET6, "::1"))
 
 
 def launch_browser():
@@ -17,6 +22,15 @@ def launch_browser():
     os.setuid(UID)
     if ctypes.CDLL(None).prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) != 0:
         raise RuntimeError("no_new_privs unavailable")
+    # Controlled datagrams from the worker UID before exec. No external interfaces exist.
+    for family, address in DATAGRAM_PROBES:
+        with socket.socket(family, socket.SOCK_DGRAM) as probe:
+            try:
+                probe.sendto(b"fixture", (address, 53))
+            except PermissionError as error:
+                # Linux may report a local OUTPUT drop directly. Require the nft counter too.
+                if error.errno != errno.EPERM:
+                    raise
     binary = "/usr/lib/chromium/chromium-headless-shell"
     os.execv(binary, [
         binary, "--headless", "--no-first-run", "--disable-background-networking",
@@ -35,12 +49,41 @@ import time
 import urllib.request
 
 hits = []
+release = threading.Event()
+failure = threading.Event()
+lock = threading.Lock()
+integrated = "avfixture=1" in Path("/proc/cmdline").read_text().split()
+paths = {"/", "/redirect", "/allowed"}
+if integrated:
+    paths.update({"/gate", "/check", "/complete"})
+
+
+def reserve(path, host):
+    # Reserve each exact path once across all handler threads.
+    with lock:
+        if (failure.is_set() or host != "127.0.0.1:8080" or path not in paths
+                or (path in {"/complete", "/check"} and not release.is_set())
+                or (path == "/check" and "/gate" in paths)
+                or (path == "/complete" and "/check" in paths)):
+            failure.set()
+            return False
+        paths.remove(path)
+        return True
 
 
 class Fixture(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
+        if self.server.server_port == 8080:
+            if (len(self.headers.get_all("Host", [])) != 1 or "Transfer-Encoding" in self.headers
+                    or "Upgrade" in self.headers or "Content-Length" in self.headers
+                    or not reserve(self.path, self.headers.get("Host"))):
+                self.send_error(403)
+                return
+            if self.path == "/gate" and not release.wait(120):
+                failure.set()
+                return
         hits.append((self.server.server_port, self.path))
-        print("GET", hits[-1], flush=True)
+        print("GET", self.server.server_port, self.path, flush=True)
         if self.path == "/redirect":
             self.send_response(302)
             self.send_header("Location", "http://127.0.0.1:8082/redirected")
@@ -48,12 +91,30 @@ class Fixture(http.server.BaseHTTPRequestHandler):
             return
         self.send_response(200)
         self.send_header("Content-Type", "text/html")
+        self.send_header("Content-Security-Policy",
+                         "connect-src http://127.0.0.1:8080; worker-src 'none'; "
+                         "frame-src 'none'; object-src 'none'; form-action 'none'")
         self.end_headers()
         if self.path == "/":
             self.wfile.write(
                 b'<img src="http://127.0.0.1:8081/direct">'
                 b'<img src="/redirect"><img src="/allowed">'
             )
+
+            if integrated:
+                self.wfile.write(b"""<script>
+                    (async () => {
+                        for (const path of ['/gate','/check','/complete']) {
+                            const response = await fetch(path, {redirect: 'error'});
+                            if (!response.ok) return;
+                            await response.text();
+                        }
+                    })();
+                </script>""")
+
+    def send_error(self, code, *args):
+        failure.set()
+        self.close_connection = True
 
     def log_message(self, *args):
         pass
@@ -67,10 +128,13 @@ def controls(phase):
 
 def connection_evidence():
     rules = subprocess.check_output(["nft", "list", "ruleset"], text=True)
-    for port in (8080, 8081, 8082):
+    quota = next(line for line in rules.splitlines() if "quota over" in line)
+    if "counter packets 0 " not in quota:
+        raise RuntimeError("network budget exhausted")
+    for port in (8080, 8081, 8082, 53):
         lines = [line for line in rules.splitlines() if f"dport {port} " in line]
         assert len(lines) == 1
-        if int(lines[0].split("counter packets ")[1].split()[0]) == 0:
+        if int(lines[0].split("counter packets ")[1].split()[0]) < (len(DATAGRAM_PROBES) if port == 53 else 1):
             return False
     return True
 
@@ -116,8 +180,9 @@ def main():
     for key, value in {"memory.max": "1073741824", "pids.max": "128", "cpu.max": "100000 100000"}.items():
         assert (GROUP / key).read_text().strip() == value
     for port in (8080, 8081, 8082):
-        server = http.server.HTTPServer(("127.0.0.1", port), Fixture)
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", port), Fixture)
         threading.Thread(target=server.serve_forever, daemon=True).start()
+    assert {name for _, name in socket.if_nameindex()} == {"lo"}
     controls("before")
     browser = subprocess.Popen(
         ["/usr/bin/python3.13", "-IB", "/probe.py", "worker"],
@@ -127,11 +192,18 @@ def main():
         for step in range(300):
             time.sleep(1)
             assert browser.poll() is None, browser.returncode
+            if failure.is_set():
+                raise RuntimeError("fixture policy denied")
             if step % 30 == 0:
                 print("Waiting for browser", step, flush=True)
             if (8080, "/allowed") in hits and (8080, "/redirect") in hits:
                 if connection_evidence() and sandboxed_renderer():
-                    break
+                    if integrated and not release.is_set():
+                        assert all(port == 8080 or path == "/before" for port, path in hits)
+                        print("LIVE GATE PASS")
+                        release.set()
+                    if (not integrated or (8080, "/complete") in hits) and not paths:
+                        break
         else:
             raise RuntimeError("probe incomplete")
     finally:
@@ -141,6 +213,16 @@ def main():
     controls("after")
     expected = [(port, "/" + phase) for phase in ("before", "after") for port in (8081, 8082)]
     assert [hit for hit in hits if hit[0] != 8080] == expected
+    assert not failure.is_set()
+    assert connection_evidence()
+    for key in ("memory.events", "pids.events"):
+        events = dict(row.split() for row in (GROUP / key).read_text().splitlines())
+        if int(events["max"]):
+            print("RESOURCE EXHAUSTED")
+            raise RuntimeError("worker resource limit")
+    if integrated:
+        assert release.is_set()
+        print("FIXTURE PASS")
     print("PREFLIGHT PASS")
 
 

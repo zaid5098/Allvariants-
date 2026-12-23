@@ -22,6 +22,6 @@ echo '<fontconfig><dir>/usr/share/fonts</dir><cachedir>/tmp/fonts</cachedir></fo
 echo 'root:x:0:0:root:/root:/bin/sh
 worker:x:10001:10001:worker:/tmp:/bin/sh' > root/etc/passwd
 echo '127.0.0.1 localhost' > root/etc/hosts
-for mod in libcrc32c nfnetlink nf_tables; do xzcat "$(find tools -name "$mod.ko.xz" -print -quit)" > "root/$mod.ko"; done
+for mod in libcrc32c nfnetlink nf_tables nft_quota; do xzcat "$(find tools -name "$mod.ko.xz" -print -quit)" > "root/$mod.ko"; done
 chmod -R a+rX,go-w root
 (cd root && find . -print0 | ../tools/usr/bin/cpio --quiet --null -o -H newc --owner=0:0 > ../base.cpio)

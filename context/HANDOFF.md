@@ -1,23 +1,18 @@
 # Allvariant — Current handoff V16
 
-**I00 ACCEPTED · I01 merged · I02 infrastructure preflight awaiting review**
+**I00 accepted · I01 merged · I02 implementation awaiting review**
 
-Branch `i02/security-preflight` starts at merged main `8a8b90b`. Commit `ddfc1ee` preserves the earlier native and rootless Docker failures. Commit `4b8402d` adds only the [offline guest diagnostic](../scripts/preflight/README.md). See [D065](DECISIONS.md#d065--i02-infrastructure-preflight-pending-founder-review-2026-12-23) and [verification results](PROGRESS.md#i02-infrastructure-review).
+The founder approved D065. Branch `i02/implementation` builds on the preserved `i02/security-preflight` tip `d283bbc`. See [I02 results](PROGRESS.md#i02-implementation), [original VM trials](PROGRESS.md#i02-infrastructure-review) and D066. Review before merge or I03.
 
-Run `bash scripts/preflight/check.sh` on this Codex computer. The disposable software-emulated Linux guest demonstrated non-root renderer sandboxing, cgroup limits, allowed fixture access, independent denial of direct and redirected TCP attempts, and process-tree cancellation. The passing runtime uses Chromium Headless Shell and instruction-based guest time. The host clock bounds the whole VM. Rootless Docker remains unsuitable here. D064 still gates hosted CI.
+Run `pnpm verify` for the browser-disabled suite. On the [approved Debian host](../scripts/preflight/README.md), `pnpm verify:i02` adds one metered synthetic execution. Fresh guest checks gate the action on every run. The fixed fixture profile is independent of commercial permissions. Treat any nonzero exit as a coverage gap. Preserve the ignored local ledger for daily accounting.
 
-**Stop for review.** Decide whether to approve this specific synthetic VM topology before starting I02. Product execution stays disabled. The fixture-only guest has a root supervisor with synthetic listeners and zero external interfaces. Production needs a separate control plane, an independently enforced egress layer and a new review on the intended runtime.
-
-## Remaining I02 work after approval
-
-- Reconfirm containment on the actual integrated runner and browser version. Keep Playwright sandboxing explicit. Enforce scope revisions, expiry, permitted actions, URL and redirect validation and unsupported protocol denial. Validate DNS changes, alternate paths, WebSockets, service workers and background traffic using only controlled fixtures.
-- Prove host-clock timeout and cancellation, no lingering workers, atomic shared budgets, concurrent reservations and reconciliation. Capture redacted configuration digests and independent enforcement evidence. See P28 T-A02/T-S01/T-S02 and the P32 I02 stop rule.
+Review the exact scope, single-use path reservations, guest firewall and isolation hashes, host accounting and cancellation. Guest time is simulated. Host timers and SQLite govern elapsed allowance. Native/rootless Docker limitations persist. Hosted CI remains subject to D064. Any change to browser, kernel, topology or allowed actions requires fresh verification. Real targets require independent production controls and separate approval.
 
 ## Start here
 
 - The cloud Git checkout contains the 65 supplied Markdown documents in their specified locations, plus safe root configuration templates. P33 is registered as a supplemental founder administration proposal. D062 records its place in the roadmap.
 - Restoration commit `bec6f6f` is in [PR #1](https://github.com/zaid5098/Allvariants-/pull/1). The GitHub tree matched every committed path, file mode and blob ID.
-- The founder accepted I00. See [progress](PROGRESS.md#i00-preflight--accepted) for the evidence and [deferred blockers by milestone](PROGRESS.md#deferred-blockers-by-milestone). I02 implementation awaits review. I03–I13 remain unstarted.
+- The founder accepted I00. See [progress](PROGRESS.md#i00-preflight--accepted) for the evidence and [deferred blockers by milestone](PROGRESS.md#deferred-blockers-by-milestone). I03–I13 remain unstarted.
 - Load root AGENTS, this section, the applicable current decisions and one [task route](TASK_ROUTES.md). Open only the matching P31/P32 sections and linked domain contracts. Skip archived handoffs for current instructions.
 
 ## Product direction and constraints

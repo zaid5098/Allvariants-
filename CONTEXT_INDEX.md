@@ -17,7 +17,7 @@ Start with [AGENTS](AGENTS.md), the [current handoff](context/HANDOFF.md) and on
 | `research/EVIDENCE_LEDGER.md` and the six named research documents in the historical checkpoints and addenda below | Source IDs are preserved. Evidence and provenance cannot be confirmed from this checkout. |
 | `docs/commercial/plan-catalog.draft.json` | B05/K02/K03 are available as draft commercial references. Recover and review the structured catalog before using exact catalog values for enforcement or commercial publication. |
 
-P14 remains conditional. Customer, launch and actual-product artifacts listed as planned are stage-specific deliverables. Application manifests, tests and CI belong to later authorized implementation. I00 is accepted. I01 is the next unit eligible for separate authorization.
+P14 remains conditional. Customer, launch and actual-product artifacts listed as planned are stage-specific deliverables. I00 is accepted. I01 adds the private root workspace, tests and manual CI recipe. See README for setup and context/PROGRESS.md for verification.
 
 ## 1. Current snapshot and priorities
 

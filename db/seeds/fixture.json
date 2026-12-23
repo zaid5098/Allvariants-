@@ -1,0 +1,12 @@
+{
+  "tenantId": "ac0725d4-6c6e-47ea-8413-5c3e3ed18126",
+  "projectId": "8bf82133-698c-419c-87c5-16a342de62da",
+  "propertyId": "a4076a1b-5841-409d-9a3f-07e5e28da08c",
+  "scope": "synthetic-v1",
+  "catalog": {
+    "version": "synthetic-v1",
+    "plan": "fixture-only",
+    "requestedRuns": 0,
+    "execution": false
+  }
+}

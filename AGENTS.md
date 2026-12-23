@@ -1,6 +1,6 @@
 # Allvariant — repository instructions
 
-Status: V16 documentation and detailed master-task baseline. No product code, dependency lockfile, actual test suite or deployment exists. This file guides authorized tasks; it does not authorize implementation, internet access, spend or deployment.
+Status: V16 documentation and detailed master-task baseline. I01 adds a local fixture scaffold, lockfile and tests. No deployment exists. This file guides authorized tasks; it does not authorize implementation, internet access, spend or deployment.
 
 ## Mission and scope
 Build a platform-independent managed web QA service, first proving a local fixture-to-evidence-to-demo vertical slice. First paying customer and sustainable founder workload take precedence over speculative scale. AI is optional; the core must work without paid model access. Manual external invoices and manual approval are the initial commercial model. No self-service checkout, auto-renewal, autonomous code fixes, public API/MCP, custom model training or final brand design in the initial slice.

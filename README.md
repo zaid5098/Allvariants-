@@ -1,6 +1,6 @@
 # Allvariant
 
-**Managed web reliability, quality and remediation intelligence** — planning workspace, V16. Working name; trademark/domain/business status not verified. No executable product yet.
+**Managed web reliability, quality and remediation intelligence** — fixture-only scaffold, I01. Working name; trademark/domain/business status not verified. No browser execution or customer service yet.
 
 ## What we are building
 A reusable outside-in browser QA system: qualify prospects → permitted discovery → deterministic checks → reproduce and review evidence → private personalized demo → authorized pilot → monitoring, developer-ready issue packets and independent retest. Start as a managed service for small agencies and launched web products. No self-service billing or mandatory paid AI.
@@ -15,11 +15,19 @@ A reusable outside-in browser QA system: qualify prospects → permitted discove
 - [Documentation register](CONTEXT_INDEX.md): authoritative document inventory.
 - [Readiness review](context/CONSOLIDATION_REVIEW.md): resolved contradictions and outstanding gates.
 
-## Local and cloud setup
+## Local fixture verification
 
-Open the repository root in the existing cloud checkout or an authorized private local checkout. Start with [AGENTS](AGENTS.md), the current [handoff](context/HANDOFF.md) and the [I00 route](context/TASK_ROUTES.md#scoped-task-reading-routes--v16). Confirm Git status and available tooling before choosing the future toolchain. Current cloud observations and checks are in [progress](context/PROGRESS.md).
+Use Node 24.22.3 and pnpm 11.25.0 in a private Git checkout. Run from the repository root. Installation and advisory checks require npm registry access.
 
-The repository contains documentation and a fail-closed configuration template. Application install, build, startup and test commands will be defined with the executable workspace in I01. Keep actual environment files and private evidence outside version control.
+```sh
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm audit
+pnpm verify
+```
+
+Verification runs a masked pattern scan of the working tree, staged files and reachable Git blobs, Biome lint and formatting checks, static package import checks, strict typechecking, build, Vitest and the compiled CLI. After building, repeat just the smoke check with `pnpm fixture`. It loads the tracked synthetic profile. Existing environment variables take precedence and conflicting settings fail validation. No secrets or custom target arguments are needed.
+
+Each run creates SQLite in memory, applies migration 001, seeds a synthetic project, checks integrity and reads back the scoped property. Closing the database discards all rows. The fixture catalog grants no runs. Browser, AI, messaging and spend stay disabled. The manual GitHub Actions recipe requires separate authorization and a free runner allowance before use.
 
 ## Planned stack and structure
 TypeScript/Node, React/Vite, Hono, SQLite, Playwright; hosted adapters subject to isolation, compatibility and cost tests. See P16–P21 in `docs/architecture/`. `context/` holds current decisions and evidence, `docs/` holds scoped specs, and `prompts/` holds the supplied I00 master prompt. The register lists missing reusable guidance and research. Future apps/packages/tests/infra only as needed. No customer records in source control.
@@ -28,4 +36,4 @@ TypeScript/Node, React/Vite, Hono, SQLite, Playwright; hosted adapters subject t
 Public audits, hosted sharing, outreach, payment acceptance and recurring monitoring each have independent release gates in P27/P28/P31 and `docs/legal/LAUNCH_GATES_AND_RECORDS.md`. External invoices/signatures may use approved providers outside the application. [B05](docs/business/PRICING_AND_ECONOMICS.md), [K02](docs/commercial/PLAN_MATRIX.md) and [K03](docs/commercial/ENTITLEMENTS_AND_LIMITS.md) describe proposed pricing and limits. The structured draft catalog is missing from this checkout. Final legal texts, security audit, brand, copy and customer help are deferred to actual-product review at the appropriate stage. Essential security begins with the first code. No promises of coverage, uptime, compliance or model performance yet.
 
 ## Status
-V16 repository restoration and I00 are approved. I01–I13 remain unstarted and require separate authorization. See `context/PROGRESS.md` for evidence.
+V16 repository restoration and I00 are approved. I01 local verification is recorded in the progress register. I02–I13 remain unstarted. See `context/PROGRESS.md` for evidence.

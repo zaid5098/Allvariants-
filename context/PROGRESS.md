@@ -1,8 +1,27 @@
 # Allvariant — Progress and Milestone Register
 
-**Version:** 1.16 | **Stage:** I03 fixture checks
+**Version:** 1.16 | **Stage:** I04 evidence and review
 
 ## Current status
+
+## I04 evidence and review
+
+**VERIFIED_AWAITING_REVIEW** · Branch `i04/evidence` from latest merged main `0e626d3`. Reviewed P09 §§1–8, P10 §§1–4/6, P17, P27/P28 and P31/P32. D070 governs AV-A07/A08/N03 and T-A04/T-S06.
+
+- `apps/runner/{fixture,qemu,state,review}.ts` capture settled attempts from the local isolated runner, provide an explicit single-repeat command and expose private operator review. `packages/persistence/evidence.ts` atomically stores immutable terminal attempts, owner-scoped artifacts and review history. Readback verifies the digest, length, scope, revision and expiry. `packages/contracts/evidence.ts` discards unsupported fields and rejects invalid observations. Diagnostics carry only approved phases/reasons.
+- `packages/checks/confirmation.ts` reproduces the same assertion under comparable fixture, browser and policy inputs. Two valid attempts can produce a reviewable candidate. A local operator with a matching audit revision and review sequence must choose an allowed reason. Independent severity, confidence and commercial relevance fields avoid unsupported business or root-cause claims. Layout remains observation-only without visual evidence. A superseded review cannot regain authority on a new revision.
+- `pnpm verify` exited 0 with 72 Vitest and 12 Python tests, lint, typecheck, build, source scan and disabled-execution smoke. Evidence tests passed for reopen, missing/altered/expired artifacts, cross-tenant/project/property access, redaction canaries, stale approvals, explicit review and revocation, pass, transient, blocked and incomparable cases.
+- `node scripts/verify-evidence.mjs` exited 0. Audit `b072f7b9-68a8-48f4-a837-49f829488d54` ran original and fresh repeat in 266,567 and 158,562 host ms. Distinct attempts yielded 1,148-byte artifacts with digests `a9f9774aff4511f0a0084e63e8b8794ed750ec8a6315b87d9fbaecfd86d8a7f7` and `0790f775447b8dac38b391751f29d6e36d034cb59234bd10c17246bd515017aa`. Final CLI readback reproduced both I03 acceptance matrices and rejected stale and layout confirmations. Two reviewable candidates, one layout observation, zero confirmed. Live testing created no human review record.
+- Original I02 fixture CLI exited 0 in 143,619 ms with its six-request scope, six direct and six redirected TCP drops, two UDP drops and cleanup of the 54-task cgroup. No pending usage reservations or VM workdirs remained. No compatibility failure recurred on this trial.
+- Rollback: use merged `0e626d3` and retain the ignored evidence file. Local operator identity is the owner OS UID. Hashes detect mismatches and do not attest to a compromised host. Readback expires after seven days. Automatic purge, real-site identity, screenshot redaction, public artifacts and I05 remain outside scope. No services, live site, push or merge.
+
+### I04 final review
+
+[PR #5](https://github.com/zaid5098/Allvariants-/pull/5) and D071 record the final review against P09/P10, P27/P28 and P32. Restrict dismissal to eligible states and allow a revision-bound operator revocation without reading expired or missing evidence. Approval still requires readable, intact artifacts. Tests cover stale and repeated revocation plus cross-tenant denial.
+
+Final `pnpm verify:i04` exited 0 with 73 TypeScript tests, 12 guest-policy tests and two fresh offline VM runs (146,187 and 143,860 host ms). Audit `13d6f027-c606-4a88-a6b5-86802f6400df` persisted distinct attempts and two 1,148-byte integrity-checked artifacts. Navigation and image remained reviewable, layout observation-only, zero confirmed. The suite retained the I02 isolation and policy regressions. GitHub configured no required hosted checks. The earlier full I02 smoke is recorded above. No signed-off finding or external publication was created.
+
+I05 may start with separate authorization and structured synthetic evidence. D071 tracks screenshot redaction, expiry and purge, hosted identity, and local and hosted publication gates.
 
 ## I03 fixture checks
 

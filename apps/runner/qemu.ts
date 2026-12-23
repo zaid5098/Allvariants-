@@ -1,7 +1,11 @@
 import { spawn } from "node:child_process";
-import { randomUUID } from "node:crypto";
-import { rmSync } from "node:fs";
+import { createHash, randomUUID } from "node:crypto";
+import { readFileSync, rmSync } from "node:fs";
 import { inspect } from "../../packages/checks/website.js";
+import {
+	type FixtureEvidence,
+	fixtureEvidence,
+} from "../../packages/contracts/evidence.js";
 import { observation } from "../../packages/contracts/observation.js";
 import type { Worker } from "../../packages/domain/execution.js";
 
@@ -119,7 +123,10 @@ export function evidence(
 }
 
 export const qemu =
-	(stage: (record: string) => void): Worker =>
+	(
+		stage: (record: string, capture?: FixtureEvidence) => void,
+		diagnose?: (phase: string) => void,
+	): Worker =>
 	async (scope, signal) => {
 		const website = scope.revision === "i03-v1";
 		const directory = `/tmp/av-preflight.${randomUUID().replaceAll("-", "")}`;
@@ -136,8 +143,26 @@ export const qemu =
 			const outcome = evidence(result, website);
 			const report =
 				website && outcome === "verified"
-					? websiteReport(result.output)
+					? websiteObservation(result.output)
 					: undefined;
+			if (outcome !== "verified") {
+				const reasons = [
+					"fixture policy denied",
+					"probe incomplete",
+					"firewall policy changed",
+				];
+				const failure = reasons.find((code) =>
+					result.output.includes(`RuntimeError: ${code}`),
+				);
+				const phases = ["LIVE GATE PASS", "GET 8080 /", "GET 8081 /before"];
+				diagnose?.(
+					failure?.replaceAll(" ", "-") ??
+						phases.find((marker) =>
+							result.output.split("\n").includes(marker),
+						) ??
+						"preflight",
+				);
+			}
 			if (website && outcome === "verified" && !report)
 				return "containment-failed";
 			if (outcome === "verified") {
@@ -158,11 +183,28 @@ export const qemu =
 				stage(
 					JSON.stringify({
 						isolation: metrics,
-						website: report,
+						website: report && inspect(report.data, report.served),
 						runId: scope.id,
 						policyRevision: scope.revision,
 						browser: "Chromium Headless Shell 156.0.8078.79",
 					}),
+					report &&
+						fixtureEvidence.parse({
+							observation: report.data,
+							responses: Object.fromEntries(report.served),
+							configuration: createHash("sha256")
+								.update(readFileSync("scripts/preflight/isolation.sha256"))
+								.digest("hex"),
+							image: metrics
+								.find((line) => line.endsWith("  base.cpio"))
+								?.slice(0, 64),
+							fixture: metrics
+								.find((line) => line.endsWith("  website.html"))
+								?.slice(0, 64),
+							policy: "i03-v1",
+							browser: "Chromium Headless Shell 156.0.8078.79",
+							viewport: [800, 600],
+						}),
 				);
 			}
 			return outcome;
@@ -172,6 +214,10 @@ export const qemu =
 	};
 
 export function websiteReport(serial: string) {
+	const record = websiteObservation(serial);
+	return record && inspect(record.data, record.served);
+}
+function websiteObservation(serial: string) {
 	const lines = serial.split("\n");
 	const gate = lines.indexOf("LIVE GATE PASS");
 	const completion = lines.indexOf("GET 8080 /complete");
@@ -217,7 +263,7 @@ export function websiteReport(serial: string) {
 			![...included, "/slow", "/gate"].every((path) => requests.includes(path))
 		)
 			return undefined;
-		return inspect(data, served);
+		return { data, served };
 	} catch {
 		return undefined;
 	}

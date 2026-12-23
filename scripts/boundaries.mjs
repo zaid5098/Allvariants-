@@ -3,11 +3,18 @@ import { dirname, relative, resolve } from "node:path";
 import ts from "typescript";
 
 const allowed = {
-	checks: ["contracts"],
-	contracts: ["zod"],
+	checks: ["contracts", "checks"],
+	contracts: ["zod", "contracts"],
 	domain: ["contracts"],
 	config: ["zod"],
-	persistence: ["domain", "contracts", "node:fs", "node:sqlite"],
+	persistence: [
+		"domain",
+		"contracts",
+		"checks",
+		"node:crypto",
+		"node:fs",
+		"node:sqlite",
+	],
 };
 for (const path of readdirSync("packages", { recursive: true })) {
 	if (!path.endsWith(".ts")) continue;

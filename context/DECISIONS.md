@@ -215,3 +215,17 @@ NAV-02, ASSET-01 and UI-02 v1 evaluate bounded observations from one profile. UI
 ## D069 — I03 final review
 
 Keep D068's synthetic import and bounded check scope. Correlate the website report with the exact set of post-gate fixture requests and retain the I02 firewall and process evidence checks. Stage the report until the supervisor returns verified after VM cleanup and ledger settlement. Treat unexpected visibility or obstruction of an optional control as inconclusive. Findings remain candidates and I04 owns immutable evidence and confirmation.
+
+## D070 — I04 private synthetic evidence and review
+
+Store immutable terminal attempts, allowlisted JSON artifacts and append-only review events in a private local SQLite file. The artifact digest covers the scoped IDs, revision, timestamps, storage class and typed browser observations. A digest verifies stored bytes. Capture provenance still depends on the trusted checkout and the verified I02/I03 guest controls.
+
+An explicit repeat reserves the second and final slot for one audit and runs a fresh VM through the existing ledger and policy. Review binds to the latest attempt revision, review sequence and artifact digests. Require a local operator and a structured reason. Reproduced navigation and image candidates can be reviewed for confirmation. Repeated layout signals lack independent visual corroboration and stay observations. Confidence, localized severity and unknown commercial relevance remain separate. Retain only bounded JSON. Raw screenshots, traces, private text and publication are outside this increment. Reads and review fail closed after seven days or when required evidence is unavailable.
+
+## D071 — I04 final review and downstream release gates
+
+I04 accepts private structured fixture evidence only. Deny dismissal of healthy or otherwise ineligible outcomes. An authorized operator can append a revocation against the exact latest approval even when the artifact has expired or gone missing. Revocation never returns evidence or reopens access.
+
+- **I05 local publication.** Require an immutable approved revision, safe Markdown/JSON and report projections, consistent claim sets and expiry/revocation checks. Keep screenshot display and export disabled until P09/P27 visual redaction, metadata stripping, safe encoding and recorded review pass P28 T-S06. If any later milestone introduces screenshots, these checks become mandatory before accepting them.
+- **I07 hosted sharing.** Require scoped, expiring, revocable grants and server-side tenant authorization before hosted access. Validate hosted operator identity where applicable. Implement and test automatic retention enforcement and purge of expired artifacts and derived copies before hosting retained evidence. Document backup expiry and prove revoked or deleted material cannot reappear after restore. I11 operationalizes scheduled cleanup and recovery drills where needed.
+- **I12 authenticated customer access.** Require production identity, tenant and project role enforcement, session controls and tested offboarding and deletion. I04 local UID, logical expiry and private JSON do not satisfy those release gates.

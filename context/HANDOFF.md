@@ -1,18 +1,18 @@
 # Allvariant — Current handoff V16
 
-**I00 accepted · I01 and I02 merged · I03 final review passed**
+**I00 accepted · I01–I03 merged · I04 final review passed**
 
-Branch `i03/fixture-checks` starts at merged main `c8ce4d3`. See D068 and the [I03 results](PROGRESS.md#i03-fixture-checks). The local import retains provenance and assigns no browser authority. Browser observations run only under the approved offline fixture policy.
+Branch `i04/evidence` starts from merged `0e626d3`. See D070 and the [I04 results](PROGRESS.md#i04-evidence-and-review). The evidence CLI captures and independently repeats only the preapproved offline I03 fixture. A separate operator decision is required to confirm any eligible candidate. Layout remains an observation without visual corroboration.
 
-Run `pnpm verify` for the browser-disabled suite and `pnpm verify:i03` on the approved Debian host for the browser acceptance matrix. The existing `pnpm verify:i02` remains available. Keep the ignored ledger across runs. Guest time is simulated. External execution and hosted configuration still require separate approvals and controls.
+Use `pnpm verify` for the local suite and `pnpm verify:i04` on the approved Debian host for the two-run acceptance. [README](../README.md#i04-local-evidence) records operator commands. The ignored private SQLite file and usage ledger must be retained across runs. Keep the fixture policy and host budgets in force.
 
-See PR #4 and D069 for final review. I04 requires separate authorization. Candidate observations do not constitute confirmed issues.
+I05 requires separate authorization. D071 records screenshot redaction, automatic purge, hosted identity and publication release gates.
 
 ## Start here
 
 - The cloud Git checkout contains the 65 supplied Markdown documents in their specified locations, plus safe root configuration templates. P33 is registered as a supplemental founder administration proposal. D062 records its place in the roadmap.
 - Restoration commit `bec6f6f` is in [PR #1](https://github.com/zaid5098/Allvariants-/pull/1). The GitHub tree matched every committed path, file mode and blob ID.
-- The founder accepted I00. See [progress](PROGRESS.md#i00-preflight--accepted) for the evidence and [deferred blockers by milestone](PROGRESS.md#deferred-blockers-by-milestone). I04–I13 remain unstarted.
+- The founder accepted I00. See [progress](PROGRESS.md#i00-preflight--accepted) for the evidence and [deferred blockers by milestone](PROGRESS.md#deferred-blockers-by-milestone). I05–I13 remain unstarted.
 - Load root AGENTS, this section, the applicable current decisions and one [task route](TASK_ROUTES.md). Open only the matching P31/P32 sections and linked domain contracts. Skip archived handoffs for current instructions.
 
 ## Product direction and constraints

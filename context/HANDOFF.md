@@ -1,12 +1,12 @@
 # Allvariant — Current handoff V16
 
-**I00 accepted · I01 and I02 merged · I03 fixture checks verified, awaiting review**
+**I00 accepted · I01 and I02 merged · I03 final review passed**
 
 Branch `i03/fixture-checks` starts at merged main `c8ce4d3`. See D068 and the [I03 results](PROGRESS.md#i03-fixture-checks). The local import retains provenance and assigns no browser authority. Browser observations run only under the approved offline fixture policy.
 
 Run `pnpm verify` for the browser-disabled suite and `pnpm verify:i03` on the approved Debian host for the browser acceptance matrix. The existing `pnpm verify:i02` remains available. Keep the ignored ledger across runs. Guest time is simulated. External execution and hosted configuration still require separate approvals and controls.
 
-Review the bounded report and limitations before merging or starting I04. Candidate observations do not constitute confirmed issues.
+See PR #4 and D069 for final review. I04 requires separate authorization. Candidate observations do not constitute confirmed issues.
 
 ## Start here
 

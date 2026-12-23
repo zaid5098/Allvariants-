@@ -211,3 +211,7 @@ Bound host package preparation and preserve signal handling across repeated canc
 Keep the approved I02 VM, firewall and metering. Add a separate I03 revision with one rendered fixture page, 13 exact one-use paths, no retries, a one MiB kernel cap and the same host limits. Navigation samples are read-only browser fetches of fixed visible links. Permit only the fixed expected redirect and the existing denied redirect probe. Challenge and timeout routes are isolated diagnostic scenarios. Keep prospect fit independent of scope and retain source rows so grouping can be rebuilt or a source withdrawn.
 
 NAV-02, ASSET-01 and UI-02 v1 evaluate bounded observations from one profile. UI-02 requires agreement between two rendered-frame hit tests. No report confirms a defect. Authorization or containment failure suppresses the observation report. Dedicated evidence review and immutable artifacts belong to I04.
+
+## D069 — I03 final review
+
+Keep D068's synthetic import and bounded check scope. Correlate the website report with the exact set of post-gate fixture requests and retain the I02 firewall and process evidence checks. Stage the report until the supervisor returns verified after VM cleanup and ledger settlement. Treat unexpected visibility or obstruction of an optional control as inconclusive. Findings remain candidates and I04 owns immutable evidence and confirmation.

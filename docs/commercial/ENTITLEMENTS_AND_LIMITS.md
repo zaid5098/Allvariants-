@@ -1,6 +1,6 @@
 # Allvariant — Entitlements and limits (K03)
 
-**Status:** Design draft only. No code written. Companion: K02, `plan-catalog.draft.json`, B05. Later implementation requires P17/P18/P27/P28 and legal/billing decisions. Billing and service authorization are separate from tenant access. Never infer authorization from payment or a publicly available URL.
+**Status:** Design draft only. No code written. Companions: K02 and B05. The structured draft catalog is missing from this checkout. Later implementation requires P17/P18/P27/P28 and legal/billing decisions. Billing and service authorization are separate from tenant access. Never infer authorization from payment or a publicly available URL.
 
 ## Entities and invariants
 

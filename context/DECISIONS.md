@@ -166,3 +166,9 @@ No implementation, purchase, provider activation, runtime or Codex prompts.
 |---|---|---|---|
 | D060 | Founder clarification; proposed task decomposition | P32 remains concise index; detailed master task files per I00–I13 plus shared contract. | Better execution detail without loading all future tasks. Same milestone gates. |
 | D061 | Documentation consolidation | Strategy master and private repository setup guide added; V15 handoff archived. | One present/future vision entrypoint; no new feature or pricing commitment. |
+
+## V16 restoration
+
+| ID | Status | Decision | Rationale |
+|---|---|---|---|
+| D062 | Documentation routing proposed for review | Register P33 as a separately authorized founder administration follow-on to I06. Begin with a read-only fixture view. Preserve P23 operator and P24 tenant boundaries and defer controls to the milestones owning their services. | Reuse the shell and canonical domain services. Preserve existing release gates and manual commercial policy. Confirm the first admin slice before scheduling implementation. |

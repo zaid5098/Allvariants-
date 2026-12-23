@@ -1,10 +1,10 @@
 # Allvariant — Codex implementation prompts (P32)
 
-**V16 | 2026-12-23 | Milestone index and launchers; detailed master tasks in `prompts/I00_MASTER.md` through `prompts/I13_MASTER.md`.** No task has been executed. Authorization to prepare these prompts is not authorization to run I00 or later units. P31 owns sequence and acceptance; AGENTS owns shared boundaries; P02 owns requirements; the latest decisions govern conflicts. These prompts are not application runtime prompts.
+**V16 | Milestone index and launchers.** Use the current handoff and progress record for milestone status. P31 owns sequence and acceptance, P02 owns requirements, and AGENTS and current decisions govern boundaries.
 
 ## Detailed task files
 
-Read `prompts/MASTER_TASK_CONTRACT.md` and the matching `prompts/Ixx_MASTER.md` for ordered implementation steps, verification and boundaries. The briefs below remain the compact index; the detailed files expand them without changing P31 dependencies. Paths are relative to repository root.
+The [I00 master prompt](../../prompts/I00_MASTER.md) is available. The shared master contract and I01–I13 master prompts are missing from the checkout. Use the shared completion contract below and the matching brief. Check missing details during review before authorizing a later unit. Paths in launchers are relative to the repository root.
 
 ## How to use
 
@@ -13,13 +13,13 @@ Open the extracted private workspace in Codex, at its root. Review current HANDO
 ### First launcher (copy into Codex after reviewing this checkpoint)
 
 ```text
-Work in this private Allvariant workspace. Read AGENTS.md, context/HANDOFF.md and the current checkpoint in context/MASTER_CONTEXT.md. Read docs/engineering/32_CODEX_PROMPTS.md, prompts/MASTER_TASK_CONTRACT.md and prompts/I00_MASTER.md. Execute only I00 using the I00 route in context/TASK_ROUTES.md. This is a read-only environment and repository preflight except for continuity-document updates. Do not install dependencies, initialize Git, create source code, access live targets, spend, push or deploy. Record actual findings, missing prerequisites and the next safe action in PROGRESS.md and HANDOFF.md. Stop for my review before I01.
+Work in this private Allvariant workspace. Read AGENTS.md, context/HANDOFF.md and the current checkpoint in context/MASTER_CONTEXT.md. Read the P32 I00 brief and shared completion contract, plus prompts/I00_MASTER.md. Execute only I00 using the I00 route in context/TASK_ROUTES.md. This is a read-only environment and repository preflight except for continuity-document updates. Do not install dependencies, initialize Git, create source code, access live targets, spend, push or deploy. Record actual findings, missing prerequisites and the next safe action in context/PROGRESS.md and context/HANDOFF.md. Stop for my review before I01.
 ```
 
 ### Resume launcher
 
 ```text
-Resume the active authorized Allvariant unit, not a new milestone. Read AGENTS.md, current context/HANDOFF.md, the matching P32 section, prompts/MASTER_TASK_CONTRACT.md, matching prompts/Ixx_MASTER.md and relevant task route. Inspect the actual diff and previously recorded test evidence; do not redo verified work unnecessarily. Re-run checks affected by changes. If the unit is blocked, preserve the blocker and report a safe next action; do not bypass gates. Update the handoff and progress, then stop for review.
+Resume the active authorized Allvariant unit, not a new milestone. Read AGENTS.md, current context/HANDOFF.md, the matching P32 section, P32 shared completion contract, available matching master prompt and relevant task route. Inspect the actual diff and previously recorded test evidence; do not redo verified work unnecessarily. Re-run checks affected by changes. If the unit is blocked, preserve the blocker and report a safe next action; do not bypass gates. Update the handoff and progress, then stop for review.
 ```
 
 ### Shared completion contract (applies to every unit)
@@ -47,7 +47,7 @@ Before changes, inspect actual state, verify dependencies and current authorizat
 
 **Release:** R1  
 **Prerequisite:** I00 reviewed; local setup and any necessary install explicitly approved  
-**Read:** P17–P19/P28; K03 catalog; shared instructions and applicable P27/P28.  
+**Read:** P17–P19/P28; K03; record missing catalog; shared instructions and applicable P27/P28.
 **Requirement trace:** AV-N07/N12 (minimum; confirm full mapping in P02/P31).
 
 **Task to execute:** Select verified compatible versions from I00; pin package manager/runtime, create minimal TypeScript workspace and lockfile, config validation, domain contracts, SQLite migration and synthetic seed, CLI entrypoint and local test/lint/typecheck/build commands. Implement fail-closed config; separate fixtures from runtime data. Add a minimal least-privilege CI recipe only if useful; no remote activation.
@@ -237,6 +237,10 @@ Before changes, inspect actual state, verify dependencies and current authorizat
 **Stop boundary:** Do not build SaaS checkout, autonomous fixes, public MCP/API or training pipeline merely because this stage exists. No new spend without approval.
 
 **Founder learning:** Unit economics, feedback loops and evidence-based prioritization. Finish with the shared completion contract and stop for review.
+
+### Founder administration follow-on
+
+Execute only with separate approval after the I06 fixture workflow has verified. Read [P33](../design/33_SUPER_ADMIN_PANEL.md), the P33 task route and the P31 follow-on gate. Start with a shared-shell, founder-only read view of redacted synthetic platform status and work already supported by existing services. Check direct requests, ordinary/tenant users, revoked access and redaction. Keep tenant and operator workflows in their owners' routes. For a later authorized mutation, first verify the owning service, permissions, audit, idempotency and failure handling. Record actual checks, limitations and remaining gates, then stop for review.
 
 ## Review-only and optional work
 

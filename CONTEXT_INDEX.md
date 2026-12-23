@@ -2,11 +2,22 @@
 
 **Version:** 1.16 | **Updated:** 2026-12-23 | **Status:** Planning baseline; not an implementation or release record
 
-This register is the central inventory for the universal founder system and Allvariant. It consolidates the previously proposed file lists, including later requests for documentation, guides, legal policies, FAQ, copy, pricing restrictions and actual-product review. Paths below are proposed unless explicitly marked `DRAFT — EXISTS`. Planned files are not empty placeholders and are not claimed to exist. File names can change through a recorded decision. Create one authoritative source per responsibility; merge documents where appropriate. Do not finish every document before sales can begin.
+This register is the central inventory for the universal founder system and Allvariant. It consolidates the previously proposed file lists, including later requests for documentation, guides, legal policies, FAQ, copy, pricing restrictions and actual-product review. The current inventory takes precedence over historical checkpoint statements. Planned entries describe future outputs. Missing archive artifacts are identified below. File names can change through a recorded decision. Create one authoritative source per responsibility; merge documents where appropriate. Do not finish every document before sales can begin.
 
 ## Current checkpoint — V16 (authoritative)
 
-Repository guidance, safe configuration templates, P32 milestone index and detailed I00–I13 master tasks exist. See `prompts/MASTER_TASK_CONTRACT.md` and `prompts/Ixx_MASTER.md` (active unit only), `docs/product/PRODUCT_STRATEGY_MASTER.md` and `REPOSITORY_SETUP.md`. Start with `context/HANDOFF.md`, `AGENTS.md`, P32 and `context/TASK_ROUTES.md`; use `context/SESSION_CHECKPOINT_TEMPLATE.md` as needed. Prior handoffs archived under `context/archive/`. Historical notes below are not pending instructions. P14 remains conditional; next explicitly authorized I00 only. No app or initialized Git repository.
+Start with [AGENTS](AGENTS.md), the [current handoff](context/HANDOFF.md) and one [task route](context/TASK_ROUTES.md). The Git checkout contains 65 supplied Markdown documents and safe root templates. P32 retains all I00–I13 briefs. Only the I00 master prompt was supplied. P33 is a proposal routed by D062. Archive and checkpoint text preserves the original history.
+
+### Missing from the supplied checkout
+
+| Artifact | Effect / available route |
+|---|---|
+| `universal/` and U01–U08 listed below | Recover the original guidance when available. Use AGENTS and the applicable project standards for current repository work. |
+| `prompts/MASTER_TASK_CONTRACT.md` and `prompts/I01_MASTER.md` through `prompts/I13_MASTER.md` | Use the shared completion contract and relevant brief in [P32](docs/engineering/32_CODEX_PROMPTS.md) and the [I00 master prompt](prompts/I00_MASTER.md). Check any missing unit-specific details at review before authorizing a later unit. |
+| `research/EVIDENCE_LEDGER.md` and the six named research documents in the historical checkpoints and addenda below | Source IDs are preserved. Evidence and provenance cannot be confirmed from this checkout. |
+| `docs/commercial/plan-catalog.draft.json` | B05/K02/K03 are available as draft commercial references. Recover and review the structured catalog before using exact catalog values for enforcement or commercial publication. |
+
+P14 remains conditional. Customer, launch and actual-product artifacts listed as planned are stage-specific deliverables. Application manifests, tests and CI belong to later authorized implementation. I00 is accepted. I01 is the next unit eligible for separate authorization.
 
 ## 1. Current snapshot and priorities
 
@@ -14,20 +25,20 @@ Allvariant is a working name (availability unverified). The immediate business i
 
 Acquisition comes first: prospect discovery and qualification → permitted website intelligence → evidence-backed audits → verified findings → personalized private demo → paid pilot. Architect for recurring monitoring and client delivery without making all of them prerequisites to the first outreach. P32 development briefs are prepared on founder request; runtime prompts remain deferred. Do not finalize pricing, vendors, technical thresholds or commercial claims from earlier illustrative examples.
 
-Status vocabulary: `PLANNED`, `DRAFT — EXISTS`, `REVIEWED`, `APPROVED`, `IMPLEMENTED`, `VERIFIED`, `BLOCKED`, `NOT_APPLICABLE`, `SUPERSEDED`. A draft exists but is not necessarily founder-approved. An implementation is not necessarily verified. Every planned row below remains uncreated unless a later update says otherwise.
+Status vocabulary: `PLANNED`, `DRAFT — EXISTS`, `REVIEWED`, `APPROVED`, `IMPLEMENTED`, `VERIFIED`, `BLOCKED`, `NOT_APPLICABLE`, `SUPERSEDED`. A draft exists but is not necessarily founder-approved. An implementation is not necessarily verified. Current tables distinguish available drafts, missing archive artifacts and planned outputs.
 
-## 2. Universal system — 8 of 8 files created
+## 2. Universal system — eight files missing from checkout
 
 | ID | File (relative to `universal/`) | Responsibility | Status |
 |---|---|---|---|
-| U01 | FOUNDER_PROFILE.md | Founder goals, constraints and two-track context | DRAFT — EXISTS |
-| U02 | MENTOR_INSTRUCTIONS.md | AI guidance, critical thinking and proactive teaching | DRAFT — EXISTS |
-| U03 | ENTREPRENEURSHIP_FRAMEWORK.md | Commercial decisions, strategy and economics | DRAFT — EXISTS |
-| U04 | ENGINEERING_STANDARDS.md | Engineering quality, security and testing | DRAFT — EXISTS |
-| U05 | PRODUCT_BUILDING_FRAMEWORK.md | Product lifecycle and commercial readiness | DRAFT — EXISTS |
-| U06 | RESEARCH_FRAMEWORK.md | Research, evidence, verification and source discipline | DRAFT — EXISTS |
-| U07 | CONTEXT_PROTOCOL.md | Context routing, decision ownership and handoffs | DRAFT — EXISTS |
-| U08 | LEARNING_ROADMAP.md | Technical and entrepreneurship learning | DRAFT — EXISTS |
+| U01 | FOUNDER_PROFILE.md | Founder goals, constraints and two-track context | MISSING FROM CHECKOUT |
+| U02 | MENTOR_INSTRUCTIONS.md | AI guidance, critical thinking and proactive teaching | MISSING FROM CHECKOUT |
+| U03 | ENTREPRENEURSHIP_FRAMEWORK.md | Commercial decisions, strategy and economics | MISSING FROM CHECKOUT |
+| U04 | ENGINEERING_STANDARDS.md | Engineering quality, security and testing | MISSING FROM CHECKOUT |
+| U05 | PRODUCT_BUILDING_FRAMEWORK.md | Product lifecycle and commercial readiness | MISSING FROM CHECKOUT |
+| U06 | RESEARCH_FRAMEWORK.md | Research, evidence, verification and source discipline | MISSING FROM CHECKOUT |
+| U07 | CONTEXT_PROTOCOL.md | Context routing, decision ownership and handoffs | MISSING FROM CHECKOUT |
+| U08 | LEARNING_ROADMAP.md | Technical and entrepreneurship learning | MISSING FROM CHECKOUT |
 
 ## 3. Project context and control files
 
@@ -42,6 +53,12 @@ Status vocabulary: `PLANNED`, `DRAFT — EXISTS`, `REVIEWED`, `APPROVED`, `IMPLE
 | C06 | AGENTS.md | Scoped implementation instructions and read routes | DRAFT — EXISTS (V14) |
 | C07 | README.md | Actual setup, run and developer quickstart | DRAFT — EXISTS (V14; no runtime yet) |
 | C08 | .env.example | Safe configuration keys, no secrets | DRAFT — EXISTS (V14; no runtime yet) |
+| C09 | .gitignore | Local environment, private state and generated output patterns | DRAFT — EXISTS |
+| C10 | context/TASK_ROUTES.md | Active-unit reading routes | DRAFT — EXISTS |
+| C11 | context/CONSOLIDATION_REVIEW.md | Historical consistency review | DRAFT — EXISTS |
+| C12 | context/SESSION_CHECKPOINT_TEMPLATE.md | Resumable work and verification record | DRAFT — EXISTS |
+
+Other available guides: `REPOSITORY_SETUP.md`, `docs/product/PRODUCT_STRATEGY_MASTER.md`, `prompts/I00_MASTER.md` and historical `context/archive/HANDOFF_V14.md` / `context/archive/HANDOFF_V15.md`.
 
 ## 4. Business and entrepreneurship — pre-build, evidence-driven
 
@@ -57,11 +74,11 @@ Prefix: `docs/business/`. B01–B07 are DRAFT — EXISTS. This is project-specif
 | B06 | SALES_AND_DISTRIBUTION.md | Acquisition channel, outreach, objections, paid pilot, onboarding and retention; DRAFT — EXISTS |
 | B07 | FOUNDER_LEARNING.md | Project-specific exercises and learning log; DRAFT — EXISTS |
 
-Supporting evidence: `research/EVIDENCE_LEDGER.md` (or structured ledger), dated competitor/vendor research, prospect source references and controlled benchmark artifacts. `research/EVIDENCE_LEDGER.md` exists (E01–E70, 2026-12-22); prospect records and controlled benchmark artifacts are still planned.
+Supporting evidence: `research/EVIDENCE_LEDGER.md` (or structured ledger), dated competitor/vendor research, prospect source references and controlled benchmark artifacts. The archived ledger cited by E-series IDs is missing. Prospect records and controlled benchmark artifacts are planned.
 
-## 5. Product and engineering — 32 previously proposed specifications
+## 5. Product and engineering — P01–P33
 
-P01–P13 and P15–P32 are DRAFT — EXISTS (31/32); P14 remains PLANNED — CONDITIONAL. The numbering preserves the previous 32-file plan. Detailed domain specs own feature behavior; P32 task briefs implement P31 only after explicit authorization.
+P01–P13 and P15–P33 are present (32 drafts); P14 remains PLANNED — CONDITIONAL. Detailed domain specs own feature behavior; P32 task briefs implement P31 only after explicit authorization.
 
 | ID | Path | Responsibility |
 |---|---|---|
@@ -97,12 +114,13 @@ P01–P13 and P15–P32 are DRAFT — EXISTS (31/32); P14 remains PLANNED — CO
 | P30 | docs/engineering/30_DEPLOYMENT_AND_OPERATIONS.md | CI/CD, environments, maintenance, backups, runbooks; DRAFT — EXISTS |
 | P31 | docs/engineering/31_IMPLEMENTATION_PLAN.md | Dependency-ordered milestones and definitions of done; DRAFT — EXISTS |
 | P32 | docs/engineering/32_CODEX_PROMPTS.md | Task index and milestone implementation briefs; DRAFT — EXISTS (V15) |
+| P33 | docs/design/33_SUPER_ADMIN_PANEL.md | Proposed founder administration supplement; P31/D062 gates apply |
 
 Additional executable artifacts are generated **with implementation**: typed schemas, migrations, API contracts, sample fixtures, CI workflows, provider configuration, package manifests, runtime prompt files and evaluations. Documentation does not replace these machine-enforced assets. If AI is not necessary, P13–P15 may be reduced or marked not applicable for the first release.
 
 ## 6. Commercial packaging, pricing and restriction logic
 
-Prefix: `docs/commercial/`. K02 and K03 are DRAFT — EXISTS; remaining files planned, K01 consolidated in B05. Draft structured values: `docs/commercial/plan-catalog.draft.json`; not live billing configuration. Define scope before the paid pilot; implement limits as needed before exposure to real accounts. A manual billing workflow may be enough initially. B05 owns strategic pricing rationale; the plan catalog owns exact live values. Avoid two independent sources of price or quota truth.
+Prefix: `docs/commercial/`. K02–K06 are available drafts; K01 is consolidated in B05. The structured draft catalog is missing from this checkout. Define scope before the paid pilot; implement limits as needed before exposure to real accounts. A manual billing workflow may be enough initially. B05 owns strategic pricing rationale; the plan catalog owns exact live values. Avoid two independent sources of price or quota truth.
 
 | ID | File | Responsibility / stage |
 |---|---|---|
@@ -110,8 +128,8 @@ Prefix: `docs/commercial/`. K02 and K03 are DRAFT — EXISTS; remaining files pl
 | K02 | PLAN_MATRIX.md | Human-readable draft comparison; DRAFT — EXISTS |
 | K03 | ENTITLEMENTS_AND_LIMITS.md | Feature keys, server-side quotas, role separation, limit and override behavior; DRAFT — EXISTS |
 | K04 | USAGE_METERING.md | Atomic accounting, retry rules, storage and browser usage, reset windows |
-| K05 | BILLING_LIFECYCLE.md | Manual/automated invoice and account transitions, cancellations and upgrades |
-| K06 | BILLING_EDGE_CASES.md | Failed payment, grace, downgrade, overage, concurrency, refunds; may merge K05 |
+| K05 | MANUAL_COMMERCIAL_OPERATIONS.md | Manual invoice records, account transitions and renewals |
+| K06 | COMMERCIAL_EDGE_CASES.md | Manual exceptions, late payment, disputes, cancellation and limits |
 
 With implementation: create a versioned machine-readable plan catalog at a path chosen in P19; enforce features and quotas in backend APIs and job runners; test boundary conditions. Derive pricing-page numbers from the same data where practical. Payment processor, tax, jurisdiction and exact price remain unverified decisions. No billing integration needed purely for a free local demo.
 
@@ -155,14 +173,25 @@ Prefix: `docs/customer/`. PLANNED. Create after actual workflows are available, 
 
 ## 9. Legal, privacy, trust and commercial agreements
 
+The current framework uses L01–L04 as follows:
+
+| ID | Path |
+|---|---|
+| L01 | docs/legal/LEGAL_READINESS_FRAMEWORK.md |
+| L02 | docs/legal/JURISDICTION_REVIEW.md |
+| L03 | docs/documentation/DOCUMENTATION_AND_DISCOVERABILITY_PLAN.md |
+| L04 | docs/legal/LAUNCH_GATES_AND_RECORDS.md |
+
+The planned outputs below use the earlier register numbering. For the four colliding legacy IDs, the current routes use the framework above. Refer to the legacy outputs by filename.
+
 Prefix: `docs/legal/`. PLANNED; applicability and jurisdiction not yet settled. Drafts must match actual data practices, service scope and terms, with professional review where appropriate before reliance. A signed pilot scope and authorization may precede a general public Terms of Service. Do not imply certifications or legal compliance not established.
 
 | ID | File | Responsibility |
 |---|---|---|
-| L01 | DATA_INVENTORY_AND_FLOWS.md | Data categories, purposes, storage, processors, retention, deletion |
-| L02 | PRIVACY_POLICY.md | Actual privacy notice, contact, rights and data handling |
-| L03 | TERMS_OF_SERVICE.md | Terms and conditions, scope, obligations and limitations |
-| L04 | ACCEPTABLE_USE_POLICY.md | Authorized target scope and prohibited behavior |
+| Legacy L01 | DATA_INVENTORY_AND_FLOWS.md | Data categories, purposes, storage, processors, retention, deletion |
+| Legacy L02 | PRIVACY_POLICY.md | Actual privacy notice, contact, rights and data handling |
+| Legacy L03 | TERMS_OF_SERVICE.md | Terms and conditions, scope, obligations and limitations |
+| Legacy L04 | ACCEPTABLE_USE_POLICY.md | Authorized target scope and prohibited behavior |
 | L05 | REFUND_POLICY.md | Pilot fees, cancellation, refund and billing practices |
 | L06 | COOKIE_POLICY.md | Cookies/trackers and consent requirements, if applicable |
 | L07 | DATA_PROCESSING_AGREEMENT.md | Processor obligations and customer arrangements, if needed |
@@ -191,7 +220,7 @@ Prefix: `docs/review/`. PLANNED. These are records of actual work, not hypotheti
 
 | Gate | Priority documents | Exit criterion |
 |---|---|---|
-| G0 Universal context | U01–U08, C00, C05 | Portable draft context exists — current checkpoint |
+| G0 Universal context | U01–U08, C00, C05 | Portable draft context and archive gaps recorded |
 | G1 Business and research | C01–C04, B01–B06, evidence ledger | Credible scoped offer, buyer, constraints and source-backed alternative comparison |
 | G2 Acquisition core | P01–P11, P25–P27, relevant architecture and tests | Defined safe prospect engine, real evidence methodology and premium demo specification |
 | G3 Build preparation | P16–P23, P28–P32, C06–C08, needed P13–P15 | Coherent interfaces, testable slices, cost/security controls and implementation instructions |
@@ -209,9 +238,11 @@ G1 and G2 should proceed quickly with focused evidence, not weeks of theoretical
 - Acquisition: B03/B04/B06, P06–P11, P25–P27, W09/W11 and L14; do not assume uncreated files are available.
 - Pricing: B05/K-series, infrastructure costs and actual account restrictions. Content: W-series plus verified behavior and claims ledger.
 - Legal: L-series, actual data flows and applicable professional review. Release: Q-series, test records and support operations.
-- New chat: read this index, `context/HANDOFF.md`, current master context/decisions when available, and universal mentor instructions. Resume the next task; do not repeat completed files.
+- New chat: start with AGENTS and the current handoff. Look up the active route and any missing artifact here. Load only relevant sections and resume the authorized unit.
 
 After any meaningful batch, update this register and the handoff, record changed decisions and verify file existence. Do not put secret keys, client evidence or personal prospect information in a general context bundle. Keep a private canonical workspace; downloaded archives are snapshots. This register is intentionally comprehensive, but the number of files is not a success metric. Consolidate by ownership and create only what is needed at each stage.
+
+## Historical checkpoint notes
 
 Checkpoint 04: B06/B07 and P06/P07 created; E30–E35 added. D025/D026 pricing overlays recorded; catalog 0.2-draft. Next P08 audit, P09 evidence, P10 scoring/impact and P11 demo. Universal files unchanged.
 
@@ -219,7 +250,7 @@ Checkpoint 05: P08–P11 drafted (audit, verification, scoring and demo); E36–
 
 Checkpoint 06: P01–P05 and P12 drafted; post-V05 addenda integrated. D031–D034 record scope, substitution risk, optional model research and essential security. AV-* requirements are the future traceability anchors. Next P16–P21 architecture/contracts, then P27/P28 safety/testing and P13–P15 AI architecture/evaluation (runtime prompts held), then relevant design and release preparation. Universal and pricing files unchanged.
 
-Additional existing project-specific references (draft, not implemented):
+Historical addenda inventory (only the agent handoff is present in this checkout):
 
 | Path | Responsibility |
 |---|---|

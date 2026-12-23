@@ -9,7 +9,8 @@ allvariant/
   universal/                 # founder guidance, unchanged
   context/                   # master context, decisions, progress, handoff
   docs/                      # existing specifications and commercial docs
-  research/                  # evidence ledger and future research references
+  research/                  # recover archived evidence and research when available
+  prompts/                   # milestone master prompts
   CONTEXT_INDEX.md
   AGENTS.md                  # later: scoped coding instructions
   README.md                  # later: verified installation and run guide
@@ -64,13 +65,13 @@ Expected script contracts (names provisional): `dev` local UI/API; `audit:fixtur
 
 ## 4. Configuration and secrets
 
-Validated config at startup; fail closed on missing required values. Example categories: APP_ENV, APP_ORIGIN, DB_MODE, ARTIFACT_MODE, RUNNER_MODE, POLICY_VERSION, EXECUTION_ENABLED, MAX_CONCURRENCY, GLOBAL_DAILY_BROWSER_SECONDS, GLOBAL_MONTHLY_COST_MICROUSD, IDENTITY_ISSUER, IDENTITY_AUDIENCE, EMAIL_MODE. Secret values injected by OS/provider secret manager, not frontend build args. `.env.example` contains placeholders only; actual `.env*` ignored except safe example. No production credentials in test/CI or target browser. `VITE_*` variables public by definition; only public origin/config there. Catalog draft at `docs/commercial/plan-catalog.draft.json` remains authoritative until approved version promoted into `packages/config/catalog/`; one versioned source, generated UI/entitlement values from it, schema validation plus drift tests. Never silently expose draft pricing or plan features as live.
+Validated config at startup; fail closed on missing required values. Example categories: APP_ENV, APP_ORIGIN, DB_MODE, ARTIFACT_MODE, RUNNER_MODE, POLICY_VERSION, EXECUTION_ENABLED, MAX_CONCURRENCY, GLOBAL_DAILY_BROWSER_SECONDS, GLOBAL_MONTHLY_COST_MICROUSD, IDENTITY_ISSUER, IDENTITY_AUDIENCE, EMAIL_MODE. Secret values injected by OS/provider secret manager, not frontend build args. `.env.example` contains placeholders only; actual `.env*` ignored except safe example. No production credentials in test/CI or target browser. `VITE_*` variables public by definition; only public origin/config there. Recover the missing catalog draft at `docs/commercial/plan-catalog.draft.json` and reconcile its contents before promoting an approved version into `packages/config/catalog/`; one versioned source, generated UI/entitlement values from it, schema validation plus drift tests. Never silently expose draft pricing or plan features as live.
 
 Local evidence outside repo in restricted `.allvariant-data/` (ignored), with per-environment DB and object store paths; no raw traces, auth state, private prospect/contact data or sensitive screenshots in Git. Synthetic fixtures deliberately safe and reusable. Logs redacted and bounded. Environment isolation includes separate provider credentials, databases, storage, keys, email domains and test accounts. Staging not a copy of production personal data.
 
 ## 5. Documentation, change control and delivery
 
-Each implementation change references AV-* requirement, relevant P/K document, tests and decision if behavior changes. Keep code comments about why, not restating syntax; record limitations and actual commands/results in progress. Use small reviewable commits; no broad refactors while fixing a scoped failure. Schema/API changes have migration, compatibility and rollback plan. AGENTS.md and context/TASK_ROUTES.md route Codex by task and prohibit invented functionality or unverified test claims. No runtime or development prompts produced in this batch. Track supported capabilities in release/claim ledger before UI/marketing copy. Human review for security changes, external deployment, irreversible migrations and provider spend. CI blocks failing tests and secret leakage; deployment manual approval initially. Product documentation and FAQ written against real product usage later.
+Each implementation change references AV-* requirement, relevant P/K document, tests and decision if behavior changes. Keep code comments about why, not restating syntax; record limitations and actual commands/results in progress. Use small reviewable commits; no broad refactors while fixing a scoped failure. Schema/API changes have migration, compatibility and rollback plan. AGENTS.md and context/TASK_ROUTES.md route Codex by task and prohibit invented functionality or unverified test claims. P32 contains milestone briefs. P14 runtime prompts remain conditional. Track supported capabilities in release/claim ledger before UI/marketing copy. Human review for security changes, external deployment, irreversible migrations and provider spend. CI blocks failing tests and secret leakage; deployment manual approval initially. Product documentation and FAQ written against real product usage later.
 
 ## 6. Definition of repository-ready
 

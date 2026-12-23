@@ -4,6 +4,8 @@
 
 Owns operator interaction and minimum screens, not execution rules. Follow P02 AV-A01–A14, AV-B01–B08, AV-C01–C10, P06–P12, P18 contracts, P22 UI states and P27 security. P05 release gates determine availability. Start with one operator and a local fixture slice; multi-operator/hosted access must be verified before exposure. Internal owner and assigned operator roles are distinct; assignment and elevated capability must come from server, not a browser preference.
 
+P23 owns assigned operator workflows and existing owner-only operational controls. [P33](33_SUPER_ADMIN_PANEL.md) proposes a gated platform-level view using the same shell and canonical services. Tenant self-service remains in P24.
+
 ## 1. Proposed screen map
 
 These are navigation concepts and provisional web paths, not new API routes. Existing P18 endpoints remain canonical. Add missing query/mutation contracts with review before implementation, rather than mock endpoints or a direct DB shortcut.

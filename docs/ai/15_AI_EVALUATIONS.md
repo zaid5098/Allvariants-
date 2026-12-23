@@ -2,7 +2,7 @@
 
 **Version:** 0.1-draft | **Date:** 2026-12-22 | **Status:** evaluation protocol, no model enabled or benchmark run
 
-Read P13, P27/P28, P01, P05 and `research/SPECIALIZED_MODELS_AND_RESEARCH_STRATEGY.md`. The purpose is to prove value over deterministic code and coding-agent alternatives; not to maximize a vanity benchmark. P28 owns software verification and end-to-end comparison; this file owns AI task evaluation, data governance and future model research. NIST AI RMF generative AI profile and provider evaluation guidance (E64/E65) are methodological inputs, not certification. No runtime prompt assets until P14 is authorized.
+Read P13, P27/P28, P01 and P05. The supplemental model research is missing from this checkout. The purpose is to prove value over deterministic code and coding-agent alternatives; not to maximize a vanity benchmark. P28 owns software verification and end-to-end comparison; this file owns AI task evaluation, data governance and future model research. NIST AI RMF generative AI profile and provider evaluation guidance (E64/E65) are methodological inputs, not certification. No runtime prompt assets until P14 is authorized.
 
 ## 1. Evaluation contract
 

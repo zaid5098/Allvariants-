@@ -1,6 +1,6 @@
 # Allvariant — Pricing and Economics (B05)
 
-**Date:** 2026-12-22 | **Status:** Proposed commercial baseline, not an approved offer, implemented service or validated price. USD throughout. Exact proposed values live in `../commercial/plan-catalog.draft.json`; K02 is its human-readable view; K03 specifies enforcement. This file owns rationale and economics; K01 pricing strategy is consolidated here to avoid duplicate rules.
+**Date:** 2026-12-22 | **Status:** Proposed commercial baseline, not an approved offer, implemented service or validated price. USD throughout. The structured draft catalog is missing from this checkout. K02 preserves the human-readable comparison; K03 specifies enforcement. This file owns rationale and economics; K01 pricing strategy is consolidated here to avoid duplicate rules.
 
 ## 1. Sell a managed outcome, not a software seat
 

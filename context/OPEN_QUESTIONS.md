@@ -73,3 +73,9 @@ Confirm legal entity and postal address, trademark clearance, tax/export and pay
 - Q08/Q09/Q22: I00 confirm actual machine OS/architecture, available RAM/disk, Node/pnpm/Git versions, browser sandbox/network isolation support, Codex quota and private repo path. No installation or provider selection by assumption.
 - Q19/Q13/Q14: preserve legal/contract/authorization gates before real outreach, customer data or payments; review only at relevant stage. Documentation alone is not evidence of compliance.
 - P14 remains conditional on a justified optional model task; P32 now drafted. I00 approval and actual environment evidence outstanding. No new customer or technical validation claims.
+
+## V16 restoration gaps
+
+- Recover the artifacts listed in the context index from the complete archive. Resolve catalog discrepancies before implementing exact paid limits or publishing offers, and verify research provenance before relying on its evidence.
+- Review D062 and resolve founder administration scope and capability ownership before scheduling it. Verify privileged authentication and audit requirements at the applicable implementation gate.
+- Use the inventory in progress for I00. Confirm sandbox and independent network containment and resolve the remaining budget and toolchain questions at the relevant milestones.

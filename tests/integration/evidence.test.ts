@@ -122,11 +122,10 @@ test("durable evidence and operator decisions survive independent connections", 
 			diagnosis: "unknown",
 		});
 		expect(() =>
-			store.review(id, 2, "/missing", 0, "revoke", actor, "evidence-corrected"),
+			store.revoke(id, 2, "/missing", 0, actor, "evidence-corrected"),
 		).toThrow();
 		expect(
-			store.review(id, 2, "/missing", 1, "revoke", actor, "evidence-corrected")
-				.findings[0]?.state,
+			store.revoke(id, 2, "/missing", 1, actor, "evidence-corrected").state,
 		).toBe("superseded");
 	} finally {
 		rmSync(dir, { recursive: true, force: true });
@@ -269,4 +268,44 @@ test("healthy checks pass without a follow-up or findings", () => {
 		"pass",
 	]);
 	expect(() => store.begin(randomUUID(), id)).toThrow();
+	expect(() =>
+		store.review(id, 1, "/missing", 0, "dismiss", actor, "expected-behavior"),
+	).toThrow();
+});
+
+test("revocation survives expiry and missing evidence", () => {
+	using db = memory();
+	let now = Date.now();
+	const store = evidenceStore(db, owner, () => now);
+	const id = initial(store);
+	reproduce(store, id);
+	store.review(
+		id,
+		2,
+		"/missing",
+		0,
+		"confirm",
+		actor,
+		"fixture-expectation-checked",
+	);
+	db.prepare("DELETE FROM i04_artifact WHERE attempt=?").run(id);
+	now += 7 * 86400000;
+	expect(() => store.read(id)).toThrow();
+	expect(() =>
+		evidenceStore(db, { ...owner, tenantId: randomUUID() }).revoke(
+			id,
+			2,
+			"/missing",
+			1,
+			actor,
+			"evidence-corrected",
+		),
+	).toThrow();
+	expect(
+		store.revoke(id, 2, "/missing", 1, actor, "evidence-corrected"),
+	).toMatchObject({ state: "superseded", sequence: 2 });
+	expect(() =>
+		store.revoke(id, 2, "/missing", 1, actor, "evidence-corrected"),
+	).toThrow();
+	expect(() => store.read(id)).toThrow();
 });

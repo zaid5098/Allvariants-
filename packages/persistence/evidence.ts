@@ -309,6 +309,7 @@ export function evidenceStore(
 			)
 				throw Error("Invalid review");
 			reviewDecision.parse(decision);
+			if (decision === "revoke") throw Error("Use revocation operation");
 			return transaction(() => {
 				const current = view(audit);
 				const entry = current.findings.find((item) => item.target === target);
@@ -322,11 +323,13 @@ export function evidenceStore(
 					throw Error("Stale or missing review evidence");
 				if (
 					(decision === "confirm" && entry.state !== "reviewable") ||
-					(decision === "revoke" && entry.state !== "confirmed") ||
 					(decision === "dismiss" &&
-						(entry.state === "confirmed" ||
-							entry.state === "superseded" ||
-							entry.state === "rejected"))
+						![
+							"candidate",
+							"reviewable",
+							"intermittent",
+							"observation",
+						].includes(entry.state))
 				)
 					throw Error("Review transition denied");
 				if (!reasonCodes[decision].includes(reason))
@@ -343,6 +346,57 @@ export function evidenceStore(
 					JSON.stringify(entry.evidenceRefs),
 				);
 				return view(audit);
+			});
+		},
+		revoke(
+			audit: string,
+			revision: number,
+			target: Target,
+			sequence: number,
+			actor: string,
+			reason: string,
+		) {
+			requireId(audit);
+			if (
+				!fixtureTargets.includes(target) ||
+				!/^local-operator-\d{1,10}$/.test(actor) ||
+				!Number.isSafeInteger(sequence) ||
+				sequence < 1 ||
+				reason !== "evidence-corrected"
+			)
+				throw Error("Invalid revocation");
+			return transaction(() => {
+				const current = attempts(audit).at(-1);
+				if (!current || current.revision !== revision)
+					throw Error("Stale revocation");
+				const approval = db
+					.prepare(`SELECT sequence,decision,manifest_refs FROM i04_review
+            WHERE tenant=? AND project=? AND property=? AND attempt=? AND target=? ORDER BY sequence DESC LIMIT 1`)
+					.get(...keys, current.id, target);
+				if (
+					approval?.decision !== "confirm" ||
+					approval.sequence !== sequence ||
+					typeof approval.manifest_refs !== "string"
+				)
+					throw Error("Approval unavailable");
+				db.prepare("INSERT INTO i04_review VALUES(?,?,?,?,?,?,?,?,?,?,?)").run(
+					...keys,
+					current.id,
+					target,
+					sequence + 1,
+					actor,
+					clock(),
+					"revoke",
+					reason,
+					approval.manifest_refs,
+				);
+				return {
+					audit,
+					revision,
+					target,
+					sequence: sequence + 1,
+					state: "superseded",
+				};
 			});
 		},
 	};

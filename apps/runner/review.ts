@@ -31,17 +31,14 @@ try {
 			!/^\d$/.test(revision)
 		)
 			throw Error("Invalid review");
+		const action = reviewDecision.parse(decision);
+		const actor = `local-operator-${process.getuid?.()}`;
+		const args = [audit, Number(revision), location, Number(sequence)] as const;
 		console.log(
 			JSON.stringify(
-				store.review(
-					audit,
-					Number(revision),
-					location,
-					Number(sequence),
-					reviewDecision.parse(decision),
-					`local-operator-${process.getuid?.()}`,
-					reason,
-				),
+				action === "revoke"
+					? store.revoke(...args, actor, reason)
+					: store.review(...args, action, actor, reason),
 			),
 		);
 	} else throw Error("Invalid command");

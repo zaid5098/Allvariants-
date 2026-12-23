@@ -1,8 +1,8 @@
 # Allvariant — Current handoff V16
 
-**I00 accepted · I01 merged · I02 implementation awaiting review**
+**I00 accepted · I01 merged · I02 final review passed**
 
-The founder approved D065. Branch `i02/implementation` builds on the preserved `i02/security-preflight` tip `d283bbc`. See [I02 results](PROGRESS.md#i02-implementation), [original VM trials](PROGRESS.md#i02-infrastructure-review) and D066. Review before merge or I03.
+The founder approved D065. Branch `i02/implementation` builds on the preserved `i02/security-preflight` tip `d283bbc`. See [I02 results](PROGRESS.md#i02-implementation), [original VM trials](PROGRESS.md#i02-infrastructure-review) and D066. Final review and results are recorded in D067 and PR #3. Start I03 only with separate authorization.
 
 Run `pnpm verify` for the browser-disabled suite. On the [approved Debian host](../scripts/preflight/README.md), `pnpm verify:i02` adds one metered synthetic execution. Fresh guest checks gate the action on every run. The fixed fixture profile is independent of commercial permissions. Treat any nonzero exit as a coverage gap. Preserve the ignored local ledger for daily accounting.
 

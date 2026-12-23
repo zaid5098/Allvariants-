@@ -1,11 +1,12 @@
 # Allvariant — Current handoff V16
 
-**V16 repository restoration | Ready for review**
+**V16 restoration approved | I00 accepted**
 
 ## Start here
 
 - The cloud Git checkout contains the 65 supplied Markdown documents in their specified locations, plus safe root configuration templates. P33 is registered as a supplemental founder administration proposal. D062 records its place in the roadmap.
-- Review the restoration and the gaps in [progress](PROGRESS.md) and the [register](../CONTEXT_INDEX.md#current-checkpoint--v16-authoritative). The next separately authorized milestone is I00. I00–I13 remain unstarted.
+- Restoration commit `bec6f6f` is in [PR #1](https://github.com/zaid5098/Allvariants-/pull/1). The GitHub tree matched every committed path, file mode and blob ID.
+- The founder accepted I00. See [progress](PROGRESS.md#i00-preflight--accepted) for the evidence and [deferred blockers by milestone](PROGRESS.md#deferred-blockers-by-milestone). I01–I13 remain unstarted. I01 requires separate authorization in a future development session.
 - Load root AGENTS, this section, the applicable current decisions and one [task route](TASK_ROUTES.md). Open only the matching P31/P32 sections and linked domain contracts. Skip archived handoffs for current instructions.
 
 ## Product direction and constraints
@@ -15,7 +16,7 @@ Security controls from first code, detailed code audit progressively; no live ta
 
 ## Actual state and unresolved gates
 
-The cloud tool inventory is recorded in [progress](PROGRESS.md). Browser sandbox and independent network containment still need verification. Recover the shared master contract, I01–I13 master files, universal guidance, research sources and structured plan catalog from the complete archive if available. I00 can use its supplied master file and the P32 shared completion contract. Catalog validation, exact paid entitlements, budget, provider parity and operational/legal readiness remain open. P14 remains conditional.
+The user/network namespace probe failed on the read-only UID map. Rootless Docker responded over its local socket and is a candidate for I02 containment. Its image cache was empty. Browser launch and independently enforced fixture egress policy remain unverified. The missing structured catalog blocks exact paid entitlements and publication; detailed prompts and archive references can be recovered as needed. Codex quota and future spend remain unconfirmed. P14 remains conditional.
 
 ## Session continuity
-At each unit/substep end, update this current handoff with state, verified evidence, blockers, changed paths/decision IDs and the next bounded action. Update PROGRESS and relevant index/decisions/questions. Use SESSION_CHECKPOINT_TEMPLATE for detailed records when needed. Keep this file concise and archive prior handoffs when useful. Historical material: `context/archive/HANDOFF_V14.md` and `context/archive/HANDOFF_V15.md` (preserve prior versions); not active instructions. No remote repository update claimed.
+At each unit/substep end, update this current handoff with state, verified evidence, blockers, changed paths/decision IDs and the next bounded action. Update PROGRESS and relevant index/decisions/questions. Use SESSION_CHECKPOINT_TEMPLATE for detailed records when needed. Keep this file concise and archive prior handoffs when useful. Historical material: `context/archive/HANDOFF_V14.md` and `context/archive/HANDOFF_V15.md` (preserve prior versions); not active instructions.

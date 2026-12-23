@@ -4,12 +4,42 @@
 
 ## Current status
 
-The existing cloud checkout is the review workspace. I00–I13 remain unstarted. The current handoff and the gap inventory in the context index supersede availability claims in historical checkpoints.
+The restoration is approved and persisted on the PR branch. I00 is ACCEPTED. I01–I13 remain unstarted. The current handoff and the gap inventory in the context index supersede availability claims in historical checkpoints.
 
 - Cloud inventory: Linux x86_64, 5 logical CPUs, approximately 34 GB RAM and 60 GB free workspace disk. Git 2.56.1, Node 24.22.3, pnpm 11.25.0, Chromium 156.0.8078.79, Python 3.12.14 and Docker CLI 29.9.2 reported available. Browser launch, Docker daemon access and independent egress have yet to be proven. The executable workspace will choose and pin its own supported toolchain.
 - Repository checks passed: `git fsck --full` and `git diff HEAD --check`. Python standard-library checks confirmed 65 preserved, readable Markdown files (40 byte-for-byte unchanged, 25 edited), 53 resolved local links including 11 heading anchors, all 14 P31/P32/task-route rows aligned, and 32 present numbered specs plus conditional P14. P33 and the current L01–L04 ownership were verified.
 - Configuration checks passed: `git check-ignore` covered eight local secret, state, dependency and output examples. The environment template remains trackable and contains blank or fail-closed values. The 24 external Markdown URLs were left unqueried. Application install, lint, typecheck, build and product tests are inapplicable at this checkpoint.
-- Pending review: V16 restoration. Next separately authorized unit: I00.
+- The founder approved I00 and authorized the V16 documentation merge. I01 requires separate authorization, including any installation.
+
+## I00 preflight — accepted
+
+**Trace:** I00 / R0, AV-N12. The founder approved the V16 restoration and authorized I00 only. At preflight start the checkout at `/workspace/Allvariants-` was clean on `docs/v16-restoration`. GitHub reported private visibility and main as the default branch. PR #1 pointed to `bec6f6f68c38f3f090793e8edbeb121d601c3b50`. A comparison of GitHub's recursive Git tree with `git ls-tree -rz HEAD` matched all 67 blob paths, modes and object IDs, including the 65 Markdown files and both safe configuration files.
+
+| Check | Actual result |
+|---|---|
+| `uname -srmo`, OS release, `nproc`, `free -m`, `df -h .`, cgroup limits | Debian 13, x86_64, Linux 6.18.64, 5 visible logical CPUs with a 4-CPU cgroup quota, 32 GiB cgroup memory limit, about 60 GiB free workspace disk. |
+| Tool version commands | Git 2.56.1, Node 24.22.3, pnpm 11.25.0, Corepack 0.36.0, Chromium 156.0.8078.79, Python 3.12.14 and Docker CLI 29.9.2. Each exited 0. |
+| Required checkout paths, `git fsck --full --no-dangling`, local config and ignore checks | Passed. Config example uses disabled execution, AI and email settings and zero resource budgets. Actual environment files were absent at the root. |
+| `unshare --user --map-root-user --net true` | Exit 1. The UID map was read-only. Direct namespace creation through this path is unavailable. |
+| Local Docker version/info and image inventory | Local server 29.9.2, rootless with seccomp reported. No cached images. Container startup and egress were untested. `/dev/kvm` absent. |
+
+**Archive assessment.** The structured catalog is the substantive gap before enforcing or publishing exact paid tiers and quotas. I01's catalog validation could use a clearly labeled synthetic fixture after scope approval, with no representation of paid limits. P17–P19, P27/P28, K03 and P32 give enough direction to propose the fixture-only I01 scope. The missing shared master contract and 13 expanded prompts add execution detail and should be reconciled if recovered. P32 provides the existing reviewed brief and shared completion instructions for each unit. Eight universal guides are reference material. The seven absent research artifacts, including the evidence ledger, matter when source provenance or specific claims are relied on. They do not block the local scaffold. P14 is conditional and deferred.
+
+**Proposed I01 for later approval.** Evaluate pinning the detected Node 24.22.3 and pnpm 11.25.0 with a minimal strict TypeScript workspace, validated config, local SQLite migration and synthetic seed, narrow CLI and reproducible test/build commands. Verify dependency compatibility as part of that unit. Keep external integrations disabled. Before I02 browser execution, review a rootless Docker fixture network or another approved isolated environment, then prove allowed fixture traffic and independent denial of outside connections, alongside browser sandboxing. Codex quota and future spend are unknown. No installs, image pulls, browser execution, application tests or development began in I00. Only the current handoff and progress records were edited during I00.
+
+### Deferred blockers by milestone
+
+| Milestone | Deferred item and action |
+|---|---|
+| I01 | Obtain separate implementation and installation authorization. Verify candidate Node/pnpm pins and dependency compatibility. Confirm available quota and any permitted spend before relying on them. Review use of a synthetic catalog fixture for schema validation. |
+| I02 | The direct namespace probe failed. Rootless Docker is reachable but the image cache is empty. Establish an approved fixture network and verify browser sandboxing, independent egress denial, and allowed fixture connections before browser execution. |
+| I07 | Select any hosted provider only after approval and evidence for adapter parity, isolated egress, private access, and cost limits. |
+| I08 | Recover the opportunity-validation inputs and source ledger when relying on their claims, or verify against documented sources directly. Confirm permission, outreach rules, and review gates before external activity. |
+| I09 / I12 | Recover and reconcile the structured catalog before enforcing exact paid tier limits or publishing paid terms. I09 also needs approved pilot terms, testing authorization, and a verified manual payment path with applicable legal, privacy, and jurisdiction review. |
+| I11 | Verify scheduler recovery, metering, and rollback against the approved runner and service topology before recurring operation. |
+| I13 / conditional P14 | Recover or replace relevant research evidence before relying on it in benchmarks or business claims. Runtime prompts and paid AI remain conditional on an evaluated need and separate approval. |
+| P33 after I06 | Resolve the proposed founder capability boundary and first slice under separate authorization. Hosted access depends on I07. Any mutations depend on their owning milestone and evidence for access, audit, and safe side effects. |
+| I01–I13 when applicable | The missing shared contract, expanded prompts, and universal guidance can supplement the corresponding task. Use available project specifications and P32 in the meantime, and resolve any material requirement gap before affected work. |
 
 ## 1. Historical workstream records
 

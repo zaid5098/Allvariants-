@@ -1,6 +1,6 @@
 # Allvariant — Codex implementation prompts (P32)
 
-**V16 | Milestone index and launchers.** I00–I13 remain unstarted. P31 owns sequence and acceptance, P02 owns requirements, and AGENTS and current decisions govern boundaries.
+**V16 | Milestone index and launchers.** Use the current handoff and progress record for milestone status. P31 owns sequence and acceptance, P02 owns requirements, and AGENTS and current decisions govern boundaries.
 
 ## Detailed task files
 

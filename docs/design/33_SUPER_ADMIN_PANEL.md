@@ -83,7 +83,7 @@ List APIs use bounded pagination, allowlisted filters/sorts and permission-scope
 
 ## 8. Codex task routing
 
-Use the P32 founder administration follow-on brief for execution and P31 for dependencies. Reconciliation of the documentation is complete pending review. The first authorized slice is a founder-only read view in the existing shell after I06. The module and acceptance tables govern any later capabilities when their owning services are enabled and separately approved.
+Use the P32 founder administration follow-on brief for execution and P31 for dependencies. Reconciliation of the documentation is complete pending review. The proposed first slice is a founder-only read view in the existing shell after I06. The module and acceptance tables govern any later capabilities when their owning services are enabled and separately approved.
 
 ## 9. Documentation integration checklist
 

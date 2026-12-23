@@ -19,7 +19,9 @@
 		"fixture": "node --env-file=.env.example dist/apps/runner/cli.js",
 		"verify": "pnpm scan && pnpm lint && pnpm format:check && pnpm typecheck && pnpm build && pnpm test && pnpm fixture",
 		"audit:fixture": "node --env-file=db/seeds/runner.env dist/apps/runner/fixture.js",
-		"verify:i02": "pnpm verify && pnpm audit:fixture"
+		"verify:i02": "pnpm verify && pnpm audit:fixture",
+		"import:prospects": "node dist/apps/runner/prospects.js",
+		"verify:i03": "pnpm verify && bash -o pipefail -c \"node --env-file=db/seeds/runner.env dist/apps/runner/fixture.js --website-checks | node scripts/verify-website.mjs\""
 	},
 	"dependencies": {
 		"zod": "4.6.7"

@@ -37,7 +37,7 @@ def launch_browser():
     binary = "/usr/lib/chromium/chromium-headless-shell"
     os.execv(binary, [
         binary, "--headless", "--no-first-run", "--disable-background-networking",
-        "--user-data-dir=/tmp/profile", "http://127.0.0.1:8080/",
+        "--window-size=800,600", "--user-data-dir=/tmp/profile", "http://127.0.0.1:8080/",
     ])
 
 
@@ -46,6 +46,8 @@ if sys.argv[1:] == ["worker"]:
     launch_browser()
 
 import http.server
+import json
+import re
 import subprocess
 import threading
 import time
@@ -57,8 +59,16 @@ failure = threading.Event()
 lock = threading.Lock()
 integrated = "avfixture=1" in Path("/proc/cmdline").read_text().split()
 paths = {"/", "/redirect", "/allowed"}
+website = "avwebsite=1" in Path("/proc/cmdline").read_text().split()
+website_responses = {
+    "/healthy": 200, "/missing": 404, "/expected": 302, "/landing": 200,
+    "/challenge": 403, "/slow": 200, "/image": 200, "/missing-image": 404,
+}
+observation = None
+if website:
+    paths.update(website_responses)
 if integrated:
-    paths.update({"/gate", "/check", "/complete"})
+    paths.update({"/gate", "/complete"} if website else {"/gate", "/check", "/complete"})
 
 
 def reserve(path, host):
@@ -67,7 +77,8 @@ def reserve(path, host):
         if (failure.is_set() or host != "127.0.0.1:8080" or path not in paths
                 or (path in {"/complete", "/check"} and not release.is_set())
                 or (path == "/check" and "/gate" in paths)
-                or (path == "/complete" and "/check" in paths)):
+                or (website and path in website_responses and not release.is_set())
+                or (path == "/complete" and ("/check" in paths or website and paths != {"/complete"}))):
             failure.set()
             return False
         paths.remove(path)
@@ -84,6 +95,7 @@ class Fixture(http.server.BaseHTTPRequestHandler):
         return True
 
     def do_GET(self):
+        global observation
         if self.server.server_port == 8080:
             if (len(self.headers.get_all("Host", [])) != 1 or "Transfer-Encoding" in self.headers
                     or "Upgrade" in self.headers or "Content-Length" in self.headers
@@ -93,6 +105,17 @@ class Fixture(http.server.BaseHTTPRequestHandler):
             if self.path == "/gate" and not release.wait(120):
                 failure.set()
                 return
+        if website and self.path == "/complete":
+            values = self.headers.get_all("X-Fixture-Observation", [])
+            # Fixed, bounded observations only. No page text or arbitrary strings reach serial.
+            if len(values) != 1 or len(values[0]) > 800 or not re.fullmatch(r'[a-zA-Z0-9/_,:\[\]{}" -]+', values[0]):
+                self.send_error(403)
+                return
+            try:
+                observation = json.dumps(json.loads(values[0]), separators=(",", ":"))
+            except ValueError:
+                self.send_error(403)
+                return
         hits.append((self.server.server_port, self.path))
         print("GET", self.server.server_port, self.path, flush=True)
         if self.path == "/redirect":
@@ -100,18 +123,31 @@ class Fixture(http.server.BaseHTTPRequestHandler):
             self.send_header("Location", "http://127.0.0.1:8082/redirected")
             self.end_headers()
             return
-        self.send_response(200)
-        self.send_header("Content-Type", "text/html")
+        status = website_responses.get(self.path, 200) if website else 200
+        if website and self.path == "/slow":
+            time.sleep(3)
+            self.close_connection = True
+            return
+        self.send_response(status)
+        if website and self.path in website_responses:
+            print("SERVED", self.path, status, flush=True)
+        if website and self.path == "/expected":
+            self.send_header("Location", "/landing")
+        if website and self.path == "/challenge":
+            self.send_header("X-Fixture-Challenge", "1")
+        self.send_header("Content-Type", "image/svg+xml" if website and self.path in {"/image", "/missing-image"} else "text/html")
         self.send_header("Content-Security-Policy",
                          "connect-src http://127.0.0.1:8080; worker-src 'none'; "
                          "frame-src 'none'; object-src 'none'; form-action 'none'")
         self.end_headers()
         if self.path == "/":
+            if website:
+                self.wfile.write(Path("/website.html").read_bytes())
+                return
             self.wfile.write(
                 b'<img src="http://127.0.0.1:8081/direct">'
                 b'<img src="/redirect"><img src="/allowed">'
             )
-
             if integrated:
                 self.wfile.write(b"""<script>
                     (async () => {
@@ -122,6 +158,9 @@ class Fixture(http.server.BaseHTTPRequestHandler):
                         }
                     })();
                 </script>""")
+
+        if website and self.path == "/image":
+            self.wfile.write(b'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><rect width="16" height="16"/></svg>')
 
     def send_error(self, code, *args):
         failure.set()
@@ -236,6 +275,9 @@ def main():
             raise RuntimeError("worker resource limit")
     if integrated:
         assert release.is_set()
+        if website:
+            assert observation is not None
+            print("WEBSITE " + observation)
         print("FIXTURE PASS")
     print("PREFLIGHT PASS")
 

@@ -1,0 +1,4 @@
+[
+ {"company":"Synthetic Studio","url":"https://FIXTURE.invalid:443/#sample","cohort":"synthetic","source":{"id":"manual-one","kind":"manual-fixture"},"factors":[4,null,3,4,3,2]},
+ {"company":"Synthetic Studio","url":"https://fixture.invalid/","cohort":"synthetic","source":{"id":"manual-two","kind":"manual-fixture"},"factors":[null,null,null,null,null,null]}
+]

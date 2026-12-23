@@ -1,6 +1,8 @@
 import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { rmSync } from "node:fs";
+import { inspect } from "../../packages/checks/website.js";
+import { observation } from "../../packages/contracts/observation.js";
 import type { Worker } from "../../packages/domain/execution.js";
 
 export async function boundedProcess(
@@ -49,7 +51,10 @@ export async function boundedProcess(
 	}
 }
 
-export function evidence(result: Awaited<ReturnType<typeof boundedProcess>>) {
+export function evidence(
+	result: Awaited<ReturnType<typeof boundedProcess>>,
+	website = false,
+) {
 	if (
 		result.overflow ||
 		result.output.split("\n").includes("RESOURCE EXHAUSTED")
@@ -65,7 +70,7 @@ export function evidence(result: Awaited<ReturnType<typeof boundedProcess>>) {
 		"GET 8080 /",
 		"LIVE GATE PASS",
 		"GET 8080 /gate",
-		"GET 8080 /check",
+		...(website ? [] : ["GET 8080 /check"]),
 		"GET 8080 /complete",
 		"cancel -9 populated 0",
 		"GET 8081 /after",
@@ -113,34 +118,107 @@ export function evidence(result: Awaited<ReturnType<typeof boundedProcess>>) {
 	return "verified";
 }
 
-export const qemu: Worker = async (_, signal) => {
-	const directory = `/tmp/av-preflight.${randomUUID().replaceAll("-", "")}`;
-	try {
-		const result = await boundedProcess(
-			"/bin/bash",
-			["scripts/preflight/check.sh", "fixture", directory],
-			signal,
-		);
-		const outcome = evidence(result);
-		if (outcome === "verified") {
-			const metrics = result.output
-				.split("\n")
-				.filter(
-					(line) =>
-						/^(?:[a-f0-9]{64} {2}(?:base\.cpio|init|rules|probe\.py|run\.sh)|worker tasks \d+|peak bytes \d+|renderer \d+ uid=10001 seccomp=2 nnp=1 caps=0 separate user,pid,net)$/.test(
-							line,
-						) ||
-						/^\s*meta skuid 10001 ip daddr 127\.0\.0\.1 tcp dport 808[012] [a-z0-9 ()&|=]*counter packets \d+ bytes \d+ (drop|accept)$/.test(
-							line,
-						) ||
-						/^\s*meta skuid 10001 udp dport 53 counter packets \d+ bytes \d+ drop$/.test(
-							line,
-						),
+export const qemu =
+	(stage: (record: string) => void): Worker =>
+	async (scope, signal) => {
+		const website = scope.revision === "i03-v1";
+		const directory = `/tmp/av-preflight.${randomUUID().replaceAll("-", "")}`;
+		try {
+			const result = await boundedProcess(
+				"/bin/bash",
+				[
+					"scripts/preflight/check.sh",
+					website ? "website" : "fixture",
+					directory,
+				],
+				signal,
+			);
+			const outcome = evidence(result, website);
+			const report =
+				website && outcome === "verified"
+					? websiteReport(result.output)
+					: undefined;
+			if (website && outcome === "verified" && !report)
+				return "containment-failed";
+			if (outcome === "verified") {
+				const metrics = result.output
+					.split("\n")
+					.filter(
+						(line) =>
+							/^(?:[a-f0-9]{64} {2}(?:base\.cpio|init|rules|probe\.py|run\.sh|website\.html)|worker tasks \d+|peak bytes \d+|renderer \d+ uid=10001 seccomp=2 nnp=1 caps=0 separate user,pid,net)$/.test(
+								line,
+							) ||
+							/^\s*meta skuid 10001 ip daddr 127\.0\.0\.1 tcp dport 808[012] [a-z0-9 ()&|=]*counter packets \d+ bytes \d+ (drop|accept)$/.test(
+								line,
+							) ||
+							/^\s*meta skuid 10001 udp dport 53 counter packets \d+ bytes \d+ drop$/.test(
+								line,
+							),
+					);
+				stage(
+					JSON.stringify({
+						isolation: metrics,
+						website: report,
+						runId: scope.id,
+						policyRevision: scope.revision,
+						browser: "Chromium Headless Shell 156.0.8078.79",
+					}),
 				);
-			console.log(JSON.stringify({ isolation: metrics }));
+			}
+			return outcome;
+		} finally {
+			rmSync(directory, { recursive: true, force: true });
 		}
-		return outcome;
-	} finally {
-		rmSync(directory, { recursive: true, force: true });
+	};
+
+export function websiteReport(serial: string) {
+	const lines = serial.split("\n");
+	const gate = lines.indexOf("LIVE GATE PASS");
+	const completion = lines.indexOf("GET 8080 /complete");
+	const end = lines.indexOf("FIXTURE PASS");
+	const reports = lines.filter((line) => line.startsWith("WEBSITE "));
+	if (
+		reports.length !== 1 ||
+		gate < 0 ||
+		completion <= gate ||
+		end <= completion
+	)
+		return undefined;
+	const report = reports[0] ?? "";
+	if (lines.indexOf(report) <= completion || lines.indexOf(report) >= end)
+		return undefined;
+	try {
+		const data = observation.parse(JSON.parse(report.slice(8)));
+		const served = new Map<string, number>();
+		const requests = lines
+			.slice(gate + 1, completion)
+			.filter((line) => line.startsWith("GET 8080 "))
+			.map((line) => line.slice(9));
+		for (const line of lines.slice(gate + 1, completion)) {
+			const match = /^SERVED (\/[a-z-]+) (\d{3})$/.exec(line);
+			if (match?.[1] && match[2]) {
+				if (served.has(match[1])) return undefined;
+				served.set(match[1], Number(match[2]));
+			}
+		}
+		const included = [
+			"/healthy",
+			"/missing",
+			"/expected",
+			"/landing",
+			"/challenge",
+			"/image",
+			"/missing-image",
+		];
+		if (
+			served.size !== included.length ||
+			!included.every((path) => served.has(path)) ||
+			requests.length !== included.length + 2 ||
+			![...included, "/slow", "/gate"].every((path) => requests.includes(path))
+		)
+			return undefined;
+		return inspect(data, served);
+	} catch {
+		return undefined;
 	}
-};
+}

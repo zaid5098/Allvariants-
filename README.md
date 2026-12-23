@@ -1,6 +1,6 @@
 # Allvariant
 
-**Managed web reliability, quality and remediation intelligence** — fixture-only runner, I02. Working name; trademark/domain/business status not verified. The browser is restricted to the built-in synthetic fixture.
+**Managed web reliability, quality and remediation intelligence** — fixture-only runner, I03. Working name; trademark/domain/business status not verified. The browser is restricted to the built-in synthetic fixture.
 
 ## What we are building
 A reusable outside-in browser QA system: qualify prospects → permitted discovery → deterministic checks → reproduce and review evidence → private personalized demo → authorized pilot → monitoring, developer-ready issue packets and independent retest. Start as a managed service for small agencies and launched web products. No self-service billing or mandatory paid AI.
@@ -35,6 +35,12 @@ Use Python 3.12+ on Linux for the guest policy tests. Run `pnpm verify:i02` on t
 
 The operator profile in `db/seeds/runner.env` permits one fixed GET after live security checks. The regular `pnpm verify` keeps the browser disabled. Each isolated run downloads checksum-pinned build inputs. The local SQLite usage ledger under `.allvariant-data/` accounts for host time including setup. Preserve it across runs to enforce the daily limit.
 
+## I03 synthetic website checks
+
+After `pnpm build`, import synthetic rows with `pnpm import:prospects < db/seeds/prospects.json`. Add `--withdraw manual-one` to rebuild the grouping without that source while retaining the audit rows. The import produces local JSON and does not authorize browsing.
+
+On the approved Debian host, run `pnpm verify:i03` to assert the seeded browser outcomes. Use `pnpm audit:fixture --website-checks` to inspect the report. Candidates require a separate review.
+
 ## Planned stack and structure
 TypeScript/Node, React/Vite, Hono, SQLite, Playwright; hosted adapters subject to isolation, compatibility and cost tests. See P16–P21 in `docs/architecture/`. `context/` holds current decisions and evidence, `docs/` holds scoped specs, and `prompts/` holds the supplied I00 master prompt. The register lists missing reusable guidance and research. Future apps/packages/tests/infra only as needed. No customer records in source control.
 
@@ -42,4 +48,4 @@ TypeScript/Node, React/Vite, Hono, SQLite, Playwright; hosted adapters subject t
 Public audits, hosted sharing, outreach, payment acceptance and recurring monitoring each have independent release gates in P27/P28/P31 and `docs/legal/LAUNCH_GATES_AND_RECORDS.md`. External invoices/signatures may use approved providers outside the application. [B05](docs/business/PRICING_AND_ECONOMICS.md), [K02](docs/commercial/PLAN_MATRIX.md) and [K03](docs/commercial/ENTITLEMENTS_AND_LIMITS.md) describe proposed pricing and limits. The structured draft catalog is missing from this checkout. Final legal texts, security audit, brand, copy and customer help are deferred to actual-product review at the appropriate stage. Essential security begins with the first code. No promises of coverage, uptime, compliance or model performance yet.
 
 ## Status
-V16 repository restoration and I00 are approved. I01 local verification is recorded in the progress register. I02 passed final review. I03–I13 remain unstarted. See `context/PROGRESS.md` for evidence.
+V16 repository restoration and I00 are approved. I01 local verification is recorded in the progress register. I02 passed final review. I03 passed final review. I04–I13 remain unstarted. See `context/PROGRESS.md` for evidence.

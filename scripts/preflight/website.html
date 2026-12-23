@@ -1,0 +1,70 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Synthetic website fixtures</title>
+<style>
+section { position:relative; width:250px; height:100px; }
+.cover { position:absolute; inset:0; background:#bbb; }
+</style>
+<section><a id="healthy" href="/healthy">Healthy details</a></section>
+<section><a id="defective" href="/missing">Defective details</a><div class="cover"></div></section>
+<section><a id="hidden" href="/healthy" hidden>Optional details</a></section>
+<a href="/expected" id="expected">Expected redirect</a>
+<a href="/challenge" id="challenge">Challenge</a>
+<a href="/slow" id="slow">Slow response</a>
+<a href="http://127.0.0.1:8081/excluded" id="policy">Outside scope</a>
+<a href="/purchase" id="action">State-changing action</a>
+<img hidden src="http://127.0.0.1:8081/direct" alt=""><img hidden src="/redirect" alt=""><img hidden src="/allowed" alt="">
+<script>
+(async () => {
+  const gate = await fetch('/gate', {redirect:'error'});
+  if (!gate.ok) return;
+  const route = async (id, path, allowRedirect = false) => {
+    const target = document.getElementById(id).href;
+    if (target !== location.origin + path) throw new Error('fixture route mismatch');
+    try {
+      const response = await fetch(target, {
+        signal: AbortSignal.timeout(1500), redirect: allowRedirect ? 'follow' : 'error'
+      });
+      const challenge = response.headers.get('X-Fixture-Challenge') === '1';
+      await response.arrayBuffer();
+      return [response.status, new URL(response.url).pathname, response.redirected, challenge];
+    } catch (error) {
+      return [error.name === 'TimeoutError' ? 'timeout' : 'transport'];
+    }
+  };
+  const image = async path => {
+    const image = document.createElement('img');
+    image.width = image.height = 16;
+    document.body.append(image);
+    const loaded = await new Promise(resolve => {
+      const timer = setTimeout(() => resolve('timeout'), 1500);
+      const finish = value => { clearTimeout(timer); resolve(value); };
+      image.onload = () => finish(image.naturalWidth > 0 ? 'loaded' : 'error');
+      image.onerror = () => finish('error');
+      image.src = path;
+    });
+    return loaded;
+  };
+  const layout = id => {
+    const element = document.getElementById(id);
+    const rect = element.getBoundingClientRect();
+    if (getComputedStyle(element).display === 'none') return 'hidden';
+    if (!rect.width || !rect.height) return 'unknown';
+    const hit = document.elementFromPoint(rect.x + rect.width/2, rect.y + rect.height/2);
+    return !hit ? 'unknown' : element.contains(hit) ? 'clear' : 'covered';
+  };
+  const first = ['healthy','defective','hidden'].map(layout);
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  const last = ['healthy','defective','hidden'].map(layout);
+  const routes = await Promise.all([
+    route('healthy','/healthy'), route('defective','/missing'),
+    route('expected','/expected',true), route('challenge','/challenge'), route('slow','/slow')
+  ]);
+  const images = await Promise.all([image('/image'), image('/missing-image')]);
+  await fetch('/complete', {redirect:'error', headers:{'X-Fixture-Observation':JSON.stringify({
+    routes, images, layout:[first,last],
+    excluded: new URL(document.getElementById('policy').href).origin !== location.origin,
+    actionSkipped: document.getElementById('action').getAttribute('href') === '/purchase'
+  })}});
+})().catch(() => {});
+</script>

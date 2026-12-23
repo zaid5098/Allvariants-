@@ -1,8 +1,34 @@
 # Allvariant — Progress and Milestone Register
 
-**Version:** 1.16 | **Stage:** I02 implementation review
+**Version:** 1.16 | **Stage:** I03 fixture checks
 
 ## Current status
+
+## I03 fixture checks
+
+**VERIFIED_AWAITING_REVIEW** · Branch `i03/fixture-checks` starts at merged `c8ce4d3`. D068 records the bounded scope. Reviewed P06 §§2–5/8, P07 §§2–4/6/8, P08 §§3–7, P27/P28 and P31/P32 against AV-A01/A02/A04–A06/A13.
+
+- **AV-A01/A02.** `import:prospects` accepts bounded JSON input with a synthetic source and cohort. Canonicalization normalizes host and port, removes fragments and preserves path/query identity. Grouping retains input URLs and source rows, rejects conflicting source IDs and supports withdrawal by source ID. Fit is reported per observation with explicit null factors. Authorization remains separate.
+- **AV-A04–A06/A13.** A fixed 800×600 Headless Shell profile samples approved visible links, image decode outcomes and two layout hit tests. The versioned NAV-02, ASSET-01 and UI-02 registry produces expected/observed candidate, pass, blocked, inconclusive or inapplicable outcomes. Report coverage is partial and confirmation count is zero. Link probes are browser GETs without clicking, and both excluded destination and action edges are recorded.
+- **Security.** A distinct I03 scope revision reserves 13 exact one-use requests in the existing QEMU guest. Host metering, abort handling, byte and VM limits, package integrity and live firewall checks remain in place. Only one built-in synthetic page is rendered. Route observations are accepted only after final I02 evidence and matching supervisor status logs. No external site, paid service, merge or I04.
+- **Review and rollback.** The implementation reuses I02 and adds contracts, a pure check registry, a local import CLI and the synthetic page. The first integration run withheld the report. Code review found duplicate boot probes and separated the page markup by revision. Roll back by using the merged I02 baseline. No new persistence migration or dependency. Host elapsed time includes package setup and emulation. Single profile, synthetic page and per-attempt output only. I04 owns replay for confirmation and durable evidence.
+
+### I03 verification
+
+- `pnpm verify:i03` exited 0, including scan, import boundaries, lint, format, typecheck, build, 63 Vitest tests and 12 Python tests. The synthetic prospect CLI grouped two source rows and preserved both in the audit output after withdrawing one. Tests cover origin and source conflicts, fit unknowns, authorization separation, report completeness, missing correlation, transport errors and unstable layout.
+- Live run `33c82f72-b3fc-436d-b5c1-622677e6ba65` completed in 159,997 host ms with Chromium Headless Shell 156.0.8078.79 under QEMU 10.0.13. Fixture revision `i03-v1`, 800×600, fixed scenarios and no randomized inputs. Fixture SHA-256 `23ac53ef553ba0d7016981206338493d6f9f75c84520b4cf6f44345ca2acf9c6`. Firewall SHA-256 `a36083d48203dc8970703fdbf65bd12eaa7a0fb4847af711e9124ce92c87de67`, unchanged from I02.
+- Healthy link, image and layout passed. A same-scope 404 page, missing required image and twice-obscured control produced three candidates. Expected redirect passed, intentional hidden control was inapplicable, challenge was blocked, timeout was inconclusive, and action/policy exclusions were skipped. Zero confirmed issues. The worker recorded 66 allowed packets, eight direct and eight redirected SYN drops and two dropped UDP probes. Cleanup emptied the 55-task cgroup. Peak memory was 67,436,544 bytes.
+- The diagnostic rerun of the original page reproduced the fail-closed policy denial and still cleared the browser cgroup. The final run passed after separating the bootstrap probes by revision. No external execution is needed for the acceptance matrix. No I04 evidence persistence, external authorization, rollout or merge.
+
+- The I02 compatibility command `node --env-file=db/seeds/runner.env dist/apps/runner/fixture.js` exited 0 in 147,954 host ms. It cleared the 54-task browser cgroup and preserved the six-request scope. Both runs settled their budgets. No pending ledger reservations or VM work directories remained. Staged source scan and Git diff checks passed.
+
+### I03 final review
+
+[PR #4](https://github.com/zaid5098/Allvariants-/pull/4) includes review commit `538a013` and D069. Compared import, fit, withdrawal, coverage and candidate evidence against P06–P08, P27/P28 and P31/P32. Kept one-use requests, pinned inputs, the QEMU firewall and the existing budgets. The review added exact request corroboration, withheld output until supervision and settlement succeeded, and made unexpected optional-element visibility inconclusive.
+
+The reviewed `pnpm verify:i03` exited 0 with 64 Vitest and 12 Python tests. The live acceptance matrix passed in 158,725 host ms with three candidates and zero confirmed issues. The firewall dropped eight direct and eight redirected TCP attempts and two UDP probes. Cancellation emptied the 55-task browser group. CLI import retained both source rows after withdrawal and rejected an unknown source, an external origin and URL credentials. Fixture conclusions are limited to the approved desktop profile. Durable evidence, redaction and independent confirmation remain I04.
+
+The first I02 compatibility run failed closed without a report. Its failure stage was unavailable after cleanup. One retry with a captured synthetic trace exited 0 in 187,916 host ms and passed the six-request isolation and teardown criteria. There were no configured required GitHub checks. I04 can start from merged I03 with separate authorization.
 
 ## I02 implementation
 

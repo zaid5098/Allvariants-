@@ -1,8 +1,17 @@
 # Allvariant — Progress and Milestone Register
 
-**Version:** 1.16 | **Stage:** I01 review
+**Version:** 1.16 | **Stage:** I02 security preflight
 
 ## Current status
+
+## I02 security preflight
+
+**BLOCKED** · 2026-12-23 · Fetched merged main `8a8b90b` (PR #2). Branch `i02/security-preflight`. P07/P08/P16/P21/P27 §2, P28 and P31/P32 govern AV-A03/N01/N04. Synthetic probes used disposable images imported from installed Debian binaries. Only HANDOFF and PROGRESS changed in the repository. No I02 implementation or I03 work.
+
+- **Sandbox failed.** Host `unshare -Urn true` exited 1 on a read-only UID map. Inside rootless Docker the same namespace request returned EPERM (1). Chromium 156.0.8078.79 reported its version (0). Headless `--dump-dom chrome://sandbox` failed first on helper ownership. Repacking with root ownership inside the image retained all runtime restrictions. Chromium then failed namespace creation with EPERM and premature zygote exit (139). Image ID prefix `554cc0cf29fa`. No sandboxed renderer or browser cancellation evidence.
+- **Worker isolation partially verified.** Docker 29.9.2, built-in seccomp, UID/GID 10001, all capabilities dropped, no-new-privileges, no binds, read-only root, 64 MiB temporary filesystem and 64 MiB shared memory, process CPU limit 15/20 seconds, nproc 128, nofile 512. Worker launch script SHA-256 `bb2905b03d8319f5f13bba5f72d9a2567de319fc566f944b5852d9a33dcac620`. Docker reported cgroup driver none. `docker top` failed on a missing cgroup (1). In-worker procfs showed a Python parent and sleep child. Docker kill succeeded and the auto-removed worker disappeared. A fresh worker lacked the previous marker (0). Aggregate resource caps and browser tree termination remain open.
+- **Network evidence limited to non-browser clients.** Python 3.13 on `--network none` saw only loopback and no IPv4 routes. Owned fixture returned 200. Direct access and a followed 302 to a separate internal Docker canary returned ENETUNREACH (probe 0). Its peer control also failed (1), so that result is inconclusive. A second canary in a separate loopback namespace returned 200 from inside its namespace before and after testing. Direct and redirected worker attempts to the same port returned ECONNREFUSED (probe 0). The listener logged only both controls. This proves loopback separation. Browser traffic, a working independent network allowlist, DNS and redirects at an external enforcement boundary remain unverified.
+- **Regression checks.** `pnpm verify` exited 0 including scan, lint, boundary checks, format, typecheck, build, 29 tests and the execution-disabled fixture CLI. The failed security gate defers scope, budget, timeout and browser integration tests. Review the dedicated VM alternative in HANDOFF and repeat preflight before proceeding.
 
 ## I01 fixture scaffold
 
@@ -48,7 +57,7 @@ Reviewed against P17–P19, P27/P28, P31/P32 and K03. Fixed seed rollback on fix
 | Milestone | Deferred item and action |
 |---|---|
 | I01 | Local verification and review recorded above. Confirm free quota before any remote CI use. |
-| I02 | The direct namespace probe failed. Rootless Docker is reachable but the image cache is empty. Establish an approved fixture network and verify browser sandboxing, independent egress denial, and allowed fixture connections before browser execution. |
+| I02 | Blocked on sandbox namespace creation, aggregate limits and independent browser network and cancellation evidence. See current preflight. |
 | I07 | Select any hosted provider only after approval and evidence for adapter parity, isolated egress, private access, and cost limits. |
 | I08 | Recover the opportunity-validation inputs and source ledger when relying on their claims, or verify against documented sources directly. Confirm permission, outreach rules, and review gates before external activity. |
 | I09 / I12 | Recover and reconcile the structured catalog before enforcing exact paid tier limits or publishing paid terms. I09 also needs approved pilot terms, testing authorization, and a verified manual payment path with applicable legal, privacy, and jurisdiction review. |

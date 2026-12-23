@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { mkdirSync } from "node:fs";
+import { lstatSync, mkdirSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { runnerConfig } from "../../packages/config/runner.js";
 import { FixtureSupervisor } from "../../packages/domain/execution.js";
@@ -8,14 +8,28 @@ import { qemu } from "./qemu.js";
 
 const cancel = new AbortController();
 for (const event of ["SIGINT", "SIGTERM"] as const)
-	process.once(event, () => cancel.abort());
+	process.on(event, () => cancel.abort());
 const now = Date.now();
 async function run() {
 	const config = runnerConfig.safeParse(process.env);
 	if (process.argv.length !== 2 || !config.success) return "denied";
 	process.umask(0o077);
 	mkdirSync(".allvariant-data", { recursive: true, mode: 0o700 });
-	using db = new DatabaseSync(".allvariant-data/fixture-usage.sqlite");
+	const directory = lstatSync(".allvariant-data");
+	const path = ".allvariant-data/fixture-usage.sqlite";
+	const ledger = lstatSync(path, { throwIfNoEntry: false });
+	if (
+		!directory.isDirectory() ||
+		directory.uid !== process.getuid?.() ||
+		(directory.mode & 0o077) !== 0 ||
+		(ledger &&
+			(!ledger.isFile() ||
+				ledger.nlink !== 1 ||
+				ledger.uid !== directory.uid ||
+				(ledger.mode & 0o077) !== 0))
+	)
+		return "containment-failed";
+	using db = new DatabaseSync(path);
 	const worker = metered(
 		db,
 		qemu,

@@ -1,5 +1,8 @@
 import { randomUUID } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { DatabaseSync } from "node:sqlite";
 import { parseEnv } from "node:util";
 import { expect, test, vi } from "vitest";
 import { boundedProcess, evidence } from "../../apps/runner/qemu.js";
@@ -156,6 +159,10 @@ test("missing, reordered, duplicated or failed security evidence blocks results"
 		"GET 8080 /check",
 		"GET 8080 /complete",
 		"cancel -9 populated 0",
+		"  meta skuid 10001 ip daddr 127.0.0.1 tcp dport 8080 counter packets 1 bytes 60 accept",
+		"  meta skuid 10001 ip daddr 127.0.0.1 tcp dport 8081 tcp flags & (syn | ack) == syn counter packets 1 bytes 60 drop",
+		"  meta skuid 10001 ip daddr 127.0.0.1 tcp dport 8082 tcp flags & (syn | ack) == syn counter packets 1 bytes 60 drop",
+		"  meta skuid 10001 udp dport 53 counter packets 1 bytes 60 drop",
 		"GET 8081 /after",
 		"GET 8082 /after",
 		"FIXTURE PASS",
@@ -207,4 +214,45 @@ test("AV-N04 missing budget and unclosed reservations fail closed", async () => 
 	);
 	expect(await supervisor.execute(grant(), signal)).toBe("exhausted");
 	expect(worker).not.toHaveBeenCalled();
+});
+
+test("independent SQLite connections preserve one remaining reservation", async () => {
+	const directory = mkdtempSync(join(tmpdir(), "i02-ledger-test-"));
+	try {
+		using first = new DatabaseSync(join(directory, "usage.sqlite"));
+		using second = new DatabaseSync(join(directory, "usage.sqlite"));
+		let finish = () => {};
+		const hold = new Promise<void>((resolve) => {
+			finish = resolve;
+		});
+		const left = new FixtureSupervisor(
+			metered(
+				first,
+				async () => {
+					await hold;
+					return "verified";
+				},
+				5000,
+			),
+		);
+		const worker = vi.fn(async () => "verified" as const);
+		const right = new FixtureSupervisor(metered(second, worker, 5000));
+		const pending = left.execute(grant(), signal);
+		try {
+			expect(await right.execute(grant(), signal)).toBe("exhausted");
+			expect(worker).not.toHaveBeenCalled();
+		} finally {
+			finish();
+			expect(await pending).toBe("verified");
+		}
+		expect(
+			second
+				.prepare(
+					"SELECT count(*) AS n FROM fixture_usage WHERE elapsed IS NOT NULL",
+				)
+				.get()?.n,
+		).toBe(1);
+	} finally {
+		rmSync(directory, { recursive: true, force: true });
+	}
 });

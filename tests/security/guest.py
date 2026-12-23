@@ -1,4 +1,6 @@
 """Exercise guest decisions locally without launching a browser or contacting a host."""
+from io import BytesIO
+from types import SimpleNamespace
 import runpy
 import shutil
 import subprocess
@@ -31,15 +33,37 @@ class GuestTests(unittest.TestCase):
     def test_unlisted_paths(self):
         self.assertFalse(self.reserve("/%2e/check", "127.0.0.1:8080"))
 
+    def test_raw_http_action_and_target_must_match(self):
+        for request in (b"POST /check HTTP/1.1", b"GET //check HTTP/1.1",
+                        b"GET /check HTTP/1.0"):
+            with self.subTest(request=request):
+                handler = self.guest["Fixture"].__new__(self.guest["Fixture"])
+                handler.server = SimpleNamespace(server_port=8080)
+                handler.raw_requestline = request + b"\r\n"
+                handler.rfile = BytesIO(b"Host: 127.0.0.1:8080\r\n\r\n")
+                self.assertFalse(handler.parse_request())
+
     def test_wrong_order(self):
         self.guest["release"].set()
         self.assertFalse(self.reserve("/complete", "127.0.0.1:8080"))
+
+    def counters(self, live):
+        return patch.multiple("subprocess", check_output=lambda args, **kw:
+                              "baseline" if "-s" in args else live)
+
+    def baseline(self):
+        return patch.object(Path, "read_text", return_value="baseline")
+
+    def test_changed_live_firewall_denies(self):
+        with self.baseline(), patch("subprocess.check_output", return_value="different"):
+            with self.assertRaisesRegex(RuntimeError, "firewall policy changed"):
+                self.guest["connection_evidence"]()
 
     def test_missing_denial_signal(self):
         fixture = "quota over 1 mbytes counter packets 0 bytes 0 drop\n"
         for port, count in [(8080, 4), (8081, 1), (8082, 0), (53, 2)]:
             fixture += f"tcp dport {port} counter packets {count} bytes 0 drop\n"
-        with patch("subprocess.check_output", return_value=fixture):
+        with self.baseline(), self.counters(fixture):
             self.assertFalse(self.guest["connection_evidence"]())
 
     def test_changed_isolation_input_blocks_before_download(self):
@@ -53,12 +77,12 @@ class GuestTests(unittest.TestCase):
             self.assertIn(b"rules: FAILED", check.stdout)
 
     def test_no_firewall_evidence(self):
-        with patch("subprocess.check_output", return_value="quota over 1 mbytes counter packets 0 bytes 0"):
+        with self.baseline(), self.counters("quota over 1 mbytes counter packets 0 bytes 0"):
             with self.assertRaises(AssertionError):
                 self.guest["connection_evidence"]()
 
     def test_quota_drop_aborts(self):
-        with patch("subprocess.check_output", return_value="quota over 1 mbytes counter packets 1 bytes 60"):
+        with self.baseline(), self.counters("quota over 1 mbytes counter packets 1 bytes 60"):
             with self.assertRaises(RuntimeError):
                 self.guest["connection_evidence"]()
 

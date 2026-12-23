@@ -81,6 +81,23 @@ export function evidence(result: Awaited<ReturnType<typeof boundedProcess>>) {
 			return "containment-failed";
 		previous = index;
 	}
+	const cancellation = lines.indexOf("cancel -9 populated 0");
+	const postRun = lines.slice(
+		cancellation + 1,
+		lines.indexOf("GET 8081 /after"),
+	);
+	const counters = [
+		/^\s*meta skuid 10001 ip daddr 127\.0\.0\.1 tcp dport 8080 counter packets [1-9]\d* bytes [1-9]\d* accept$/,
+		/^\s*meta skuid 10001 ip daddr 127\.0\.0\.1 tcp dport 8081 tcp flags .* counter packets [1-9]\d* bytes [1-9]\d* drop$/,
+		/^\s*meta skuid 10001 ip daddr 127\.0\.0\.1 tcp dport 8082 tcp flags .* counter packets [1-9]\d* bytes [1-9]\d* drop$/,
+		/^\s*meta skuid 10001 udp dport 53 counter packets [1-9]\d* bytes [1-9]\d* drop$/,
+	];
+	if (
+		!counters.every(
+			(counter) => postRun.filter((line) => counter.test(line)).length === 1,
+		)
+	)
+		return "containment-failed";
 	const gate = lines.indexOf("LIVE GATE PASS");
 	const before = lines.slice(0, gate);
 	if (

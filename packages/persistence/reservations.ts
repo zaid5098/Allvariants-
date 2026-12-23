@@ -29,10 +29,18 @@ export function metered(
 		const start = performance.now();
 		let outcome = "containment-failed";
 		try {
-			if (signal.aborted || Date.now() >= scope.expiresAt)
+			if (signal.aborted || Date.now() >= scope.expiresAt) {
+				outcome = signal.aborted ? signal.reason : "expired";
 				return "containment-failed";
+			}
 			const result = await worker(scope, signal);
-			outcome = signal.aborted ? signal.reason : result;
+			outcome = signal.aborted
+				? signal.reason
+				: Date.now() >= scope.expiresAt
+					? "expired"
+					: performance.now() - start >= ms
+						? "timeout"
+						: result;
 			return result;
 		} finally {
 			const elapsed = Math.ceil(performance.now() - start);

@@ -4,6 +4,9 @@ export PATH=/bin:/usr/bin HOME=/tmp FONTCONFIG_FILE=/etc/fonts.conf
 trap 'echo END; poweroff -f' EXIT
 set -e
 mount -t devtmpfs none /dev
+# Only the trusted supervisor may emit evidence on the host serial channel.
+chmod 0600 /dev/ttyS0 /dev/console
+chown 0:0 /dev/ttyS0 /dev/console
 mount -t proc none /proc
 mount -t sysfs none /sys
 mount -t cgroup2 none /sys/fs/cgroup
@@ -14,6 +17,8 @@ chmod 4755 /usr/lib/chromium/chrome-sandbox
 ip link set lo up
 for mod in libcrc32c nfnetlink nf_tables nft_quota; do insmod /$mod.ko; done
 nft -f /rules
+nft -s list ruleset > /run/expected-firewall
+chmod 0600 /run/expected-firewall
 nft list ruleset
 cd /sys/fs/cgroup
 echo '+cpu +memory +pids' > cgroup.subtree_control

@@ -29,16 +29,16 @@ Dir::Cache "$PWD/cache";
 Acquire::Languages "none";
 APT
 export APT_CONFIG=$PWD/apt.conf
-/usr/bin/apt-get update --error-on=any
+timeout --foreground -k 5 75 /usr/bin/apt-get update --error-on=any
 mapfile -t packages < <(awk '{split($2,a,"_"); print a[1]}' packages.sha256)
-/usr/bin/apt-get download "${packages[@]}"
+timeout --foreground -k 5 180 /usr/bin/apt-get download "${packages[@]}"
 unset https_proxy http_proxy HTTPS_PROXY HTTP_PROXY SSL_CERT_FILE APT_CONFIG
 sha256sum --check packages.sha256
 while read -r hash file; do dpkg-deb -x "$file" tools; done < packages.sha256
 dpkg-query -W chromium chromium-common chromium-sandbox python3.13
 sha256sum tools/usr/lib/chromium/chromium-headless-shell
 test "$(dpkg-query -W -f='${Version}' chromium-common)" = "$(dpkg-deb -f chromium-headless-shell_*.deb Version)"
-bash build.sh
+timeout --foreground -k 5 75 bash build.sh
 sha256sum base.cpio init rules probe.py run.sh
 bash run.sh "${1:-}" | tee serial.log
 grep -qx 'PREFLIGHT PASS' < <(tr -d '\r' < serial.log)

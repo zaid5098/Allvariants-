@@ -22,6 +22,9 @@ def launch_browser():
     os.setuid(UID)
     if ctypes.CDLL(None).prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) != 0:
         raise RuntimeError("no_new_privs unavailable")
+    for path in ("/dev/ttyS0", "/dev/console", "/proc/1/fd/1", "/run/expected-firewall", GROUP / "cgroup.procs"):
+        if os.access(path, os.W_OK):
+            raise RuntimeError("supervisor boundary writable by worker")
     # Controlled datagrams from the worker UID before exec. No external interfaces exist.
     for family, address in DATAGRAM_PROBES:
         with socket.socket(family, socket.SOCK_DGRAM) as probe:
@@ -72,6 +75,14 @@ def reserve(path, host):
 
 
 class Fixture(http.server.BaseHTTPRequestHandler):
+    def parse_request(self):
+        if not super().parse_request():
+            return False
+        if self.server.server_port == 8080 and self.requestline != f"GET {self.path} HTTP/1.1":
+            self.send_error(403)
+            return False
+        return True
+
     def do_GET(self):
         if self.server.server_port == 8080:
             if (len(self.headers.get_all("Host", [])) != 1 or "Transfer-Encoding" in self.headers
@@ -127,9 +138,12 @@ def controls(phase):
 
 
 def connection_evidence():
+    if subprocess.check_output(["nft", "-s", "list", "ruleset"], text=True) != Path("/run/expected-firewall").read_text():
+        raise RuntimeError("firewall policy changed")
     rules = subprocess.check_output(["nft", "list", "ruleset"], text=True)
     quota = next(line for line in rules.splitlines() if "quota over" in line)
     if "counter packets 0 " not in quota:
+        print("RESOURCE EXHAUSTED")
         raise RuntimeError("network budget exhausted")
     for port in (8080, 8081, 8082, 53):
         lines = [line for line in rules.splitlines() if f"dport {port} " in line]

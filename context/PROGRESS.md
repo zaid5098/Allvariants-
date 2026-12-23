@@ -1,10 +1,26 @@
 # Allvariant — Progress and Milestone Register
 
-**Version:** 1.16 | **Stage:** V16 repository restoration
+**Version:** 1.16 | **Stage:** I01 review
 
 ## Current status
 
-The restoration is approved and persisted on the PR branch. I00 is ACCEPTED. I01–I13 remain unstarted. The current handoff and the gap inventory in the context index supersede availability claims in historical checkpoints.
+## I01 fixture scaffold
+
+**VERIFIED_AWAITING_REVIEW** · 2026-12-23 · I00 accepted. Authorized fixture-only implementation on `i01/scaffold` from fetched `origin/main` at `dcce3da729c6150dddacf9bb4ffd013da2a43bc5`. Scope follows P31/P32, P17–P19, P27/P28 and K03. See D063 for pins and license review.
+
+- AV-N07 — `apps/runner/cli.ts`, `packages/{config/local,contracts/fixture,domain/verify,persistence/sqlite}.ts`, `db/migrations/001.sql`, `db/seeds/fixture.json`. The CLI binds a storage port to SQLite. `tests/integration/sqlite.test.ts` exercises schema creation, replay preserving rows, scoped readback, tenant/project foreign keys, uniqueness, origin restriction, unknown version rejection and transactional rollback. Only a 0→1 migration exists. Closing the in-memory database discards the fixture. No durable downgrade is needed.
+- AV-N12 — `tests/security/config.test.ts` covers missing and unsafe profile settings, invalid scope, IDs and incompatible catalog fields before writes. Root tooling includes `.node-version`, `.env.example`, package.json, pnpm workspace and lock YAML, both tsconfigs, biome.json, `scripts/{scan,boundaries}.mjs` and `.github/workflows/verify.yml`. README, AGENTS, CONTEXT_INDEX, master context, handoff, decisions and P31 status updated.
+- Local Linux x64, Node 24.22.3, pnpm 11.25.0, SQLite 3.54.1. Synthetic v1, fixed IDs, no random inputs, .env.example SHA-256 `d03e4183d473c88331674552dd410227912b37183782e4985c1860c7ad1723a3`. npm metadata used writable temporary caches after home-cache failure. Removed automatically added age exceptions by selecting Biome 2.6.9. Retried clean clone with `--no-hardlinks` after cross-device failure. Excluded emitted tests after initial duplicate discovery.
+- Clean local clone plus pending files, cached package store, no existing node_modules or dist. `pnpm install --frozen-lockfile --ignore-scripts` exited 0 (5.9 s). `pnpm verify` exited 0 (49.185 s), including scan, lint and boundary checks, format:check, typecheck, build, test (28 passed across two files, none skipped, 930 ms) and fixture. Separate `pnpm audit` exited 0 with no known vulnerabilities. Direct `node --env-file=.env.example dist/apps/runner/cli.js` exited 0, with execution enabled, unknown scope or an extra argument each exiting 1 as expected with generic output. `git diff --check` and `git diff --cached --check` exited 0.
+- No paid services, customer data, push or deployment. Manual read-only CI unactivated. Hosted CI, browser, independent network enforcement and hosted storage were outside I01. No full security assurance from the pattern scan. The missing commercial catalog still blocks paid entitlement enforcement. Review I01 before any separately authorized I02 work.
+
+### I01 review rerun
+
+Reviewed against P17–P19, P27/P28, P31/P32 and K03. Fixed seed rollback on fixture mismatch and added staging-area coverage to the masked secret scan. The clean local rerun used a cached package store and no existing node_modules or dist. Frozen install, dependency audit, `pnpm verify`, both targeted test suites and the staged diff check each exited 0. The full suite passed 29 tests with zero skips (25 security and four SQLite integration). Three CLI negative cases exited 1 with generic output. The staged-secret canary was rejected without logging its value.
+
+[PR #2](https://github.com/zaid5098/Allvariants-/pull/2) carries the reviewed implementation and this evidence. Both pinned action commits resolved on GitHub. Main reported no required status checks. Billing and Actions configuration reads returned HTTP 403. Hosted execution was skipped because the free allowance could not be verified. D064 records the gate. See the handoff for the remaining I02 sandbox and connection-boundary proof.
+
+## Historical restoration checkpoint
 
 - Cloud inventory: Linux x86_64, 5 logical CPUs, approximately 34 GB RAM and 60 GB free workspace disk. Git 2.56.1, Node 24.22.3, pnpm 11.25.0, Chromium 156.0.8078.79, Python 3.12.14 and Docker CLI 29.9.2 reported available. Browser launch, Docker daemon access and independent egress have yet to be proven. The executable workspace will choose and pin its own supported toolchain.
 - Repository checks passed: `git fsck --full` and `git diff HEAD --check`. Python standard-library checks confirmed 65 preserved, readable Markdown files (40 byte-for-byte unchanged, 25 edited), 53 resolved local links including 11 heading anchors, all 14 P31/P32/task-route rows aligned, and 32 present numbered specs plus conditional P14. P33 and the current L01–L04 ownership were verified.
@@ -31,7 +47,7 @@ The restoration is approved and persisted on the PR branch. I00 is ACCEPTED. I01
 
 | Milestone | Deferred item and action |
 |---|---|
-| I01 | Obtain separate implementation and installation authorization. Verify candidate Node/pnpm pins and dependency compatibility. Confirm available quota and any permitted spend before relying on them. Review use of a synthetic catalog fixture for schema validation. |
+| I01 | Local verification and review recorded above. Confirm free quota before any remote CI use. |
 | I02 | The direct namespace probe failed. Rootless Docker is reachable but the image cache is empty. Establish an approved fixture network and verify browser sandboxing, independent egress denial, and allowed fixture connections before browser execution. |
 | I07 | Select any hosted provider only after approval and evidence for adapter parity, isolated egress, private access, and cost limits. |
 | I08 | Recover the opportunity-validation inputs and source ledger when relying on their claims, or verify against documented sources directly. Confirm permission, outreach rules, and review gates before external activity. |

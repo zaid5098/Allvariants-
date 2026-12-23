@@ -172,3 +172,15 @@ No implementation, purchase, provider activation, runtime or Codex prompts.
 | ID | Status | Decision | Rationale |
 |---|---|---|---|
 | D062 | Documentation routing proposed for review | Register P33 as a separately authorized founder administration follow-on to I06. Begin with a read-only fixture view. Preserve P23 operator and P24 tenant boundaries and defer controls to the milestones owning their services. | Reuse the shell and canonical domain services. Preserve existing release gates and manual commercial policy. Confirm the first admin slice before scheduling implementation. |
+
+## D063 — I01 implementation choice pending review, 2026-12-23
+
+Use one private pnpm workspace with logical module boundaries. Node 24.22.3 and pnpm 11.25.0 match I00. Built-in SQLite keeps the local adapter disposable without an extra native package. The asynchronous domain port lets another adapter prove the same invariants later. Node SQLite remains subject to runtime API changes. Review before runtime upgrades or durable storage.
+
+Direct dependencies checked against npm metadata include Zod 4.6.7 (MIT), TypeScript 6.0.3 (Apache-2.0), Vitest 5.1.2 and Node types 24.19.5 (MIT), Biome 2.6.9 (MIT or Apache-2.0). Keep lifecycle scripts disabled and release-age checks strict. Use a synthetic zero-run catalog until the actual catalog is recovered and approved. No paid entitlement, target authorization or remote workflow activation follows from these choices.
+
+## D064 — I01 review and hosted verification gate
+
+Keep manual dispatch and the read-only token. The GitHub API confirmed both pinned action commits. It reported zero required checks for main, while billing and Actions permissions endpoints returned HTTP 403. A hosted run requires verified access to included minutes and workflow dispatch. Local verification is the I01 acceptance evidence available for this review.
+
+Fixture consistency is checked inside the seed transaction. Verification scans staged blobs as well as local files and reachable history. The scan detects selected credential patterns and private paths. Local SQLite and the synthetic catalog remain the only implemented persistence and catalog paths.

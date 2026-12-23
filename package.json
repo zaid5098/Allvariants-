@@ -1,0 +1,31 @@
+{
+	"name": "allvariant",
+	"private": true,
+	"type": "module",
+	"engines": {
+		"node": "24.22.3",
+		"pnpm": "11.25.0"
+	},
+	"packageManager": "pnpm@11.25.0",
+	"scripts": {
+		"lint": "biome lint . && node scripts/boundaries.mjs",
+		"format:check": "biome format .",
+		"typecheck": "tsc --noEmit",
+		"build": "tsc -p tsconfig.build.json",
+		"test": "vitest run --dir tests",
+		"test:integration": "vitest run tests/integration",
+		"test:security": "vitest run tests/security",
+		"scan": "node scripts/scan.mjs",
+		"fixture": "node --env-file=.env.example dist/apps/runner/cli.js",
+		"verify": "pnpm scan && pnpm lint && pnpm format:check && pnpm typecheck && pnpm build && pnpm test && pnpm fixture"
+	},
+	"dependencies": {
+		"zod": "4.6.7"
+	},
+	"devDependencies": {
+		"@types/node": "24.19.5",
+		"@biomejs/biome": "2.6.9",
+		"typescript": "6.0.3",
+		"vitest": "5.1.2"
+	}
+}

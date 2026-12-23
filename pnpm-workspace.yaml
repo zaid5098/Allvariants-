@@ -1,0 +1,6 @@
+packages:
+  - apps/*
+  - packages/*
+engineStrict: true
+ignoreScripts: true
+minimumReleaseAgeStrict: true

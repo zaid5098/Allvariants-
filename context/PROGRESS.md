@@ -21,6 +21,15 @@
 - I07 can start local contracts after I06 review and separate authorization. Hosted identity, grant and retention controls, actual runtime isolation and cost verification remain release gates. D062/P33 can be reviewed separately for a founder-only read slice in the existing shell. Hosted administration depends on I07.
 
 
+### I06 final review
+
+- Reviewed the local operator workflow against P02/P03/P22/P23/P25, the applicable P27/P28 gates and D074. Rechecked local authorization, scoped records and evidence, dispatch idempotency, cancellations, usage limits, review, exact report approval, export permissions and revocation. D075 records reboot recovery and sanitized startup diagnostics. The recovery regression simulates boot transitions. A physical reboot and same-boot orphan cleanup drill remain unverified. An unfinished evidence attempt remains in history.
+- The offline phase of `pnpm verify:i06` passed with 88 TypeScript and 12 Python tests, lint, format, boundaries, typecheck, build and the execution-disabled fixture smoke. The recovery test checks same-boot lockout, unknown and legacy identity lockout, new-boot closure and replay protection.
+- Chrome confirmed keyboard skip to the single main landmark and no horizontal overflow at 1180 CSS pixels on the sign-in view. Prior authenticated keyboard and desktop fixture evidence remains applicable. The reviewed CSS stacks columns at 48rem and wraps long evidence text. Enabled control borders were raised from 1.67–1.81:1 to 4.24–4.59:1 against the two default surfaces. Focus indicators measured at least 5.69:1. Targeted Biome verification passed for this CSS-only correction. Authenticated narrow viewport, zoom, full contrast and assistive-technology checks remain open. Hosted roles, private sharing and production controls remain outside I06.
+- [PR #7](https://github.com/zaid5098/Allvariants-/pull/7) reports mergeable with no required checks reported. GitHub restricted the branch-protection API. Hosted CI was not dispatched.
+
+- Final `pnpm verify:i06` exited 0 on review code. The initial capture and independent repeat took 195,023 and 225,209 host ms. The live verifier denied premature confirmation, approved one controlled fixture issue, verified HTML/Markdown/JSON consistency for digest `6fd2d51c1804f07e5683f050af0bd49f5d8c5cc6cd5cace120f9a015c1ec9905`, and verified revocation. The slower repeat passed unchanged containment gates. Previous startup failures remain recorded and their root cause remains unknown.
+
 ## I05 local reporting
 
 **VERIFIED_AWAITING_REVIEW** · Branch `i05/local-reports` starts at merged `dc3a4c3`. Reviewed P11/P25/P26, agent handoff, P13/P15, P27/P28 and P31/P32 with D071. D072 governs AV-A09/A11/A13/A14 and T-A05/T-A06/T-A08.

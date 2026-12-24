@@ -5,6 +5,7 @@
 	--text: #1d2732;
 	--muted: #495665;
 	--border: #b8c2cb;
+	--control-border: #687786;
 	--focus: #345eb4;
 	--action: #22374c;
 	--action-text: #fff;
@@ -130,7 +131,7 @@ textarea,
 select,
 button {
 	padding: 0.45rem 0.65rem;
-	border: 1px solid var(--border);
+	border: 1px solid var(--control-border);
 	border-radius: var(--radius);
 	background: var(--surface);
 }

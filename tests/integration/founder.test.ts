@@ -7,9 +7,10 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { expect, test, vi } from "vitest";
 import { founderReadModel } from "../../apps/operator/founder/data.js";
-import { operatorServer } from "../../apps/operator/http.js";
+import { founderHost, operatorServer } from "../../apps/operator/http.js";
 import { operatorState } from "../../apps/operator/state.js";
 import { fixtureOwner } from "../../apps/runner/state.js";
+import { fixtureUsage } from "../../packages/persistence/reservations.js";
 import { memory } from "../../packages/persistence/sqlite.js";
 
 test("founder routes require their own live session and expose only scoped read metadata", async () => {
@@ -45,9 +46,9 @@ test("founder routes require their own live session and expose only scoped read 
 		(name) => new DatabaseSync(join(tmp, `${name}.sqlite`), { readOnly: true }),
 	);
 	const { server, key } = operatorServer(model);
-	server.listen(0, "127.0.0.1");
+	server.listen(0, founderHost);
 	await once(server, "listening");
-	const host = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+	const host = `http://${founderHost}:${(server.address() as AddressInfo).port}`;
 	function request(path: string, cookie = "", body?: unknown, origin = host) {
 		return fetch(host + path, {
 			headers: {
@@ -86,6 +87,7 @@ test("founder routes require their own live session and expose only scoped read 
 		const login = await request("/founder/login", "", { token: key });
 		expect(login.status).toBe(200);
 		const header = login.headers.get("set-cookie") ?? "";
+		expect(header).not.toMatch(/Domain=/i);
 		expect(header).toMatch(
 			/av_founder_session=.*Path=\/founder; HttpOnly; SameSite=Strict/,
 		);
@@ -104,6 +106,28 @@ test("founder routes require their own live session and expose only scoped read 
 		expect(overview).not.toContain("source-canary");
 		const usage = await (await request("/founder/usage", cookie)).text();
 		expect(usage).toContain("Source ledger unavailable");
+		{
+			using meter = new DatabaseSync(join(tmp, "fixture-usage.sqlite"));
+			const now = Date.now();
+			const day = Math.floor(now / 86400000);
+			fixtureUsage(meter, now, 3600000);
+			const insert = meter.prepare(
+				"INSERT INTO fixture_usage(id,day,reserved,elapsed) VALUES(?,?,?,?)",
+			);
+			insert.run(randomUUID(), day, 10000, 5000);
+			insert.run(randomUUID(), day, 20000, null);
+			insert.run(randomUUID(), day - 1, 70000, 60000);
+			const view = model.usage();
+			expect(view).toMatchObject({
+				settledMs: 5000,
+				reservedMs: 20000,
+				remainingMs: 3575000,
+			});
+			expect(
+				meter.prepare("SELECT count(*) AS count FROM fixture_usage").get(),
+			).toEqual({ count: 3 });
+		}
+
 		expect((await request("/founder/jobs?scope=other", cookie)).status).toBe(
 			400,
 		);

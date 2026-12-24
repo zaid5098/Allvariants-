@@ -62,6 +62,9 @@ async function readBody(request: IncomingMessage) {
 	);
 }
 
+export const founderHost = "127.0.0.2";
+const operatorHost = "127.0.0.1";
+
 export function operatorServer(
 	service: ReturnType<typeof workspace> | ReturnType<typeof founderReadModel>,
 	key = randomBytes(32).toString("hex"),
@@ -92,11 +95,13 @@ export function operatorServer(
 			const port = server.address();
 			if (!port || typeof port === "string")
 				return reply(response, 503, { error: "Workspace unavailable" });
-			const host = `127.0.0.1:${port.port}`;
+			const address = founder ? founderHost : operatorHost;
+			const host = `${address}:${port.port}`;
 			const sending = request.method === "POST";
 			const reading = request.method === "GET";
 			if (
-				request.socket.remoteAddress !== "127.0.0.1" ||
+				request.socket.remoteAddress !== operatorHost ||
+				request.socket.localAddress !== address ||
 				request.headers.host !== host ||
 				(!reading && !sending) ||
 				(sending && request.headers.origin !== `http://${host}`) ||

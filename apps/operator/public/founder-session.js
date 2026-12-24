@@ -29,3 +29,13 @@ form?.addEventListener("submit", (event) => {
 });
 const signOut = document.getElementById("founder-sign-out");
 signOut?.addEventListener("click", () => session("logout", {}, signOut));
+
+// A restored history entry must recheck server authorization before displaying data.
+if (signOut) {
+	window.addEventListener("pagehide", () => {
+		document.body.hidden = true;
+	});
+	window.addEventListener("pageshow", (event) => {
+		if (event.persisted) location.reload();
+	});
+}

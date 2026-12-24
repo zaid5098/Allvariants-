@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fixtureOwner, openState } from "../runner/state.js";
-import { operatorServer } from "./http.js";
+import { founderHost, operatorServer } from "./http.js";
 import { workspace } from "./workspace.js";
 
 const uid = process.getuid?.();
@@ -42,11 +42,11 @@ const directory = mkdtempSync(
 try {
 	const keyFile = join(directory, founder ? "founder.key" : "operator.key");
 	writeFileSync(keyFile, key, { mode: 0o600, flag: "wx" });
-	server.listen(founder ? 8643 : 8641, "127.0.0.1");
+	server.listen(founder ? 8643 : 8641, founder ? founderHost : "127.0.0.1");
 	await once(server, "listening");
 	console.log(
 		founder
-			? "Founder view at http://127.0.0.1:8643/founder"
+			? `Founder view at http://${founderHost}:8643/founder`
 			: "Fixture workspace at http://127.0.0.1:8641/",
 	);
 	console.log(`Local ${founder ? "founder" : "operator"} key file: ${keyFile}`);

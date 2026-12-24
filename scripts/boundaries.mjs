@@ -4,10 +4,12 @@ import ts from "typescript";
 
 const allowed = {
 	checks: ["contracts", "checks"],
+	reports: ["contracts"],
 	contracts: ["zod", "contracts"],
 	domain: ["contracts"],
 	config: ["zod"],
 	persistence: [
+		"persistence",
 		"domain",
 		"contracts",
 		"checks",

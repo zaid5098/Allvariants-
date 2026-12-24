@@ -22,9 +22,11 @@ export function openState(name: "fixture-usage" | "fixture-evidence") {
 		throw Error("Unsafe state");
 	return new DatabaseSync(path);
 }
-export function localEvidence(db: DatabaseSync) {
-	return evidenceStore(
-		db,
-		fixture.parse(JSON.parse(readFileSync("db/seeds/fixture.json", "utf8"))),
+export function fixtureOwner() {
+	return fixture.parse(
+		JSON.parse(readFileSync("db/seeds/fixture.json", "utf8")),
 	);
+}
+export function localEvidence(db: DatabaseSync) {
+	return evidenceStore(db, fixtureOwner());
 }

@@ -1,18 +1,18 @@
 # Allvariant — Current handoff V16
 
-**I00 accepted · I01–I03 merged · I04 final review passed**
+**I00 accepted · I01–I04 merged · I05 final review passed**
 
-Branch `i04/evidence` starts from merged `0e626d3`. See D070 and the [I04 results](PROGRESS.md#i04-evidence-and-review). The evidence CLI captures and independently repeats only the preapproved offline I03 fixture. A separate operator decision is required to confirm any eligible candidate. Layout remains an observation without visual corroboration.
+Branch `i05/local-reports` starts at merged `dc3a4c3`. See D072, the [I05 verification](PROGRESS.md#i05-local-reporting) and [operator commands](../README.md#i05-local-reports). Draft, approve and render the exact revision in the local CLI. Approve exports separately. Every render rechecks the snapshot and underlying evidence. Revocation applies to future reads and exports. Copies already saved remain outside the tool's control.
 
-Use `pnpm verify` for the local suite and `pnpm verify:i04` on the approved Debian host for the two-run acceptance. [README](../README.md#i04-local-evidence) records operator commands. The ignored private SQLite file and usage ledger must be retained across runs. Keep the fixture policy and host budgets in force.
+Run `pnpm verify` for the offline test suite and `pnpm verify:i05` on the approved fixture host for the live pipeline. Preserve the private evidence and usage ledger. Only approved structured fixture JSON feeds the report. Screenshots, hosted sharing, automatic purge and production identities remain subject to D071.
 
-I05 requires separate authorization. D071 records screenshot redaction, automatic purge, hosted identity and publication release gates.
+I06 requires separate authorization. Final review is recorded in PR #6 and D073.
 
 ## Start here
 
 - The cloud Git checkout contains the 65 supplied Markdown documents in their specified locations, plus safe root configuration templates. P33 is registered as a supplemental founder administration proposal. D062 records its place in the roadmap.
 - Restoration commit `bec6f6f` is in [PR #1](https://github.com/zaid5098/Allvariants-/pull/1). The GitHub tree matched every committed path, file mode and blob ID.
-- The founder accepted I00. See [progress](PROGRESS.md#i00-preflight--accepted) for the evidence and [deferred blockers by milestone](PROGRESS.md#deferred-blockers-by-milestone). I05–I13 remain unstarted.
+- The founder accepted I00. See [progress](PROGRESS.md#i00-preflight--accepted) for the evidence and [deferred blockers by milestone](PROGRESS.md#deferred-blockers-by-milestone). I06–I13 remain unstarted.
 - Load root AGENTS, this section, the applicable current decisions and one [task route](TASK_ROUTES.md). Open only the matching P31/P32 sections and linked domain contracts. Skip archived handoffs for current instructions.
 
 ## Product direction and constraints

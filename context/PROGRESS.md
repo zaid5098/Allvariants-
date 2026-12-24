@@ -1,8 +1,29 @@
 # Allvariant — Progress and Milestone Register
 
-**Version:** 1.16 | **Stage:** I04 evidence and review
+**Version:** 1.16 | **Stage:** I05 local reporting
 
 ## Current status
+
+## I05 local reporting
+
+**VERIFIED_AWAITING_REVIEW** · Branch `i05/local-reports` starts at merged `dc3a4c3`. Reviewed P11/P25/P26, agent handoff, P13/P15, P27/P28 and P31/P32 with D071. D072 governs AV-A09/A11/A13/A14 and T-A05/T-A06/T-A08.
+
+- `apps/runner/report.ts`, `packages/contracts/report.ts`, `packages/persistence/report.ts` and `packages/reports/render.ts` provide draft, exact approval, audit-scoped immutable snapshot and revocation. HTML, Markdown and JSON use one strict projection and carry the same digest, reviewed source revision and evidence refs. No render opens a browser or contacts a target.
+- Verified navigation and image claims include recorded response behavior, expected behavior, sampled environment, bounded reproduction and retest criteria. Candidate claims stay out of the issue list. Distinguish blocked, inconclusive, skipped, observations and unresolved signals. No screenshot, raw trace, executable markup, unsafe links, assumed root cause or financial claim.
+- Adversarial review found that a changed evidence-review state could leave the displayed claim set unchanged. Source revision now binds the review journal independently of the visible text. Tests exercise that case, durable reopening, format consistency, healthy and blocked coverage, cross-scope access, canary omission, corruption, stale approvals, expiry and revocation.
+- SQLite adds snapshot and revocation tables alongside private evidence. No provider or dependency change. Previously saved static copies cannot be revoked. Rollback to `dc3a4c3` leaves the local tables unused. D071 requirements remain in force for screenshots, purge, hosted identity and publication.
+
+### I05 verification
+
+- `pnpm verify:i05` completed successfully. It ran scan, lint, boundaries, format, typecheck, build, the disabled-runner smoke, 83 TypeScript and 12 Python tests. Tests include a disk reopen and equivalent confirmed-issue HTML/Markdown/JSON from controlled test data plus healthy and denied fixtures with zero issues.
+- Live audit `91052db7-acda-4eb2-8c39-72084aaa2987` completed in 167,664 host ms in the approved QEMU guest. With AI disabled and provider credentials excluded, the verifier drafted and approved an exact revision in a temporary private copy. All formats matched digest `12f29df5d9112449386e6025fe8c5c04b0b47c0894ba20435b634598fa4a2abc`. Coverage contained four passes, one blocked, one inconclusive, three skipped or inapplicable and three unconfirmed signals. Zero issues exported. Unapproved reads and post-revocation HTML/JSON were denied. No temporary report database or guest remained. The live run created no confirmation decision. Confirmed-issue formats were verified using controlled integration fixtures.
+- Existing I02/I04 security regressions ran as part of the local suite. The live I05 path reused the approved I03 guest and its in-run I02 containment gate. No extra I02-only VM was needed for the reporting change. No hosted checks or visual screenshots were run.
+
+### I05 final review
+
+[PR #6](https://github.com/zaid5098/Allvariants-/pull/6), review commit `7ada588` and D073 record the final review against P11/P25/P26, agent handoff, P27/P28 and P32. The renderer now enforces export approval independently. Coverage excludes already-classified observations from other unconfirmed signals. Scoped snapshots continue to reject stale approvals, altered evidence, expiry, revocation and unsafe content.
+
+Final `pnpm verify:i05` exited 0 with 83 TypeScript and 12 Python tests. A single offline capture took 149,702 host ms. HTML, Markdown and JSON matched the approved snapshot digest `ab824cce5f25d34823a4041da91f57862ac6c17ab0d1c5a557d88492ec119dff`, and rendering and export were denied after revocation. The fixture showed four passes, one blocked, one inconclusive, three skipped or inapplicable and three unconfirmed signals. Zero issues were exported in the live run. Confirmed-issue format consistency was tested on controlled integration data. No required hosted checks were configured. I06 can start with separate authorization.
 
 ## I04 evidence and review
 

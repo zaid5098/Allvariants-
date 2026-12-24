@@ -251,3 +251,9 @@ Reuse I04 evidence verification and I05 projection and rendering. Report approva
 The operator journal records the trusted local Linux boot identity. A known change of boot can close a same-scope interrupted dispatch as containment-failed. Retain the request key, evidence history and original usage reservation. Same-boot, unknown-boot and legacy dispatches remain locked. This recovery assumes private state on the same trusted host. Do not share the ledger between hosts or use it as a distributed lease.
 
 The guest's fixed Chromium startup checkpoint is allowlisted for operator diagnostics. Startup failures continue to require fresh, verified fixture evidence. Root cause remains unconfirmed. Sandbox, network isolation, deadlines and resource limits are unchanged.
+
+## D076 — P33 local founder read capability
+
+Activate the local founder view explicitly from the trusted founder OS account. Reuse the I06 HTTP shell, session mechanics, visual tokens and fixture ledger contracts. Use a separate loopback listener, process key, cookie namespace and authentication routes. The private OS account and checkout are the bootstrap trust boundary. A shared shell account is outside this model. Founder mode opens source ledgers read-only and gives its HTTP router no operator service. Scope data to the server-owned synthetic fixture and label the shared host usage meter explicitly.
+
+Project only counts, bounded scoped jobs and allowlisted diagnostics, usage and local status. Keep the private access journal separate with request IDs, actor, route class, outcome and time. It provides local traceability under the trusted OS account model. Hosted identities, MFA and delegated roles, sensitive writes and exports remain gated by I07 and the owning domains. Preserve the complete P33 specification.

@@ -1,8 +1,17 @@
 # Allvariant — Progress and Milestone Register
 
-**Version:** 1.16 | **Stage:** I06 fixture operator workspace
+**Version:** 1.16 | **Stage:** P33 local founder read view
 
 ## Current status
+
+## P33 local founder read view
+
+**REVIEW PENDING** · Branch `p33/founder-read-view` from merged main `c584e51`. P22/P27/P28/P31/P32/P33 govern the local fixture slice. D076 defines the bootstrap and role boundary. No additional dependency is needed.
+
+- The founder mode of the I06 shell exposes overview, scoping and filtering of fixture jobs, UTC host allowance, cost policy, local status and the recent access journal. Counts come from source ledgers. Missing datasets show unavailable. Business metrics without an authoritative source stay deferred. Historical approval counts are distinct from report availability.
+- A separate founder key and cookie guard the loopback view. There is no operator service in this mode. The server owns fixture scope. It limits output to aggregate intake and report counts, job metadata and allowlisted diagnostics, meter totals and minimal access events. SQLite opens existing source ledgers read-only. The dedicated founder journal is private and additive. Rollback leaves it unused.
+- `pnpm verify` exited 0 with 89 TypeScript and 12 Python tests, lint, formatting, module boundaries, typecheck, build, source scan and disabled-runner smoke. Founder HTTP regression covered direct and wrong-role denial, origin policy, expiry and logout, cross-scope redaction, non-mutating routes and access outcomes. A production-entrypoint local HTTP smoke verified the private key-file mode, shutdown cleanup, all four rendered navigation targets and the existing meter's allowance.
+- Interactive browser verification was blocked by browser policy after the initial connection failure. Desktop and mobile rendering, keyboard and assistive-technology behavior remain unverified. The shared QEMU execution path was unchanged and the live fixture suite was not repeated for this read-only slice. Hosted administration and sensitive writes require separate authorization and their owning milestones.
 
 ## I06 fixture operator workspace
 

@@ -1,12 +1,10 @@
 # Allvariant — Current handoff V16
 
-**I00 accepted · I01–I05 merged · I06 final review passed**
+**I00 accepted · I01–I06 merged · P33 local slice review pending**
 
-I06 lives on `i06/operator-workspace`, based on merged main `88df150` (PR #6, D073). See [I06 evidence](PROGRESS.md#i06-fixture-operator-workspace), [D074](DECISIONS.md#d074--i06-local-operator-workspace) and [operator commands](../README.md#i06-fixture-operator-workspace). The single-operator loopback workspace uses a private local sign-in key, SQLite, and the existing fixture runner, evidence store and report renderer.
+P33 is on `p33/founder-read-view` from merged I06 `c584e51` (PR #7). See [D076](DECISIONS.md#d076--p33-local-founder-read-capability), [progress](PROGRESS.md#p33-local-founder-read-view) and [local startup](../README.md#p33-local-founder-read-view). The local founder view uses a separate loopback mode and key in the I06 shell, scoped redacted metadata and a separate access journal. Source ledgers are read-only in founder mode.
 
-Execution requires the approved non-root offline QEMU profile and the shared I02 ledger. Imported prospects retain unapproved scope. I06 adds local evidence review, exact approval, revocation, safe preview and Markdown/JSON exports. D071/D073 still gate screenshot evidence, purge, hosted identity and publication. Same-boot, legacy and unknown-boot interruptions remain fail-closed. D075 permits recovery after a recorded change of the trusted local host boot, preserving usage and evidence.
-
-Final verification passed with 88 TypeScript and 12 Python tests. The live verification proved independent capture, one controlled confirmed fixture issue, equivalent exports and revocation. Previous startup failures closed safely and remain recorded. See PR #7 and D075. I07 local contract work requires separate authorization after I06 acceptance, and provider use has a separate approval gate. P33 is a separately authorized founder-only read slice in the existing shell with its own capability boundary. Hosted administration depends on I07.
+Review this slice before merging. The full P33 specification remains authoritative. Hosted administration, delegated roles, sensitive changes and exports depend on I07 and the relevant owning milestones. I07 remains separately gated. I06 fixture execution retains the offline QEMU and ledger conditions in D074/D075.
 
 ## Start here
 

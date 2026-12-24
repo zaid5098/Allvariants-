@@ -107,7 +107,16 @@ function projection(view: Audit, exportsAllowed: boolean) {
 			skipped: (current?.map.skipped.length ?? 0) + count("not-applicable"),
 			observations: view.findings.filter((item) => item.state === "observation")
 				.length,
-			unconfirmed: count("candidate") - issues.length,
+			unconfirmed:
+				count("candidate") -
+				view.findings.filter(
+					(item) =>
+						(view.revision === 2 ? item.repeat : item.initial)?.state ===
+							"candidate" &&
+						["confirmed", "observation", "rejected", "superseded"].includes(
+							item.state,
+						),
+				).length,
 		},
 		sourceEvidence: manifests.map((item) => item.sha256),
 		sourceRevision: hash(JSON.stringify([view.revision, view.reviews])),

@@ -97,6 +97,7 @@ test("durable offline snapshot drives equivalent HTML, Markdown and JSON", () =>
 			blocked: 1,
 			inconclusive: 1,
 			observations: 1,
+			unconfirmed: 1,
 		});
 		expect(html).toContain("default-src 'none'");
 		expect(html).toContain("<main><h1>");
@@ -151,6 +152,10 @@ test("approval binds exact revision, rendered content and export permission", ()
 	const report = store.approve(randomUUID(), id, 1, digest, false, actor);
 	expect(store.read(report.id, false).content.issues).toHaveLength(0);
 	expect(() => store.read(report.id, true)).toThrow();
+	for (const format of ["markdown", "json"] as const)
+		expect(() => renderReport(store.read(report.id, false), format)).toThrow(
+			"Export unavailable",
+		);
 	const next = randomUUID();
 	evidenceStore(db, owner).begin(next, id);
 	expect(() => store.read(report.id, false)).toThrow();

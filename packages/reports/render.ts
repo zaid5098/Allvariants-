@@ -80,6 +80,8 @@ export function renderReport(
 	format: "html" | "markdown" | "json",
 ) {
 	const report = approvedReport.parse(raw);
+	if (format !== "html" && !report.content.exportsAllowed)
+		throw Error("Export unavailable");
 	if (format === "json")
 		return `${JSON.stringify({ ...report, sharingNotice: notice }, null, 2)}\n`;
 	if (format === "markdown")

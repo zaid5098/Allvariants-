@@ -1,8 +1,25 @@
 # Allvariant — Progress and Milestone Register
 
-**Version:** 1.16 | **Stage:** I05 local reporting
+**Version:** 1.16 | **Stage:** I06 fixture operator workspace
 
 ## Current status
+
+## I06 fixture operator workspace
+
+**VERIFIED_AWAITING_REVIEW** · Branch `i06/operator-workspace` starts at merged `88df150`. P22/P23/P25, P02/P03, P27/P28 and P31/P32 govern AV-A01/A07/A09/N06/N09. D074 records the application and recovery boundaries.
+
+- The workspace persists canonical synthetic prospect groups and source withdrawal. It dispatches the owned fixture through the I02 supervisor only and reads actual budget usage. Stable request keys prevent duplicate runs. Cancellation requests and terminal outcomes are separate.
+- Evidence review uses I04 for scoped assertions, attempt integrity, expiry, independent repeat and review sequence. Draft and approval bind the I05 projection and separate export permission. HTML, Markdown and JSON use the same approved snapshot. The local export audit stores identifiers and time without payloads.
+- Browser smoke at 1180 CSS px exercised keyboard sign-in and sample import, the skip link, persisted refresh, real empty states and visibly disabled execution and release controls. The sanitized synthetic UI screenshot is saved as `/workspace/shared/i06-fixture-workspace.jpg`. A full screen-reader and narrow-device matrix remains unverified.
+- The existing I02/CLI tables continue to work. I06 adds a local operator database. Rollback can leave the additive tables idle. A hard crash can leave an active dispatch interlock requiring verified cleanup. Hosted operations, screenshot evidence and publication remain gated.
+
+### I06 verification
+
+- `pnpm verify` exited 0 with 87 TypeScript and 12 Python tests, source scan, lint, module boundaries, format, typecheck, build and the execution-disabled smoke. Operator regressions cover scope, request replay, concurrent dispatch, cancellation, quota denial, logout during an in-flight request, withdrawal, independent confirmation, exact approval and revocation. The executable also passed a private key-file mode and graceful cleanup smoke.
+- The first live HTTP verification captured the initial audit in 200,394 host ms. The independent repeat returned `containment-failed` after 318,635 host ms. The retained serial milestone was browser startup after before-controls and before the live gate. The workspace published no claim or approved snapshot from that trial. The failed attempt remained charged. The workspace now carries the runner's allowlisted diagnostic for failed jobs.
+- The quiet rerun of the `pnpm verify:i06` steps exited 0. The initial capture took 186,622 host ms and its independent repeat took 151,986 host ms. Both passed the existing I02 gates. The verifier denied premature confirmation, then used a controlled operator decision on a throwaway fixture database to approve one independently corroborated navigation issue. The three output formats matched approved digest `7fccfdfe699131350e1bb17864f5c71f08ff8b1a2216a84f7431d850d8ee4c1c`. Revocation denied HTML, Markdown and JSON. Coverage was four passes, one blocked, one inconclusive, three skipped or inapplicable, one observation and one other unconfirmed signal. No pending budget reservations or temporary guest directories remained.
+- I07 can start local contracts after I06 review and separate authorization. Hosted identity, grant and retention controls, actual runtime isolation and cost verification remain release gates. D062/P33 can be reviewed separately for a founder-only read slice in the existing shell. Hosted administration depends on I07.
+
 
 ## I05 local reporting
 

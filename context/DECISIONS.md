@@ -239,3 +239,9 @@ The report and both packet formats derive from the same bounded projection. Only
 ## D073 — I05 final report review
 
 Retain D072's strict shared projection and D071's release gates. Recheck export permission in both the store and renderer. Coverage separates observations and other unresolved candidates. Exclude confirmed, dismissed and superseded items from the other-unconfirmed count when they correspond to a candidate in the latest capture. Approval and revocation depend on the current evidence revision and scoped local operator. I06 may integrate the approved local commands. Screenshots, hosted identity and sharing remain gated.
+
+## D074 — I06 local operator workspace
+
+Use a single-operator, loopback-only UI on a trusted local host. The scoped session relies on a private process-lifetime bootstrap key. Keep intake unapproved for execution and dispatch only the fixed owned fixture through the canonical I02 supervisor and usage ledger. Use a scoped SQLite request key and single active-job interlock. If the operator process stops ungracefully and cleanup is unknown, retain the active interlock and preserve accounting for supervised recovery.
+
+Reuse I04 evidence verification and I05 projection and rendering. Report approval binds the exact content, evidence revision and export permission. Keep payload-free local export records. D071 and D073 continue to govern hosted identity, screenshot evidence, purge and publication. After I06 review, authorize I07 contracts and the proposed P33 founder-only read slice separately. The scoped I06 operator session conveys no founder capability.

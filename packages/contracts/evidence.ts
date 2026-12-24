@@ -36,3 +36,13 @@ export const fixtureTargets = [
 	"defective",
 ] as const;
 export const reviewDecision = z.enum(["confirm", "dismiss", "revoke"]);
+
+export const fixtureDiagnostic = z.enum([
+	"preflight",
+	"fixture-policy-denied",
+	"probe-incomplete",
+	"firewall-policy-changed",
+	"LIVE GATE PASS",
+	"GET 8080 /",
+	"GET 8081 /before",
+]);

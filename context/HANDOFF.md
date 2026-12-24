@@ -1,18 +1,18 @@
 # Allvariant — Current handoff V16
 
-**I00 accepted · I01–I04 merged · I05 final review passed**
+**I00 accepted · I01–I05 merged · I06 verified, review pending**
 
-Branch `i05/local-reports` starts at merged `dc3a4c3`. See D072, the [I05 verification](PROGRESS.md#i05-local-reporting) and [operator commands](../README.md#i05-local-reports). Draft, approve and render the exact revision in the local CLI. Approve exports separately. Every render rechecks the snapshot and underlying evidence. Revocation applies to future reads and exports. Copies already saved remain outside the tool's control.
+I06 lives on `i06/operator-workspace`, based on merged main `88df150` (PR #6, D073). See [I06 evidence](PROGRESS.md#i06-fixture-operator-workspace), [D074](DECISIONS.md#d074--i06-local-operator-workspace) and [operator commands](../README.md#i06-fixture-operator-workspace). The single-operator loopback workspace uses a private local sign-in key, SQLite, and the existing fixture runner, evidence store and report renderer.
 
-Run `pnpm verify` for the offline test suite and `pnpm verify:i05` on the approved fixture host for the live pipeline. Preserve the private evidence and usage ledger. Only approved structured fixture JSON feeds the report. Screenshots, hosted sharing, automatic purge and production identities remain subject to D071.
+Execution requires the approved non-root offline QEMU profile and the shared I02 ledger. Imported prospects retain unapproved scope. I06 adds local evidence review, exact approval, revocation, safe preview and Markdown/JSON exports. D071/D073 still gate screenshot evidence, purge, hosted identity and publication. An interrupted operator process leaves an in-flight job fail-closed pending verified cleanup.
 
-I06 requires separate authorization. Final review is recorded in PR #6 and D073.
+Offline verification passed with 87 TypeScript and 12 Python tests. The isolated live retry verified independent capture, one controlled confirmed fixture issue, equivalent exports and revocation. The earlier browser startup failure closed safely and remains recorded. Review I06 before any merge. I07 local contract work requires separate authorization after I06 acceptance, and provider use has a separate approval gate. P33 is a separately authorized founder-only read slice in the existing shell with its own capability boundary. Hosted administration depends on I07.
 
 ## Start here
 
 - The cloud Git checkout contains the 65 supplied Markdown documents in their specified locations, plus safe root configuration templates. P33 is registered as a supplemental founder administration proposal. D062 records its place in the roadmap.
 - Restoration commit `bec6f6f` is in [PR #1](https://github.com/zaid5098/Allvariants-/pull/1). The GitHub tree matched every committed path, file mode and blob ID.
-- The founder accepted I00. See [progress](PROGRESS.md#i00-preflight--accepted) for the evidence and [deferred blockers by milestone](PROGRESS.md#deferred-blockers-by-milestone). I06–I13 remain unstarted.
+- The founder accepted I00. See [progress](PROGRESS.md#i00-preflight--accepted) for the evidence and [deferred blockers by milestone](PROGRESS.md#deferred-blockers-by-milestone). I07–I13 remain unstarted.
 - Load root AGENTS, this section, the applicable current decisions and one [task route](TASK_ROUTES.md). Open only the matching P31/P32 sections and linked domain contracts. Skip archived handoffs for current instructions.
 
 ## Product direction and constraints

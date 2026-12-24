@@ -1,6 +1,31 @@
 import type { DatabaseSync } from "node:sqlite";
 import type { Worker } from "../domain/execution.js";
 
+function initialize(db: DatabaseSync) {
+	db.exec(`PRAGMA busy_timeout=2000;
+ CREATE TABLE IF NOT EXISTS fixture_usage(
+ id TEXT PRIMARY KEY, day INTEGER NOT NULL, reserved INTEGER NOT NULL CHECK(reserved>0),
+ elapsed INTEGER CHECK(elapsed>=0), outcome TEXT
+ ) STRICT;
+ CREATE INDEX IF NOT EXISTS usage_day ON fixture_usage(day);`);
+}
+
+export function fixtureUsage(db: DatabaseSync, now: number, limitMs: number) {
+	initialize(db);
+	const day = Math.floor(now / 86400000);
+	const row = db
+		.prepare(`SELECT coalesce(sum(elapsed),0) AS settledMs,
+ coalesce(sum(CASE WHEN elapsed IS NULL THEN reserved ELSE 0 END),0) AS reservedMs
+ FROM fixture_usage WHERE day=?`)
+		.get(day) as { settledMs: number; reservedMs: number };
+	return {
+		...row,
+		limitMs,
+		remainingMs: Math.max(0, limitMs - row.settledMs - row.reservedMs),
+		resetsAt: (day + 1) * 86400000,
+	};
+}
+
 // Atomic across local processes. An interrupted supervisor leaves the full reservation charged.
 export function metered(
 	db: DatabaseSync,
@@ -9,12 +34,7 @@ export function metered(
 ): Worker {
 	if (!Number.isSafeInteger(dailyMs) || dailyMs <= 0)
 		throw Error("Invalid allowance");
-	db.exec(`PRAGMA busy_timeout=2000;
- CREATE TABLE IF NOT EXISTS fixture_usage(
- id TEXT PRIMARY KEY, day INTEGER NOT NULL, reserved INTEGER NOT NULL CHECK(reserved>0),
- elapsed INTEGER CHECK(elapsed>=0), outcome TEXT
- ) STRICT;
- CREATE INDEX IF NOT EXISTS usage_day ON fixture_usage(day);`);
+	initialize(db);
 	const reserve = db.prepare(`INSERT INTO fixture_usage(id,day,reserved)
  SELECT ?,?,? WHERE (SELECT coalesce(sum(coalesce(elapsed,reserved)),0) FROM fixture_usage WHERE day=?) + ? <= ?
  ON CONFLICT(id) DO NOTHING`);

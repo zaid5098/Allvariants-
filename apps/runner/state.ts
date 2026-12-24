@@ -3,7 +3,9 @@ import { DatabaseSync } from "node:sqlite";
 import { fixture } from "../../packages/contracts/fixture.js";
 import { evidenceStore } from "../../packages/persistence/evidence.js";
 
-export function openState(name: "fixture-usage" | "fixture-evidence") {
+export function openState(
+	name: "fixture-usage" | "fixture-evidence" | "fixture-operator",
+) {
 	process.umask(0o077);
 	mkdirSync(".allvariant-data", { recursive: true, mode: 0o700 });
 	const directory = lstatSync(".allvariant-data");

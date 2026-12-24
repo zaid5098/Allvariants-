@@ -1,10 +1,10 @@
 # Allvariant — Current handoff V16
 
-**I00 accepted · I01–I06 merged · P33 local slice review pending**
+**I00 accepted · I01–I06 merged · P33 local slice final review passed**
 
 P33 is on `p33/founder-read-view` from merged I06 `c584e51` (PR #7). See [D076](DECISIONS.md#d076--p33-local-founder-read-capability), [progress](PROGRESS.md#p33-local-founder-read-view) and [local startup](../README.md#p33-local-founder-read-view). The local founder view uses a separate loopback mode and key in the I06 shell, scoped redacted metadata and a separate access journal. D077 gives founder mode its own loopback host to isolate host-scoped cookies. Source ledgers are read-only in founder mode.
 
-Review this slice before merging. The full P33 specification remains authoritative. Hosted administration, delegated roles, sensitive changes and exports depend on I07 and the relevant owning milestones. I07 remains separately gated. I06 fixture execution retains the offline QEMU and ledger conditions in D074/D075.
+Final review passed on PR #8. Interactive browser coverage remains open. The full P33 specification remains authoritative. Hosted administration, delegated roles, sensitive changes and exports depend on I07 and the relevant owning milestones. I07 remains separately gated. I06 fixture execution retains the offline QEMU and ledger conditions in D074/D075.
 
 ## Start here
 

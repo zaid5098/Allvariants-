@@ -45,4 +45,5 @@ export const fixtureDiagnostic = z.enum([
 	"LIVE GATE PASS",
 	"GET 8080 /",
 	"GET 8081 /before",
+	"Waiting for browser 0",
 ]);

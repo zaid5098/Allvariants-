@@ -15,7 +15,11 @@ type Job = {
 	diagnostic: string | null;
 };
 
-export function operatorState(db: DatabaseSync, owner: Fixture) {
+export function operatorState(
+	db: DatabaseSync,
+	owner: Fixture,
+	bootId?: string,
+) {
 	const scope = JSON.stringify([
 		owner.tenantId,
 		owner.projectId,
@@ -44,6 +48,23 @@ export function operatorState(db: DatabaseSync, owner: Fixture) {
 			throw error;
 		}
 	}
+	transaction(() => {
+		if (
+			!db
+				.prepare("PRAGMA table_info(i06_job)")
+				.all()
+				.some((column) => column.name === "boot")
+		)
+			db.exec("ALTER TABLE i06_job ADD COLUMN boot TEXT");
+		if (bootId)
+			db.prepare(`UPDATE i06_job SET finished=?, outcome='containment-failed', diagnostic='host-reboot'
+            WHERE scope=? AND finished IS NULL AND boot IS NOT NULL AND boot <> ?`).run(
+				Date.now(),
+				scope,
+				bootId,
+			);
+	});
+
 	function catalog() {
 		const row = db
 			.prepare("SELECT body FROM i06_prospects WHERE scope=?")
@@ -139,8 +160,8 @@ export function operatorState(db: DatabaseSync, owner: Fixture) {
 				if (active()) throw Error("Fixture queue is busy");
 				check();
 				db.prepare(
-					"INSERT INTO i06_job(scope,id,repeat,started) VALUES(?,?,?,?)",
-				).run(scope, id, repeat, Date.now());
+					"INSERT INTO i06_job(scope,id,repeat,started,boot) VALUES(?,?,?,?,?)",
+				).run(scope, id, repeat, Date.now(), bootId ?? null);
 				return true;
 			});
 		},

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
 import { z } from "zod";
@@ -76,7 +77,17 @@ export function workspace(
 	capture = runFixture,
 ) {
 	const config = runnerConfig.safeParse(env);
-	const state = operatorState(databases.operator, owner);
+	let bootId: string | undefined;
+	try {
+		const value = readFileSync(
+			"/proc/sys/kernel/random/boot_id",
+			"utf8",
+		).trim();
+		if (/^[a-f0-9-]{36}$/.test(value)) bootId = value;
+	} catch {
+		/* Unknown boot identity leaves the interlock in place. */
+	}
+	const state = operatorState(databases.operator, owner, bootId);
 	const evidence = evidenceStore(databases.evidence, owner);
 	const report = reports(databases.evidence, owner);
 	const usage = () => fixtureUsage(databases.usage, Date.now(), 3600000);

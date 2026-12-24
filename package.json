@@ -22,7 +22,9 @@
 		"verify:i02": "pnpm verify && pnpm audit:fixture",
 		"import:prospects": "node dist/apps/runner/prospects.js",
 		"verify:i04": "pnpm verify && node scripts/verify-evidence.mjs",
+		"verify:i05": "pnpm verify && node scripts/verify-report.mjs",
 		"evidence": "node dist/apps/runner/review.js",
+		"report": "node dist/apps/runner/report.js",
 		"verify:i03": "pnpm verify && bash -o pipefail -c \"node --env-file=db/seeds/runner.env dist/apps/runner/fixture.js --website-checks | node scripts/verify-website.mjs\""
 	},
 	"dependencies": {

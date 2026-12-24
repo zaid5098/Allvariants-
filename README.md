@@ -47,6 +47,12 @@ After building, run `pnpm audit:fixture --evidence` to capture an audit and `pnp
 
 `pnpm verify:i04` runs the local suite and two isolated captures, then checks that they reach review without confirming them. Local evidence lives in the ignored, owner-only state directory. Expired evidence cannot be read or reviewed.
 
+## I05 local reports
+
+After building, run `pnpm report draft <audit-id>` and review the projection and digest. Use `pnpm report approve <audit-id> <revision> <digest>` to freeze that revision. Include `--exports` on **both** commands if Markdown and JSON copies are approved. Save a local preview with `pnpm report render <report-id> html > preview.html`. Use `markdown` or `json` in place of `html` for an approved export. `pnpm report revoke <report-id>` blocks future rendering and exports. Saved copies cannot be recalled.
+
+`pnpm verify:i05` runs the regular suite and one isolated capture, then tests approval, all three formats and revocation in a temporary private copy of the evidence database.
+
 ## Planned stack and structure
 TypeScript/Node, React/Vite, Hono, SQLite, Playwright; hosted adapters subject to isolation, compatibility and cost tests. See P16–P21 in `docs/architecture/`. `context/` holds current decisions and evidence, `docs/` holds scoped specs, and `prompts/` holds the supplied I00 master prompt. The register lists missing reusable guidance and research. Future apps/packages/tests/infra only as needed. No customer records in source control.
 
@@ -54,4 +60,4 @@ TypeScript/Node, React/Vite, Hono, SQLite, Playwright; hosted adapters subject t
 Public audits, hosted sharing, outreach, payment acceptance and recurring monitoring each have independent release gates in P27/P28/P31 and `docs/legal/LAUNCH_GATES_AND_RECORDS.md`. External invoices/signatures may use approved providers outside the application. [B05](docs/business/PRICING_AND_ECONOMICS.md), [K02](docs/commercial/PLAN_MATRIX.md) and [K03](docs/commercial/ENTITLEMENTS_AND_LIMITS.md) describe proposed pricing and limits. The structured draft catalog is missing from this checkout. Final legal texts, security audit, brand, copy and customer help are deferred to actual-product review at the appropriate stage. Essential security begins with the first code. No promises of coverage, uptime, compliance or model performance yet.
 
 ## Status
-V16 repository restoration and I00 are approved. I01 local verification is recorded in the progress register. I02 passed final review. I03 passed final review. I04 passed final review. I05–I13 remain unstarted. See `context/PROGRESS.md` for evidence.
+V16 repository restoration and I00 are approved. I01 local verification is recorded in the progress register. I02 passed final review. I03 passed final review. I04 passed final review. I05 is under review. I06–I13 remain unstarted. See `context/PROGRESS.md` for evidence.

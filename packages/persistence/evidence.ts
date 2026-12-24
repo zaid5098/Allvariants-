@@ -10,7 +10,7 @@ import {
 } from "../contracts/evidence.js";
 import type { Fixture } from "../contracts/fixture.js";
 
-type Owner = Pick<Fixture, "tenantId" | "projectId" | "propertyId">;
+export type Owner = Pick<Fixture, "tenantId" | "projectId" | "propertyId">;
 type Target = (typeof fixtureTargets)[number];
 type Decision = ReturnType<typeof reviewDecision.parse>;
 type Attempt = {
@@ -37,7 +37,7 @@ const diagnostics = [
 	"GET 8081 /before",
 ];
 
-function requireId(value: string) {
+export function requireId(value: string) {
 	if (
 		!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(
 			value,
@@ -291,6 +291,9 @@ export function evidenceStore(
 		},
 		read(audit: string) {
 			return transaction(() => view(audit));
+		},
+		withRead<T>(audit: string, use: (record: ReturnType<typeof view>) => T) {
+			return transaction(() => use(view(audit)));
 		},
 		review(
 			audit: string,

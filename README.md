@@ -61,3 +61,11 @@ Public audits, hosted sharing, outreach, payment acceptance and recurring monito
 
 ## Status
 V16 repository restoration and I00 are approved. I01 local verification is recorded in the progress register. I02 passed final review. I03 passed final review. I04 passed final review. I05 passed final review. I06–I13 remain unstarted. See `context/PROGRESS.md` for evidence.
+
+## I06 fixture operator workspace
+
+Run `pnpm build`, then `pnpm run workspace` for the execution-disabled workspace or `pnpm run workspace:fixture` on the approved non-root fixture host. Open `http://127.0.0.1:8641/` on that host and use the private key file named in the launching terminal. The server issues a single eight-hour local session and removes its key file on graceful shutdown. Keep the listener on its trusted host loopback.
+
+Import the bundled synthetic rows, request the separately authorized owned fixture, open completed evidence, and independently repeat before confirming a supported finding. Prepare a draft and approve its exact digest. Select export approval for the Markdown and JSON packet. Opens and exports recheck evidence and revocation. The hard limits remain in the I02 runner and shared usage ledger.
+
+Run `pnpm verify` for offline checks or `pnpm verify:i06` on the approved fixture host for the same checks and a live initial capture plus independent repeat. The live verifier uses temporary evidence and operator state and charges both captures to the existing local usage ledger. After a non-graceful exit, a recorded job stays interlocked until the same trusted host reboots. Legacy jobs without a recorded boot require supervised recovery. Job and usage records should be preserved.

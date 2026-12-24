@@ -160,6 +160,15 @@ export function reports(db: DatabaseSync, owner: Owner, clock = Date.now) {
 			)
 			.get(...keys, id);
 	return {
+		ids(audit: string) {
+			requireId(audit);
+			return db
+				.prepare(
+					"SELECT id FROM i05_report WHERE tenant=? AND project=? AND property=? AND audit=? ORDER BY rowid DESC LIMIT 50",
+				)
+				.all(...keys, audit)
+				.map((row) => String(row.id));
+		},
 		draft(audit: string, exportsAllowed: boolean) {
 			return evidence.withRead(audit, (view) => {
 				const draft = content(view, exportsAllowed);
@@ -181,6 +190,28 @@ export function reports(db: DatabaseSync, owner: Owner, clock = Date.now) {
 				const contentDigest = hash(JSON.stringify(approved));
 				if (revision !== approved.revision || digest !== contentDigest)
 					throw Error("Draft changed");
+				const prior = lookup(id);
+				if (prior) {
+					if (
+						prior.audit !== audit ||
+						typeof prior.body !== "string" ||
+						hash(prior.body) !== prior.digest
+					)
+						throw Error("Approval key conflict");
+					const existing = approvedReport.parse(JSON.parse(prior.body));
+					if (
+						existing.id !== id ||
+						existing.contentDigest !== contentDigest ||
+						hash(JSON.stringify(existing.content)) !== contentDigest ||
+						db
+							.prepare(
+								"SELECT 1 FROM i05_revocation WHERE tenant=? AND project=? AND property=? AND id=?",
+							)
+							.get(...keys, id)
+					)
+						throw Error("Approval key conflict");
+					return existing;
+				}
 				const record = approvedReport.parse({
 					id,
 					approvedAt: clock(),
@@ -233,6 +264,7 @@ export function reports(db: DatabaseSync, owner: Owner, clock = Date.now) {
 		revoke(id: string, actor: string) {
 			requireId(id);
 			operator(actor);
+			if (!lookup(id)) return false;
 			db.prepare(`INSERT INTO i05_revocation SELECT tenant,project,property,id,?,? FROM i05_report
     WHERE tenant=? AND project=? AND property=? AND id=? ON CONFLICT DO NOTHING`).run(
 				actor,
@@ -240,6 +272,7 @@ export function reports(db: DatabaseSync, owner: Owner, clock = Date.now) {
 				...keys,
 				id,
 			);
+			return true;
 		},
 	};
 }

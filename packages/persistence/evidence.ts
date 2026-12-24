@@ -4,6 +4,7 @@ import { findings } from "../checks/confirmation.js";
 import { inspect } from "../checks/website.js";
 import {
 	attemptOutcome,
+	fixtureDiagnostic,
 	fixtureEvidence,
 	fixtureTargets,
 	reviewDecision,
@@ -27,16 +28,6 @@ const reasonCodes = {
 	dismiss: ["expected-behavior", "insufficient-corroboration"],
 	revoke: ["evidence-corrected"],
 };
-const diagnostics = [
-	"preflight",
-	"fixture-policy-denied",
-	"probe-incomplete",
-	"firewall-policy-changed",
-	"LIVE GATE PASS",
-	"GET 8080 /",
-	"GET 8081 /before",
-];
-
 export function requireId(value: string) {
 	if (
 		!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(
@@ -283,7 +274,7 @@ export function evidenceStore(
 				).run(
 					finished,
 					outcome,
-					diagnostic && diagnostics.includes(diagnostic) ? diagnostic : null,
+					fixtureDiagnostic.safeParse(diagnostic).data ?? null,
 					...keys,
 					id,
 				);

@@ -154,7 +154,12 @@ export const qemu =
 				const failure = reasons.find((code) =>
 					result.output.includes(`RuntimeError: ${code}`),
 				);
-				const phases = ["LIVE GATE PASS", "GET 8080 /", "GET 8081 /before"];
+				const phases = [
+					"LIVE GATE PASS",
+					"GET 8080 /",
+					"Waiting for browser 0",
+					"GET 8081 /before",
+				];
 				diagnose?.(
 					failure?.replaceAll(" ", "-") ??
 						phases.find((marker) =>

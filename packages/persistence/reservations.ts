@@ -12,6 +12,14 @@ function initialize(db: DatabaseSync) {
 
 export function fixtureUsage(db: DatabaseSync, now: number, limitMs: number) {
 	initialize(db);
+	return readFixtureUsage(db, now, limitMs);
+}
+
+export function readFixtureUsage(
+	db: DatabaseSync,
+	now: number,
+	limitMs: number,
+) {
 	const day = Math.floor(now / 86400000);
 	const row = db
 		.prepare(`SELECT coalesce(sum(elapsed),0) AS settledMs,

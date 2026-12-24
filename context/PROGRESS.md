@@ -1,8 +1,24 @@
 # Allvariant — Progress and Milestone Register
 
-**Version:** 1.16 | **Stage:** I06 fixture operator workspace
+**Version:** 1.16 | **Stage:** P33 local founder read view
 
 ## Current status
+
+## P33 local founder read view
+
+**FINAL REVIEW PASSED** · Branch `p33/founder-read-view` from merged main `c584e51`. P22/P27/P28/P31/P32/P33 govern the local fixture slice. D076 defines the bootstrap and role boundary. No additional dependency is needed.
+
+- The founder mode of the I06 shell exposes overview, scoping and filtering of fixture jobs, UTC host allowance, cost policy, local status and the recent access journal. Counts come from source ledgers. Missing datasets show unavailable. Business metrics without an authoritative source stay deferred. Historical approval counts are distinct from report availability.
+- A separate founder key and cookie guard the loopback view. There is no operator service in this mode. The server owns fixture scope. It limits output to aggregate intake and report counts, job metadata and allowlisted diagnostics, meter totals and minimal access events. SQLite opens existing source ledgers read-only. The dedicated founder journal is private and additive. Rollback leaves it unused.
+- `pnpm verify` exited 0 with 89 TypeScript and 12 Python tests, lint, formatting, module boundaries, typecheck, build, source scan and disabled-runner smoke. Founder HTTP regression covered direct and wrong-role denial, origin policy, expiry and logout, cross-scope redaction, non-mutating routes and access outcomes. A production-entrypoint local HTTP smoke verified the private key-file mode, shutdown cleanup, all four rendered navigation targets and the existing meter's allowance.
+- Interactive browser verification was blocked by browser policy after the initial connection failure. Desktop and mobile rendering, keyboard and assistive-technology behavior remain unverified. The shared QEMU execution path was unchanged and the live fixture suite was not repeated for this read-only slice. Hosted administration and sensitive writes require separate authorization and their owning milestones.
+
+### P33 final review
+
+- Reviewed P33 and D076 for founder authorization, session isolation, tenant scoping, redaction, fixture metrics, read-only routing and operator separation. D077 moved founder mode to a distinct loopback host and added a history reauthorization safeguard. Seeded checks confirmed settled and reserved UTC-day totals and the surviving allowance. The full P33 roadmap remains governed by P31/P33 and the owning milestones.
+- Final `pnpm verify` passed with 89 TypeScript tests and 12 Python tests. The founder HTTP regression also passed independently. It checked session expiry and logout, operator-cookie denial, scoped results, unavailable and seeded meter states, and operator route denial. No live QEMU verification was required for the read-only changes.
+- Reviewed rendered semantics and shared responsive CSS, including the skip link, active navigation, wrapping and the single-column breakpoint. The earlier interactive browser-policy denial remains the browser verification limitation. Runtime viewport, keyboard, assistive technology and history restoration remain unverified.
+- [PR #8](https://github.com/zaid5098/Allvariants-/pull/8) reported no required checks. I07 is ready for separately authorized local contract work. Hosted administration retains its identity and owning-service gates.
 
 ## I06 fixture operator workspace
 

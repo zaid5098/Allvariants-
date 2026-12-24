@@ -69,3 +69,9 @@ Run `pnpm build`, then `pnpm run workspace` for the execution-disabled workspace
 Import the bundled synthetic rows, request the separately authorized owned fixture, open completed evidence, and independently repeat before confirming a supported finding. Prepare a draft and approve its exact digest. Select export approval for the Markdown and JSON packet. Opens and exports recheck evidence and revocation. The hard limits remain in the I02 runner and shared usage ledger.
 
 Run `pnpm verify` for offline checks or `pnpm verify:i06` on the approved fixture host for the same checks and a live initial capture plus independent repeat. The live verifier uses temporary evidence and operator state and charges both captures to the existing local usage ledger. After a non-graceful exit, a recorded job stays interlocked until the same trusted host reboots. Legacy jobs without a recorded boot require supervised recovery. Job and usage records should be preserved.
+
+## P33 local founder read view
+
+Run `pnpm build` and `pnpm run workspace:founder` under the trusted founder OS account. Open `http://127.0.0.2:8643/founder` on that host and use the private founder key file printed as a path in the launching terminal. The operator session does not authorize this view. Keep the private workspace and OS account under founder control.
+
+The view reads the existing local fixture ledgers and writes only its own access journal. It shows synthetic intake, historical report counts, a filterable job queue, the shared UTC allowance, local status, and recent access. Missing ledgers show unavailable. Sign out to revoke the current session or stop the process to invalidate its key and session.

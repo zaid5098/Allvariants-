@@ -12,7 +12,12 @@ import type { workspace } from "./workspace.js";
 const maxBody = 32768;
 const sessionDuration = 8 * 60 * 60 * 1000;
 const login = z.strictObject({ token: z.string().regex(/^[a-f0-9]{64}$/) });
-const cookieName = "av_fixture_session";
+import {
+	type Section,
+	sections,
+	type founderReadModel,
+} from "./founder/data.js";
+import { founderPage, founderSignIn } from "./founder/view.js";
 const assets = {
 	"/": ["index.html", "text/html; charset=utf-8"],
 	"/workspace.css": ["workspace.css", "text/css; charset=utf-8"],
@@ -57,12 +62,29 @@ async function readBody(request: IncomingMessage) {
 	);
 }
 
+export const founderHost = "127.0.0.2";
+const operatorHost = "127.0.0.1";
+
 export function operatorServer(
-	service: ReturnType<typeof workspace>,
+	service: ReturnType<typeof workspace> | ReturnType<typeof founderReadModel>,
 	key = randomBytes(32).toString("hex"),
 ) {
+	const founder = "record" in service ? service : undefined;
+	const cookieName = founder ? "av_founder_session" : "av_fixture_session";
+	const cookiePath = founder ? "/founder" : "/";
+	const sessionBase = founder ? "/founder" : "/api";
 	let session: { token: string; expires: number } | undefined;
-	const publicFiles = Object.entries(assets).map(([url, [file, media]]) => ({
+	const publicFiles = Object.entries(
+		founder
+			? {
+					"/workspace.css": assets["/workspace.css"],
+					"/founder/session.js": [
+						"founder-session.js",
+						"text/javascript; charset=utf-8",
+					],
+				}
+			: assets,
+	).map(([url, [file, media]]) => ({
 		url,
 		media,
 		body: readFileSync(resolve("apps/operator/public", file)),
@@ -73,11 +95,13 @@ export function operatorServer(
 			const port = server.address();
 			if (!port || typeof port === "string")
 				return reply(response, 503, { error: "Workspace unavailable" });
-			const host = `127.0.0.1:${port.port}`;
+			const address = founder ? founderHost : operatorHost;
+			const host = `${address}:${port.port}`;
 			const sending = request.method === "POST";
 			const reading = request.method === "GET";
 			if (
-				request.socket.remoteAddress !== "127.0.0.1" ||
+				request.socket.remoteAddress !== operatorHost ||
+				request.socket.localAddress !== address ||
 				request.headers.host !== host ||
 				(!reading && !sending) ||
 				(sending && request.headers.origin !== `http://${host}`) ||
@@ -101,37 +125,113 @@ export function operatorServer(
 					.filter((item) => item.trim().startsWith(`${cookieName}=`))
 					.map((item) => item.trim())
 					.join(";") === `${cookieName}=${session.token}`;
-			if (sending && path === "/api/login") {
+			if (sending && path === `${sessionBase}/login`) {
 				try {
 					const { token } = login.parse(await readBody(request));
 					if (
 						!timingSafeEqual(Buffer.from(token, "hex"), Buffer.from(key, "hex"))
-					)
-						return reply(response, 401, { error: "Operator key denied" });
+					) {
+						founder?.record("session", "denied");
+						return reply(response, 401, { error: "Local key denied" });
+					}
+					founder?.record("session", "signed-in");
 					session = {
 						token: randomBytes(32).toString("hex"),
 						expires: Date.now() + sessionDuration,
 					};
 					response.setHeader(
 						"Set-Cookie",
-						`${cookieName}=${session.token}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${sessionDuration / 1000}`,
+						`${cookieName}=${session.token}; Path=${cookiePath}; HttpOnly; SameSite=Strict; Max-Age=${sessionDuration / 1000}`,
 					);
 					return reply(response, 200, { ok: true });
 				} catch {
 					return reply(response, 400, { error: "Invalid sign-in request" });
 				}
 			}
-			if (!authorized())
-				return reply(response, 401, {
-					error: "Local operator sign-in required",
+			if (founder && reading && path === "/founder" && !authorized()) {
+				response.writeHead(200, {
+					...headers,
+					"Content-Type": "text/html; charset=utf-8",
 				});
-			if (sending && path === "/api/logout") {
+				return response.end(founderSignIn());
+			}
+			if (!authorized()) {
+				if (founder && path.startsWith("/founder/")) {
+					try {
+						founder.record("session", "denied");
+					} catch {
+						return reply(response, 503, { error: "Founder audit unavailable" });
+					}
+				}
+				return reply(response, 401, {
+					error: "Local sign-in required",
+				});
+			}
+			if (sending && path === `${sessionBase}/logout`) {
 				session = undefined;
+				try {
+					founder?.record("session", "signed-out");
+				} catch {
+					return reply(response, 503, { error: "Founder audit unavailable" });
+				}
 				response.setHeader(
 					"Set-Cookie",
-					`${cookieName}=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0`,
+					`${cookieName}=; Path=${cookiePath}; HttpOnly; SameSite=Strict; Max-Age=0`,
 				);
 				return reply(response, 200, { ok: true });
+			}
+
+			if ("record" in service) {
+				if (!reading) {
+					try {
+						service.record("session", "forbidden");
+					} catch {
+						return reply(response, 503, { error: "Founder audit unavailable" });
+					}
+					return reply(response, 405, { error: "Founder view is read only" });
+				}
+				const route =
+					/^\/founder(?:\/(overview|jobs|usage|system))?(?:\?([^#]+))?$/.exec(
+						path,
+					);
+				if (!route)
+					return reply(response, 404, { error: "Founder route unavailable" });
+				const section = (route[1] ?? "overview") as Section;
+				const params = new URLSearchParams(route[2]);
+				const filter = params.get("filter") ?? "exceptions";
+				const cursor = params.get("before");
+				const before = cursor ? Number(cursor) : Number.MAX_SAFE_INTEGER;
+				if (
+					!Object.hasOwn(sections, section) ||
+					(section !== "jobs" && params.size !== 0) ||
+					[...params.keys()].some(
+						(key) => key !== "filter" && key !== "before",
+					) ||
+					params.getAll("filter").length > 1 ||
+					params.getAll("before").length > 1 ||
+					(filter !== "all" && filter !== "exceptions") ||
+					(cursor !== null && !/^[1-9]\d*$/.test(cursor)) ||
+					!Number.isSafeInteger(before)
+				)
+					return reply(response, 400, {
+						error: "Invalid founder view parameters",
+					});
+				try {
+					const id = service.record(section, "granted");
+					const body = founderPage(service, section, filter, before, id);
+					response.writeHead(200, {
+						...headers,
+						"Content-Type": "text/html; charset=utf-8",
+					});
+					return response.end(body);
+				} catch {
+					try {
+						service.record(section, "unavailable");
+					} catch {
+						/* Never return data without an audit record. */
+					}
+					return reply(response, 503, { error: "Founder view unavailable" });
+				}
 			}
 
 			try {

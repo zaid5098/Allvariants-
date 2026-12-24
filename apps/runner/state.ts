@@ -4,10 +4,16 @@ import { fixture } from "../../packages/contracts/fixture.js";
 import { evidenceStore } from "../../packages/persistence/evidence.js";
 
 export function openState(
-	name: "fixture-usage" | "fixture-evidence" | "fixture-operator",
+	name:
+		| "fixture-usage"
+		| "fixture-evidence"
+		| "fixture-operator"
+		| "fixture-founder",
+	readOnly = false,
 ) {
 	process.umask(0o077);
-	mkdirSync(".allvariant-data", { recursive: true, mode: 0o700 });
+	if (!readOnly)
+		mkdirSync(".allvariant-data", { recursive: true, mode: 0o700 });
 	const directory = lstatSync(".allvariant-data");
 	const path = `.allvariant-data/${name}.sqlite`;
 	const ledger = lstatSync(path, { throwIfNoEntry: false });
@@ -22,7 +28,7 @@ export function openState(
 				(ledger.mode & 0o077) !== 0))
 	)
 		throw Error("Unsafe state");
-	return new DatabaseSync(path);
+	return new DatabaseSync(path, { readOnly });
 }
 export function fixtureOwner() {
 	return fixture.parse(

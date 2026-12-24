@@ -19,6 +19,12 @@
 - Live audit `91052db7-acda-4eb2-8c39-72084aaa2987` completed in 167,664 host ms in the approved QEMU guest. With AI disabled and provider credentials excluded, the verifier drafted and approved an exact revision in a temporary private copy. All formats matched digest `12f29df5d9112449386e6025fe8c5c04b0b47c0894ba20435b634598fa4a2abc`. Coverage contained four passes, one blocked, one inconclusive, three skipped or inapplicable and three unconfirmed signals. Zero issues exported. Unapproved reads and post-revocation HTML/JSON were denied. No temporary report database or guest remained. The live run created no confirmation decision. Confirmed-issue formats were verified using controlled integration fixtures.
 - Existing I02/I04 security regressions ran as part of the local suite. The live I05 path reused the approved I03 guest and its in-run I02 containment gate. No extra I02-only VM was needed for the reporting change. No hosted checks or visual screenshots were run.
 
+### I05 final review
+
+[PR #6](https://github.com/zaid5098/Allvariants-/pull/6), review commit `7ada588` and D073 record the final review against P11/P25/P26, agent handoff, P27/P28 and P32. The renderer now enforces export approval independently. Coverage excludes already-classified observations from other unconfirmed signals. Scoped snapshots continue to reject stale approvals, altered evidence, expiry, revocation and unsafe content.
+
+Final `pnpm verify:i05` exited 0 with 83 TypeScript and 12 Python tests. A single offline capture took 149,702 host ms. HTML, Markdown and JSON matched the approved snapshot digest `ab824cce5f25d34823a4041da91f57862ac6c17ab0d1c5a557d88492ec119dff`, and rendering and export were denied after revocation. The fixture showed four passes, one blocked, one inconclusive, three skipped or inapplicable and three unconfirmed signals. Zero issues were exported in the live run. Confirmed-issue format consistency was tested on controlled integration data. No required hosted checks were configured. I06 can start with separate authorization.
+
 ## I04 evidence and review
 
 **VERIFIED_AWAITING_REVIEW** · Branch `i04/evidence` from latest merged main `0e626d3`. Reviewed P09 §§1–8, P10 §§1–4/6, P17, P27/P28 and P31/P32. D070 governs AV-A07/A08/N03 and T-A04/T-S06.

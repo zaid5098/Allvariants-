@@ -1,12 +1,12 @@
 # Allvariant — Current handoff V16
 
-**I00 accepted · I01–I04 merged · I05 local reporting verified, awaiting review**
+**I00 accepted · I01–I04 merged · I05 final review passed**
 
 Branch `i05/local-reports` starts at merged `dc3a4c3`. See D072, the [I05 verification](PROGRESS.md#i05-local-reporting) and [operator commands](../README.md#i05-local-reports). Draft, approve and render the exact revision in the local CLI. Approve exports separately. Every render rechecks the snapshot and underlying evidence. Revocation applies to future reads and exports. Copies already saved remain outside the tool's control.
 
 Run `pnpm verify` for the offline test suite and `pnpm verify:i05` on the approved fixture host for the live pipeline. Preserve the private evidence and usage ledger. Only approved structured fixture JSON feeds the report. Screenshots, hosted sharing, automatic purge and production identities remain subject to D071.
 
-Stop for review before merge or I06.
+I06 requires separate authorization. Final review is recorded in PR #6 and D073.
 
 ## Start here
 

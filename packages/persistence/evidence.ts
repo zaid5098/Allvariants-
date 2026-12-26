@@ -53,6 +53,11 @@ export function evidenceStore(
  started INTEGER NOT NULL, finished INTEGER, outcome TEXT, diagnostic TEXT,
  PRIMARY KEY(tenant,project,property,id), UNIQUE(tenant,project,property,audit,revision)
  ) STRICT;
+ CREATE TABLE IF NOT EXISTS i09_pilot_audit (
+ tenant TEXT NOT NULL, project TEXT NOT NULL, property TEXT NOT NULL, audit TEXT NOT NULL,
+ PRIMARY KEY(tenant,project,property,audit),
+ FOREIGN KEY(tenant,project,property,audit) REFERENCES i04_attempt(tenant,project,property,id)
+ ) STRICT;
  CREATE TRIGGER IF NOT EXISTS i04_attempt_terminal BEFORE UPDATE ON i04_attempt
  WHEN OLD.finished IS NOT NULL BEGIN SELECT raise(ABORT,'Immutable attempt'); END;
  CREATE TABLE IF NOT EXISTS i04_artifact (
@@ -207,14 +212,23 @@ export function evidenceStore(
 		};
 	}
 	return {
-		begin(id: string, repeatOf?: string) {
+		begin(id: string, repeatOf?: string, pilot = false) {
 			requireId(id);
 			const audit = repeatOf ?? id;
 			requireId(audit);
 			return transaction(() => {
 				const rows = attempts(audit);
 				if (repeatOf) {
-					if (rows.length !== 1 || rows[0]?.outcome !== "verified")
+					if (
+						pilot ||
+						rows.length !== 1 ||
+						rows[0]?.outcome !== "verified" ||
+						db
+							.prepare(
+								"SELECT 1 FROM i09_pilot_audit WHERE tenant=? AND project=? AND property=? AND audit=?",
+							)
+							.get(...keys, audit)
+					)
 						throw Error("Repeat unavailable");
 					const original = artifact(audit, rows[0]).capture;
 					if (
@@ -227,6 +241,11 @@ export function evidenceStore(
 				db.prepare(
 					"INSERT INTO i04_attempt(tenant,project,property,audit,id,revision,started) VALUES(?,?,?,?,?,?,?)",
 				).run(...keys, audit, id, repeatOf ? 2 : 1, clock());
+				if (pilot)
+					db.prepare("INSERT INTO i09_pilot_audit VALUES(?,?,?,?)").run(
+						...keys,
+						audit,
+					);
 				return audit;
 			});
 		},

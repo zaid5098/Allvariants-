@@ -31,10 +31,12 @@ test("fixture payment, activation, authorization, quota and viewer authority are
 	const worker: typeof runFixture = async (
 		_,
 		{ id = randomUUID(), repeat },
+		_signal,
+		state,
 	) => {
 		captures++;
 		const store = evidenceStore(evidence, owner);
-		const audit = store.begin(id, repeat);
+		const audit = store.begin(id, repeat, !!state?.settlePilot);
 		store.finish(audit, id, "verified", capture);
 		return {
 			result: "verified",
@@ -69,7 +71,21 @@ test("fixture payment, activation, authorization, quota and viewer authority are
 		call("pilot-quote", quote);
 		expect(() => call("pilot-quote", { ...quote, totalCents: 100 })).toThrow();
 		call("pilot-invoice", { invoice: "fixture-i-one", due: now + 1000 });
-		call("pilot-payment", { receipt: "fixture-p-one", cents: 200 });
+		expect(() =>
+			call("pilot-invoice", { invoice: "fixture-i-replaced", due: now + 1000 }),
+		).toThrow();
+		expect(() =>
+			call("pilot-payment", {
+				invoice: "fixture-i-other",
+				receipt: "fixture-p-one",
+				cents: 500,
+			}),
+		).toThrow("Fixture invoice mismatch");
+		call("pilot-payment", {
+			invoice: "fixture-i-one",
+			receipt: "fixture-p-one",
+			cents: 200,
+		});
 		now += 2000;
 		expect(service.summary().pilots[0]).toMatchObject({
 			payment: "partial",
@@ -79,10 +95,22 @@ test("fixture payment, activation, authorization, quota and viewer authority are
 		});
 		expect(() => call("pilot-activate")).toThrow();
 		expect(() =>
-			call("pilot-payment", { receipt: "fixture-p-one", cents: 201 }),
+			call("pilot-payment", {
+				invoice: "fixture-i-one",
+				receipt: "fixture-p-one",
+				cents: 201,
+			}),
 		).toThrow();
-		call("pilot-payment", { receipt: "fixture-p-two", cents: 300 });
-		call("pilot-payment", { receipt: "fixture-p-two", cents: 300 });
+		call("pilot-payment", {
+			invoice: "fixture-i-one",
+			receipt: "fixture-p-two",
+			cents: 300,
+		});
+		call("pilot-payment", {
+			invoice: "fixture-i-one",
+			receipt: "fixture-p-two",
+			cents: 300,
+		});
 		expect(() => service.action(dispatch)).toThrow();
 		expect(() => call("pilot-activate")).toThrow();
 		const auth = {
@@ -100,6 +128,10 @@ test("fixture payment, activation, authorization, quota and viewer authority are
 		call("pilot-authorize", auth);
 		expect(() => service.action(dispatch)).toThrow();
 		call("pilot-activate");
+		const end = service.summary().pilots[0]?.ends;
+		now += 100;
+		call("pilot-activate");
+		expect(service.summary().pilots[0]?.ends).toBe(end);
 		expect(service.summary().pilots[0]).toMatchObject({
 			payment: "confirmed",
 			state: "fixture-active",
@@ -116,6 +148,9 @@ test("fixture payment, activation, authorization, quota and viewer authority are
 			.toBe("verified");
 		expect(captures).toBe(1);
 		expect(service.audit(key).repeat).toBe(false);
+		expect(() =>
+			evidenceStore(evidence, owner).begin(randomUUID(), key),
+		).toThrow("Repeat unavailable");
 		expect(() =>
 			service.action({ action: "run", key: randomUUID(), repeat: key }),
 		).toThrow("Pilot verification cannot use a generic repeat");
@@ -151,10 +186,24 @@ test("fixture payment, activation, authorization, quota and viewer authority are
 		} finally {
 			await outsider.stop();
 		}
+		const beforeExpiry = now;
 		now += 7 * day;
 		expect(service.summary().pilots[0]?.state).toBe("expired");
 		expect(() => service.pilotReport(viewer, id, snapshot.id)).toThrow();
 		expect(() => service.action({ ...dispatch, key: randomUUID() })).toThrow();
+		now = beforeExpiry;
+		const reopened = workspace(db, owner, env, actor, worker, {
+			clock: () => now,
+			credentialPresent: () => true,
+			viewerAllowed: () => true,
+		});
+		try {
+			expect(reopened.summary().pilots[0]?.state).toBe("expired");
+			expect(() => reopened.action({ action: "pilot-activate", id })).toThrow();
+			expect(() => reopened.pilotReport(viewer, id, snapshot.id)).toThrow();
+		} finally {
+			await reopened.stop();
+		}
 	} finally {
 		await service.stop();
 	}
@@ -167,12 +216,25 @@ test("revocation stops queued and running verification and restart cannot replay
 	const id = randomUUID();
 	const key = randomUUID();
 	let dispatched = 0;
-	const worker: typeof runFixture = async (_config, { id }, signal) => {
+	const worker: typeof runFixture = async (
+		_config,
+		{ id = randomUUID() },
+		signal,
+		state,
+	) => {
 		dispatched++;
+		const store = evidenceStore(evidence, owner);
+		const audit = store.begin(id, undefined, true);
 		if (!signal.aborted) await once(signal, "abort");
+		if (!state?.settlePilot) throw Error("Pilot settlement required");
+		const result = state.settlePilot((authorized) => {
+			const outcome = authorized ? "verified" : "cancelled";
+			store.finish(audit, id, outcome, capture);
+			return outcome;
+		});
 		return {
-			result: "cancelled",
-			audit: undefined,
+			result,
+			audit,
 			attempt: id,
 			elapsedMs: 0,
 			diagnostic: undefined,
@@ -192,7 +254,11 @@ test("revocation stops queued and running verification and restart cannot replay
 			totalCents: 10,
 		});
 		call("pilot-invoice", { invoice: "fixture-invoice", due: expires });
-		call("pilot-payment", { receipt: "fixture-receipt", cents: 10 });
+		call("pilot-payment", {
+			invoice: "fixture-invoice",
+			receipt: "fixture-receipt",
+			cents: 10,
+		});
 		call("pilot-authorize", {
 			authorization: "fixture-scope",
 			expires: expires + 7 * day,
@@ -206,6 +272,7 @@ test("revocation stops queued and running verification and restart cannot replay
 		await expect
 			.poll(() => service.summary().jobs[0]?.outcome)
 			.toBe("cancelled");
+		expect(evidenceStore(evidence, owner).read(key).artifacts).toEqual([null]);
 		const reopened = workspace(db, owner, env, actor, worker);
 		try {
 			expect(reopened.action({ action: "pilot-run", id, key })).toMatchObject({
@@ -235,9 +302,19 @@ test("revocation stops queued and running verification and restart cannot replay
 			invoice: "fixture-queued-invoice",
 			due: expires,
 		});
+		expect(() =>
+			service.action({
+				action: "pilot-payment",
+				id: queued,
+				invoice: "fixture-queued-invoice",
+				receipt: "fixture-receipt",
+				cents: 10,
+			}),
+		).toThrow();
 		service.action({
 			action: "pilot-payment",
 			id: queued,
+			invoice: "fixture-queued-invoice",
 			receipt: "fixture-queued-receipt",
 			cents: 10,
 		});

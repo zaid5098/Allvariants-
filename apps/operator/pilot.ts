@@ -35,6 +35,7 @@ export const pilotActions = [
 	z.strictObject({
 		action: z.literal("pilot-payment"),
 		id,
+		invoice: ref,
 		receipt: ref,
 		cents,
 	}),
@@ -101,16 +102,8 @@ export function fixturePilots(
 		...owner,
 		catalog: Object.freeze({ ...owner.catalog }),
 	});
-	let highWater = Date.now();
-	const clock = () => {
-		const now = (ports.clock ?? Date.now)();
-		if (!Number.isSafeInteger(now) || now <= 0)
-			throw Error("Fixture clock unavailable");
-		highWater = Math.max(highWater, now);
-		return highWater;
-	};
-	const report = reports(evidence, owner, clock);
 	db.exec(`PRAGMA foreign_keys=ON; PRAGMA busy_timeout=2000;
+ CREATE TABLE IF NOT EXISTS i09_clock(scope TEXT PRIMARY KEY, observed INTEGER NOT NULL) STRICT;
  CREATE TABLE IF NOT EXISTS i09_pilot(
   scope TEXT NOT NULL,id TEXT NOT NULL,quote TEXT NOT NULL UNIQUE,agreement TEXT NOT NULL,
   total INTEGER NOT NULL,quote_end INTEGER NOT NULL,plan TEXT NOT NULL,catalog TEXT NOT NULL,
@@ -133,6 +126,19 @@ export function fixturePilots(
   scope TEXT NOT NULL,pilot TEXT NOT NULL,event TEXT NOT NULL,actor TEXT NOT NULL,at INTEGER NOT NULL,
   FOREIGN KEY(scope,pilot) REFERENCES i09_pilot(scope,id)
  ) STRICT;`);
+	const observed = db.prepare("SELECT observed FROM i09_clock WHERE scope=?");
+	const persist = db.prepare(`INSERT INTO i09_clock VALUES (?,?)
+ ON CONFLICT(scope) DO UPDATE SET observed=excluded.observed WHERE observed<excluded.observed`);
+	const clock = () => {
+		const now = time.parse((ports.clock ?? Date.now)());
+		return Math.max(now, Number(observed.get(scope)?.observed ?? 0));
+	};
+	const observe = () => {
+		const now = clock();
+		persist.run(scope, now);
+		return clock();
+	};
+	const report = reports(evidence, owner, clock);
 	const get = (value: string) =>
 		db
 			.prepare("SELECT * FROM i09_pilot WHERE scope=? AND id=?")
@@ -235,17 +241,15 @@ export function fixturePilots(
 					).run(request.invoice, request.due, scope, pilot.id);
 					break;
 				case "pilot-payment": {
+					if (pilot.invoice !== request.invoice)
+						throw Error("Fixture invoice mismatch");
 					const prior = db
 						.prepare(
 							"SELECT cents FROM i09_receipt WHERE scope=? AND pilot=? AND receipt=?",
 						)
 						.get(scope, pilot.id, request.receipt);
 					if (prior?.cents === request.cents) return { ok: true };
-					if (
-						!pilot.invoice ||
-						prior ||
-						paid(pilot.id) + request.cents > pilot.total
-					)
+					if (prior || paid(pilot.id) + request.cents > pilot.total)
 						throw Error("Fixture payment conflict");
 					db.prepare("INSERT INTO i09_receipt VALUES(?,?,?,?,?,?)").run(
 						request.receipt,
@@ -334,7 +338,10 @@ export function fixturePilots(
 		return { ok: true };
 	}
 	return {
+		clock,
+		observe,
 		action(input: unknown) {
+			observe();
 			db.exec("BEGIN IMMEDIATE");
 			try {
 				const result = change(input);
@@ -365,13 +372,12 @@ export function fixturePilots(
 			);
 			record(pilot.id, "fixture-verification-reserved", now);
 		},
-		allowed(runId: string) {
+		allowed(runId: string, now: number) {
 			const row = reservation(runId);
-			return !!row && active(requirePilot(row.pilot), clock());
+			return !!row && active(requirePilot(row.pilot), now);
 		},
-		status(value: string) {
+		status(value: string, now: number) {
 			const pilot = requirePilot(value);
-			const now = clock();
 			const received = paid(value);
 			const row = forPilot(value);
 			const meter =
@@ -441,7 +447,12 @@ export function fixturePilots(
 				.all(scope)
 				.map((row) => String(row.id));
 		},
-		viewer(credential: unknown, pilotId: string, snapshotId: string) {
+		viewer(
+			credential: unknown,
+			pilotId: string,
+			snapshotId: string,
+			ownsAudit: (audit: string) => boolean,
+		) {
 			const pilot = requirePilot(pilotId);
 			if (
 				ports.viewerAllowed?.(credential, fixtureScope, pilotId) !== true ||
@@ -452,6 +463,7 @@ export function fixturePilots(
 				if (
 					!active(requirePilot(pilotId), clock()) ||
 					forPilot(pilotId)?.run !== snapshot.content.audit ||
+					!ownsAudit(snapshot.content.audit) ||
 					snapshot.content.outcome !== "verified" ||
 					!snapshot.content.sourceEvidence.length
 				)

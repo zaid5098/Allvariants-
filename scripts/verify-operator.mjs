@@ -103,12 +103,23 @@ try {
 				invoice: "fixture-invoice-live",
 				due: expires,
 			});
-			await submit("pilot-payment", {
+			const partial = {
+				invoice: "fixture-invoice-live",
 				receipt: "fixture-receipt-a",
 				cents: 40,
-			});
+			};
+			await Promise.all([
+				submit("pilot-payment", partial),
+				submit("pilot-payment", partial),
+			]);
+			await submit(
+				"pilot-payment",
+				{ ...partial, invoice: "fixture-other-invoice" },
+				409,
+			);
 			await submit("pilot-activate", {}, 409);
 			await submit("pilot-payment", {
+				invoice: "fixture-invoice-live",
 				receipt: "fixture-receipt-b",
 				cents: 60,
 			});

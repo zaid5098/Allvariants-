@@ -135,10 +135,19 @@ export function workspace(
 		pilotRun = false,
 	) {
 		const stop = new AbortController();
-		const allowed = () => !pilotRun || pilots.allowed(job);
+		const allowed = (now: number) => {
+			const current = state.job(job);
+			return (
+				!stop.signal.aborted &&
+				current?.finished === null &&
+				current.cancelled === null &&
+				pilots.allowed(job, now)
+			);
+		};
 		const cancel = () => {
 			try {
-				if (!allowed() || state.job(job)?.cancelled) stop.abort();
+				if (pilotRun ? !allowed(pilots.observe()) : state.job(job)?.cancelled)
+					stop.abort();
 			} catch {
 				stop.abort();
 			}
@@ -161,24 +170,43 @@ export function workspace(
 						id: job,
 					},
 					stop.signal,
-					{ ...databases, owner, allowed: pilotRun ? allowed : undefined },
+					{
+						...databases,
+						owner,
+						settlePilot: pilotRun
+							? (finish) => {
+									pilots.observe();
+									return state.transaction(() =>
+										finish(allowed(pilots.clock())),
+									);
+								}
+							: undefined,
+					},
 				);
-				const outcome = allowed()
-					? attemptOutcome.parse(result.result)
-					: "cancelled";
-				if (
-					result.audit &&
-					(result.attempt !== job || result.audit !== (repeat ?? job))
-				)
-					throw Error("Fixture receipt mismatch");
-				if (outcome === "verified" && !result.audit)
-					throw Error("Missing fixture receipt");
-				state.finish(
-					job,
-					result.audit,
-					outcome,
-					fixtureDiagnostic.safeParse(result.diagnostic).data,
-				);
+				const receipt = result;
+				const finish = () => {
+					const outcome =
+						pilotRun && !allowed(pilots.clock())
+							? "cancelled"
+							: attemptOutcome.parse(receipt.result);
+					if (
+						receipt.audit &&
+						(receipt.attempt !== job || receipt.audit !== (repeat ?? job))
+					)
+						throw Error("Fixture receipt mismatch");
+					if (outcome === "verified" && !receipt.audit)
+						throw Error("Missing fixture receipt");
+					state.finish(
+						job,
+						receipt.audit,
+						outcome,
+						fixtureDiagnostic.safeParse(receipt.diagnostic).data,
+					);
+				};
+				if (pilotRun) {
+					pilots.observe();
+					state.transaction(finish);
+				} else finish();
 			} catch {
 				// The persisted active row remains interlocked if the ledger cannot be updated.
 				try {
@@ -195,13 +223,14 @@ export function workspace(
 	}
 	return {
 		summary() {
+			const now = pilots.observe();
 			return {
 				prospects: state.prospects(),
 				acquisition: workflow.summary(),
 				jobs: state.jobs(),
 				blocked: capacity(),
 				budget: usage(),
-				pilots: pilots.list().map((value) => pilots.status(value)),
+				pilots: pilots.list().map((value) => pilots.status(value, now)),
 				fixture: {
 					policy: "i03-v1",
 					method: "GET",
@@ -268,7 +297,12 @@ export function workspace(
 		},
 		pilotReport(credential: unknown, pilotId: string, snapshotId: string) {
 			if (draining) throw Error("Fixture report unavailable");
-			return pilots.viewer(credential, pilotId, snapshotId);
+			pilots.observe();
+			return state.transaction(() =>
+				pilots.viewer(credential, pilotId, snapshotId, (audit) =>
+					state.ownsAudit(audit),
+				),
+			);
 		},
 		action(input: unknown) {
 			const request = actions.parse(input);
@@ -282,9 +316,14 @@ export function workspace(
 				case "pilot-payment":
 				case "pilot-authorize":
 				case "pilot-activate":
-				case "pilot-revoke":
 				case "pilot-effort":
 					return pilots.action(request);
+				case "pilot-revoke": {
+					const result = pilots.action(request);
+					if (running && pilots.reservation(running.id)?.pilot === request.id)
+						running.stop.abort();
+					return result;
+				}
 				case "pilot-run": {
 					const { key, id } = request;
 					const reservation = pilots.reservation(key);
@@ -294,6 +333,7 @@ export function workspace(
 							throw Error("Fixture job key conflict");
 						return existing;
 					}
+					pilots.observe();
 					const accepted = state.start(key, null, () => {
 						if (!config.success || capacity())
 							throw Error("Fixture execution unavailable");

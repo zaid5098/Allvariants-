@@ -476,7 +476,11 @@ function renderPilots(pilots, executionBlocked) {
 									(row, element) =>
 										submit(
 											"pilot-payment",
-											{ receipt: row.receipt, cents: Number(row.amount) },
+											{
+												invoice: pilot.invoice,
+												receipt: row.receipt,
+												cents: Number(row.amount),
+											},
 											element,
 										),
 								),

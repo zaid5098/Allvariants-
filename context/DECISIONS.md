@@ -319,3 +319,17 @@ Closing disables pilot execution and viewer access and drops its local credentia
 Keep exact guest fingerprints and full serial marker validation mandatory. The successful three-guest acceptance run verifies reproducibility across the baseline, corroboration and fixed build. The guest regression requires one write per serial record. The final review adds explicit closeout coverage for operator cancellation. Interrupted or incompatible runs carry no resolution claim.
 
 Preserve the D084 release gates. I11 may begin as separate fixture-local work. Before hosted or recurring use, verify durable recovery, retention and backup reconciliation, including preservation of revocation and expiry.
+
+## D086 — I11 bounded fixture rehearsal
+
+After D085, rehearse one immutable synthetic term per isolated SQLite queue. A server-supplied authority must separately allow observation, review and fixture delivery. The seeded catalog still disables browser execution and has zero requested units. A daily local NAV-02 slot evaluates supplied synthetic evidence using the existing check engine. No implicit pilot cadence, browser worker, customer channel or paid entitlement is created.
+
+Use the job itself as the work outbox. A queued row holds one attempt unit. An immediate transaction exchanges it for a durable attempt at claim. A crashed worker can consume that unit even if no result arrives. A retry uses a new internal unit and fence but retains the original slot. This trades some fixture capacity for a hard upper bound across restarts. Only this read-only check may retry after lease loss. A delivery with unknown acceptance stops for review.
+
+Pause is terminal for this revision. Recovery drills use disposable, quiesced synthetic copies. Without current independent authorization and deletion records, invalidate every restored pilot, grant, publication and outstanding delivery, withhold artifacts and keep ambiguous host time reserved. Never promote these copies. Hosted recovery, external confirmation of revocations and actual commercial limits remain gated.
+
+## D087 — I11 final fixture review
+
+Use the newest retained prior candidate when corroborating a current incident. Keep its original slot and event history after evidence expires. Link recurrence to the resolved incident. Suppression and dismissal cancel pending incident alerts in the same transaction as the review action.
+
+The restore drill reopens the quarantined queue with permissive fixture authority and submits a ticket captured before restoration. The persisted stop and invalidated lease must prevent completion, fresh claims and queued delivery. Keep D086's conservative handling of restored usage and publication. I12 depends on accepted fixture I11 evidence and separate scope authorization. Hosted recurring operation remains subject to the blocker map.

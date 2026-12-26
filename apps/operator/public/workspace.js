@@ -548,6 +548,32 @@ function renderPilots(pilots, executionBlocked) {
 								executionBlocked,
 							),
 						);
+					if (pilot.run) {
+						card.append(
+							button("Open pilot baseline evidence", () =>
+								openAudit(pilot.run),
+							),
+						);
+						if (
+							pilot.state === "fixture-active" &&
+							!pilot.closeout.runs.some((job) => job.mode === "corroborate")
+						)
+							card.append(
+								button(
+									"Corroborate baseline in a fresh fixture worker",
+									() => {
+										if (
+											confirm(
+												"Reserve one offline capture to corroborate the baseline candidate?",
+											)
+										)
+											submit("pilot-corroborate", { key: crypto.randomUUID() });
+									},
+									executionBlocked || pilot.meter?.outcome !== "verified",
+								),
+							);
+					}
+
 					if (pilot.state !== "revoked")
 						card.append(
 							button("Revoke fixture scope", () => {
@@ -914,6 +940,7 @@ function renderAudit(view) {
 									),
 								]
 							: [line("Exports require explicit approval.")]),
+						...pilotCloseoutControls(view, item),
 						button("Revoke snapshot", () => {
 							if (confirm(`Revoke access and exports for snapshot ${item.id}?`))
 								mutate(
@@ -950,6 +977,111 @@ function renderAudit(view) {
 			() => openAudit(view.audit, false),
 			Math.max(0, expires - Date.now()),
 		);
+}
+function pilotCloseoutControls(view, item) {
+	const pilot = view.pilot;
+	if (!pilot) return [];
+	const panel = create("section");
+	const output = create("div");
+	output.setAttribute("aria-live", "polite");
+	if (pilot.active) {
+		for (const target of item.targets) {
+			for (const build of ["before", "fixed"]) {
+				panel.append(
+					button(
+						`Retest ${target} on the ${build} fixture build`,
+						() => {
+							if (
+								!confirm(
+									"Run the approved assertion in a fresh offline fixture worker?",
+								)
+							)
+								return;
+							mutate(
+								{
+									action: "pilot-retest",
+									id: pilot.id,
+									key: crypto.randomUUID(),
+									report: item.id,
+									digest: item.digest,
+									target,
+									build,
+								},
+								"Independent retest queued.",
+							);
+						},
+						blocked,
+					),
+				);
+			}
+		}
+	}
+	if (!pilot.closedReport) {
+		panel.append(
+			button("Review pilot closeout", async () => {
+				const draft = await mutate(
+					{ action: "pilot-close-draft", id: pilot.id, report: item.id },
+					"Review the closeout before confirming.",
+				);
+				if (!draft) return;
+				output.replaceChildren(
+					line(draft.content.agreedCoverage),
+					line(draft.content.limitations),
+					...draft.content.issues.map((finding) =>
+						line(`${finding.target} · ${finding.status}`),
+					),
+					disclosure(
+						"Coverage and retest lineage",
+						create("pre", pretty(draft.content)),
+					),
+					button("Confirm closeout and revoke pilot access", async () => {
+						if (
+							!confirm(
+								"Close this fixture pilot and revoke its viewer and execution access?",
+							)
+						)
+							return;
+						const closed = await mutate(
+							{
+								action: "pilot-close",
+								id: pilot.id,
+								report: item.id,
+								digest: draft.digest,
+							},
+							"Pilot closed and access revoked.",
+						);
+						if (closed) await openAudit(view.audit, true);
+					}),
+				);
+			}),
+		);
+	} else if (item.exports && pilot.closedReport === item.id) {
+		panel.append(line("Saved copies remain after revocation."));
+		for (const format of ["markdown", "json"]) {
+			panel.append(
+				button(
+					`Download closeout ${format === "json" ? "JSON" : "Markdown"}`,
+					async () => {
+						const result = await mutate(
+							{ action: "pilot-close-export", id: pilot.id, format },
+							"Closeout export prepared.",
+						);
+						if (!result) return;
+						const href = URL.createObjectURL(
+							new Blob([result.body], { type: "text/plain;charset=utf-8" }),
+						);
+						const download = create("a");
+						download.href = href;
+						download.download = `fixture-closeout-${pilot.id}.${format === "json" ? "json" : "md"}`;
+						download.click();
+						setTimeout(() => URL.revokeObjectURL(href), 1000);
+					},
+				),
+			);
+		}
+	}
+	panel.append(output);
+	return [disclosure("Pilot retest and closeout", panel)];
 }
 async function openAudit(audit, focus = true) {
 	selected = audit;

@@ -126,6 +126,7 @@ export const qemu =
 	(
 		stage: (record: string, capture?: FixtureEvidence) => void,
 		diagnose?: (phase: string) => void,
+		fixedFixture = false,
 	): Worker =>
 	async (scope, signal) => {
 		const website = scope.revision === "i03-v1";
@@ -135,7 +136,7 @@ export const qemu =
 				"/bin/bash",
 				[
 					"scripts/preflight/check.sh",
-					website ? "website" : "fixture",
+					website ? (fixedFixture ? "website-fixed" : "website") : "fixture",
 					directory,
 				],
 				signal,

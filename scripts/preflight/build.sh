@@ -24,4 +24,10 @@ worker:x:10001:10001:worker:/tmp:/bin/sh' > root/etc/passwd
 echo '127.0.0.1 localhost' > root/etc/hosts
 for mod in libcrc32c nfnetlink nf_tables nft_quota; do xzcat "$(find tools -name "$mod.ko.xz" -print -quit)" > "root/$mod.ko"; done
 chmod -R a+rX,go-w root
-(cd root && find . -print0 | ../tools/usr/bin/cpio --quiet --null -o -H newc --owner=0:0 > ../base.cpio)
+# Record a reproducible runtime identity across separately started guests.
+# File contents, permissions and link targets are still part of the archive.
+find root -exec touch -h -d @0 {} +
+(
+    cd root
+    find . -print0 | LC_ALL=C sort -z | ../tools/usr/bin/cpio --quiet --reproducible --null -o -H newc --owner=0:0 > ../base.cpio
+)

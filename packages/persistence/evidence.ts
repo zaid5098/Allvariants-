@@ -212,22 +212,27 @@ export function evidenceStore(
 		};
 	}
 	return {
-		begin(id: string, repeatOf?: string, pilot = false) {
+		begin(
+			id: string,
+			repeatOf?: string,
+			pilot: boolean | "corroborate" = false,
+		) {
 			requireId(id);
 			const audit = repeatOf ?? id;
 			requireId(audit);
 			return transaction(() => {
 				const rows = attempts(audit);
+				const scoped = !!db
+					.prepare(
+						"SELECT 1 FROM i09_pilot_audit WHERE tenant=? AND project=? AND property=? AND audit=?",
+					)
+					.get(...keys, audit);
 				if (repeatOf) {
 					if (
-						pilot ||
+						pilot === true ||
+						scoped !== (pilot === "corroborate") ||
 						rows.length !== 1 ||
-						rows[0]?.outcome !== "verified" ||
-						db
-							.prepare(
-								"SELECT 1 FROM i09_pilot_audit WHERE tenant=? AND project=? AND property=? AND audit=?",
-							)
-							.get(...keys, audit)
+						rows[0]?.outcome !== "verified"
 					)
 						throw Error("Repeat unavailable");
 					const original = artifact(audit, rows[0]).capture;
@@ -237,11 +242,14 @@ export function evidenceStore(
 						)
 					)
 						throw Error("No repeatable candidate");
-				} else if (rows.length) throw Error("Audit already exists");
+				} else {
+					if (pilot === "corroborate") throw Error("Pilot baseline required");
+					if (rows.length) throw Error("Audit already exists");
+				}
 				db.prepare(
 					"INSERT INTO i04_attempt(tenant,project,property,audit,id,revision,started) VALUES(?,?,?,?,?,?,?)",
 				).run(...keys, audit, id, repeatOf ? 2 : 1, clock());
-				if (pilot)
+				if (pilot === true && !repeatOf)
 					db.prepare("INSERT INTO i09_pilot_audit VALUES(?,?,?,?)").run(
 						...keys,
 						audit,

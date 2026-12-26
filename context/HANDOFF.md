@@ -1,10 +1,10 @@
-# Allvariant — Current handoff V19
+# Allvariant — Current handoff V20
 
-**I00 accepted · I01–I09 and P33 merged · I10 fixture closeout ready for review**
+**I00 accepted · I01–I09 and P33 merged · I10 fixture closeout final review passed**
 
-I10 is on `i10/fixture-closeout` from merged `c4a232d` ([PR #11](https://github.com/zaid5098/Allvariants-/pull/11)). See [D084](DECISIONS.md#d084--i10-scoped-fixture-retest-and-closeout), [I10 verification](PROGRESS.md#i10-fixture-retest-and-closeout) and the [blocker map](PROGRESS.md#deferred-blockers-by-milestone).
+I10 is on `i10/fixture-closeout` from merged `c4a232d` ([PR #11](https://github.com/zaid5098/Allvariants-/pull/11)). See [D084](DECISIONS.md#d084--i10-scoped-fixture-retest-and-closeout), [D085](DECISIONS.md#d085--i10-final-fixture-review), [I10 verification](PROGRESS.md#i10-fixture-retest-and-closeout) and the [blocker map](PROGRESS.md#deferred-blockers-by-milestone).
 
-The operator can corroborate a pilot candidate, approve a verified finding, request a fresh authorized retest and review the original and retest evidence together. Exact-digest closeout revokes pilot viewer and execution access. Operator exports remain subject to evidence expiry and source approval. Final `pnpm verify:i10` passed with 100 TypeScript tests, 13 Python security tests, and an offline QEMU failure, corroboration and fixed-build retest. Stop for final review before merging or starting I11.
+The operator can corroborate a pilot candidate, approve a verified finding, request a fresh authorized retest and review the original and retest evidence together. Exact-digest closeout revokes pilot viewer and execution access. Operator exports remain subject to evidence expiry and source approval. Final `pnpm verify:i10` passed with 100 TypeScript tests, 13 Python security tests, and an offline QEMU failure, corroboration and fixed-build retest. Decision D085 records the final review and remaining release gates. I11 is ready for a separate fixture-local start.
 
 ## Start here
 

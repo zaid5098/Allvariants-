@@ -313,3 +313,9 @@ D082 and D083 continue to govern commercial activation and the fixture boundary.
 The fixed fixture changes the served details and image responses while retaining the same routes, requests, target allowlist and sandbox. Compare the exact assertion and verify browser, viewport, guest image, fixture and policy configuration match. An incomplete or incompatible run is inconclusive. A repeated failure after a verified pass reopens the issue. An operator must approve the exact closeout digest before the pilot is closed.
 
 Closing disables pilot execution and viewer access and drops its local credential reference. Expiry and emergency revocation also drop the reference on the local path. Store the immutable scoped closeout, and permit operator Markdown and JSON export only while the original export approval and referenced evidence still validate. No customer closeout endpoint or new access grant is issued. Emergency revocation remains available when a closeout lacks an approved source. Actual credential rotation, scheduled cleanup, backup reconciliation, hosted access, and approved commercial scope remain release gates.
+
+## D085 — I10 final fixture review
+
+Keep exact guest fingerprints and full serial marker validation mandatory. The successful three-guest acceptance run verifies reproducibility across the baseline, corroboration and fixed build. The guest regression requires one write per serial record. The final review adds explicit closeout coverage for operator cancellation. Interrupted or incompatible runs carry no resolution claim.
+
+Preserve the D084 release gates. I11 may begin as separate fixture-local work. Before hosted or recurring use, verify durable recovery, retention and backup reconciliation, including preservation of revocation and expiry.

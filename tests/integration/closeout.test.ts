@@ -21,7 +21,12 @@ const day = 86400000;
 const actor = "local-operator-1000";
 const target = "/missing";
 
-test.each(["closeout", "source-revocation", "pilot-expiry"] as const)(
+test.each([
+	"closeout",
+	"source-revocation",
+	"pilot-expiry",
+	"operator-cancellation",
+] as const)(
 	"pilot retest preserves verified lineage through %s",
 	async (scenario) => {
 		using operator = memory();
@@ -155,7 +160,8 @@ test.each(["closeout", "source-revocation", "pilot-expiry"] as const)(
 				await expect.poll(() => inRetest).toBe(true);
 				if (scenario === "source-revocation")
 					service.action({ action: "revoke", report });
-				else now += 7 * day;
+				else if (scenario === "pilot-expiry") now += 7 * day;
+				else service.action({ action: "cancel", job: key });
 				await expect
 					.poll(
 						() => service.summary().jobs.find((job) => job.id === key)?.outcome,
@@ -164,6 +170,19 @@ test.each(["closeout", "source-revocation", "pilot-expiry"] as const)(
 				expect(evidenceStore(evidence, owner).read(key).artifacts).toEqual([
 					null,
 				]);
+				if (scenario === "operator-cancellation") {
+					expect(call("pilot-close-draft", { report })).toMatchObject({
+						content: {
+							issues: [
+								{
+									status: "inconclusive",
+									retests: [{ result: "inconclusive", evidence: null }],
+								},
+							],
+						},
+					});
+					return;
+				}
 				expect(() =>
 					call("pilot-retest", {
 						...fields,

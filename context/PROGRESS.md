@@ -1,8 +1,18 @@
 # Allvariant — Progress and Milestone Register
 
-**Version:** 1.16 | **Stage:** I07 local private delivery contracts
+**Version:** 1.16 | **Stage:** I08 fixture acquisition rehearsal
 
 ## Current status
+
+## I08 fixture acquisition rehearsal
+
+**LOCAL REVIEW PENDING · HOSTED R2 BLOCKED** · Branch `i08/fixture-acquisition` from merged `223b277` (PR #9). D080 covers AV-A12/A13/N10 and the P06–P11, B06, P22/P23, P27/P28 and P31/P32 fixture gates.
+
+- The operator workspace records reviewed manual synthetic sources, scoped rehearsal cases, exact report refs, an honest abstention, versioned outreach rehearsal and immediate fixture-host opt-out. A prospect source never authorizes target execution. The rehearsal uses no network target or send channel and records a rehearsal event only. Existing fixed QEMU fixture execution uses the unchanged I02 budget and isolation path.
+- Recipient rehearsal renders redacted HTML from I05 through an in-process I07 exchange. The adapter revokes its grant before the HTML response and checks eligibility again before delivery. Report revocation, expiry, withdrawn sources, suppression and revoked cases deny fresh preview and draft access. Existing material already viewed cannot be recalled.
+- Shared Chrome at 1200 CSS px exercised keyboard sign-in, sample import, source review and abstention in a disposable fixture workspace. No horizontal page overflow was observed. Full responsive, screen-reader, and corrected focus restoration checks remain unverified.
+
+- `pnpm verify` exited 0 with 95 TypeScript and 12 Python tests, including the existing security regressions. The final targeted acquisition test and Biome check also passed. The live second stage of `pnpm verify:i08` exited 0. Offline QEMU captures took 186,546 and 143,731 host ms, with 330,146 ms settled and zero outstanding reservations. One fixture finding was independently corroborated and approved under digest `0d1328dfe279f029e73646ce975b2577c12cb47c22a0bd44dae5722eaa18b894`. The authenticated workflow exercised preview, manual rehearsal, revocation, abstention and opt-out. Delivery credentials never reached the browser. The offline suite additionally tested withdrawal, tenant separation, deduplication, invalid inputs and candidate-only abstention.
 
 ## I07 local private delivery contracts
 
@@ -220,15 +230,17 @@ Reviewed against P17–P19, P27/P28, P31/P32 and K03. Fixed seed rollback on fix
 
 | Milestone | Deferred item and action |
 |---|---|
-| I01 | Local verification and review recorded above. Confirm free quota before any remote CI use. |
-| I02 | D065 approved. Review I02 fixture implementation under D066. |
-| I07 | Select any hosted provider only after approval and evidence for adapter parity, isolated egress, private access, and cost limits. |
-| I08 | Recover the opportunity-validation inputs and source ledger when relying on their claims, or verify against documented sources directly. Confirm permission, outreach rules, and review gates before external activity. |
-| I09 / I12 | Recover and reconcile the structured catalog before enforcing exact paid tier limits or publishing paid terms. I09 also needs approved pilot terms, testing authorization, and a verified manual payment path with applicable legal, privacy, and jurisdiction review. |
-| I11 | Verify scheduler recovery, metering, and rollback against the approved runner and service topology before recurring operation. |
-| I13 / conditional P14 | Recover or replace relevant research evidence before relying on it in benchmarks or business claims. Runtime prompts and paid AI remain conditional on an evaluated need and separate approval. |
-| P33 after I06 | Resolve the proposed founder capability boundary and first slice under separate authorization. Hosted access depends on I07. Any mutations depend on their owning milestone and evidence for access, audit, and safe side effects. |
-| I01–I13 when applicable | The missing shared contract, expanded prompts, and universal guidance can supplement the corresponding task. Use available project specifications and P32 in the meantime, and resolve any material requirement gap before affected work. |
+| I01 / CI | Confirm included runner minutes, hard spend ceiling, permissions and approval before hosted CI use. Local suites remain available. |
+| I02 / runtime parity (I07) | Prove deny-by-default network and redirect controls, non-root sandbox, cancellation and resource ceilings on the selected runtime. The current QEMU fixture is local; investigate intermittent Chromium startup before relying on hosted operation. |
+| I04–I05 / evidence release (I07) | Before screenshot display/export prove visual redaction, metadata stripping, safe encoding and recorded review. Preserve structured evidence expiry, revision checks and revocation. |
+| I06 / P33 usability | Complete narrow viewport, keyboard, zoom and assistive-technology coverage where open. P33 hosted identity waits for I07; individual admin actions depend on owning service and explicit authorization. |
+| I07 / hosted R2 | Verify selected provider identity/MFA, role and tenant checks, transport, secure storage, grant and named-recipient access, redaction, adapter parity, isolated execution, restore/rollback and revocation/tombstone reconciliation, contractual retention and provider backup aging, approved terms and measured hard cost caps. Keep external publication blocked. |
+| I08 / external acquisition | Recover or independently verify the missing validation and source ledger before relying on their claims. Complete legal/source/permission, named target scope and hosted R2 readiness, sender identity, supported opt-out, recipient and outreach approval. Authorize each external activity separately. |
+| I09 / I12 | Reconcile the structured catalog before paid tier enforcement; approve legal/tax/privacy terms, signed test authorization, payment and manual invoice path for I09. Verify production identity, portal scope, offboarding and deletion for I12. |
+| I11 | Verify scheduled purge and backup drills, queue/lease recovery, meter reconciliation and rollback on the approved runtime before recurring operation. Verify an explicitly authorized cadence subset before any I09 pilot that promises it. |
+| I13 / conditional P14 | Recover research evidence or replace it with verified sources before commercial or benchmark claims. Runtime prompts and paid AI remain conditional and separately approved. |
+| I01–I13 where applicable | Recover missing expanded task briefs and universal guidance if a material scope question cannot be resolved by tracked specs and P32. |
+
 
 ## 1. Historical workstream records
 

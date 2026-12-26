@@ -30,7 +30,8 @@
 		"workspace:fixture": "node --env-file=db/seeds/runner.env dist/apps/operator/main.js",
 		"verify:i03": "pnpm verify && bash -o pipefail -c \"node --env-file=db/seeds/runner.env dist/apps/runner/fixture.js --website-checks | node scripts/verify-website.mjs\"",
 		"verify:i06": "pnpm verify && node --env-file=db/seeds/runner.env scripts/verify-operator.mjs",
-		"verify:i07": "pnpm verify"
+		"verify:i07": "pnpm verify",
+		"verify:i08": "pnpm verify && node --env-file=db/seeds/runner.env scripts/verify-operator.mjs --acquisition"
 	},
 	"dependencies": {
 		"zod": "4.6.7"

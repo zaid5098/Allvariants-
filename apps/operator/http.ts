@@ -239,6 +239,19 @@ export function operatorServer(
 					return reply(response, 200, service.summary());
 				const audit = /^\/api\/audit\/([a-z0-9-]{36})$/.exec(path)?.[1];
 				if (reading && audit) return reply(response, 200, service.audit(audit));
+				const rehearsal = /^\/acquisition\/preview\/([a-f0-9-]{36})$/.exec(
+					path,
+				)?.[1];
+				if (reading && rehearsal) {
+					const preview = service.preview(rehearsal);
+					const body = await preview.text();
+					if (!authorized())
+						return reply(response, 401, { error: "Local sign-in required" });
+					service.assertPreviewAvailable(rehearsal);
+					response.writeHead(200, Object.fromEntries(preview.headers));
+					return response.end(body);
+				}
+
 				const report = /^\/report\/([a-z0-9-]{36})\/(html|markdown|json)$/.exec(
 					path,
 				);

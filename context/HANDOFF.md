@@ -1,16 +1,16 @@
 # Allvariant — Current handoff V16
 
-**I00 accepted · I01–I06 and P33 merged · I07 local final review passed**
+**I00 accepted · I01–I07 and P33 merged · I08 fixture review pending**
 
-I07 is on `i07/local-private-contracts` from merged main `338043d` (PR #8). See [D078](DECISIONS.md#d078--i07-local-private-delivery-contract) and [verification](PROGRESS.md#i07-local-private-delivery-contracts). Local grants and sessions bind an exact approved redacted fixture snapshot to a scoped operator and expire or revoke independently of browser runs. The adapter has no transport listener. Final local verification passed with 94 TypeScript and 12 Python tests. P33 and operator runtime boundaries remain unchanged under D077.
+I08 is on `i08/fixture-acquisition` from merged `223b277` (PR #9). See [D080](DECISIONS.md#d080--i08-fixture-acquisition-rehearsal), the [I08 evidence](PROGRESS.md#i08-fixture-acquisition-rehearsal) and the [consolidated blocker map](PROGRESS.md#deferred-blockers-by-milestone). The operator workspace adds scoped source review, abstention, local recipient preview, versioned rehearsal and durable opt-out. Existing I02–I07 and D077 isolation and authority still apply. Offline verification passed with 95 TypeScript and 12 Python tests, and the live two-capture fixture rehearsal passed.
 
-Hosted R2 remains blocked pending actual provider identity/MFA, private transport, redirect and egress isolation, verified storage and lifecycle, backup/restore and rollback reconciliation, and measured commercial and cost caps. Visual screenshot redaction, private asset delivery, audience-specific access and external publication remain gated. Final review is recorded in PR #9 and D079. Any I08 work requires separate authorization and must honor the hosted R2 gates.
+Stop for I08 review before any merge or I09. Hosted R2, external prospect intake, live website execution, contact and publication remain gated. I09 requires separate authorization and its paid-scope prerequisites.
 
 ## Start here
 
 - The cloud Git checkout contains the 65 supplied Markdown documents in their specified locations, plus safe root configuration templates. P33 is registered as a supplemental founder administration proposal. D062 records its place in the roadmap.
 - Restoration commit `bec6f6f` is in [PR #1](https://github.com/zaid5098/Allvariants-/pull/1). The GitHub tree matched every committed path, file mode and blob ID.
-- The founder accepted I00. See [progress](PROGRESS.md#i00-preflight--accepted) for the evidence and [deferred blockers by milestone](PROGRESS.md#deferred-blockers-by-milestone). I08–I13 remain unstarted.
+- The founder accepted I00. See [progress](PROGRESS.md#i00-preflight--accepted) for the evidence and [deferred blockers by milestone](PROGRESS.md#deferred-blockers-by-milestone). I09–I13 remain unstarted.
 - Load root AGENTS, this section, the applicable current decisions and one [task route](TASK_ROUTES.md). Open only the matching P31/P32 sections and linked domain contracts. Skip archived handoffs for current instructions.
 
 ## Product direction and constraints

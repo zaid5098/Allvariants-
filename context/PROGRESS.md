@@ -1,8 +1,31 @@
 # Allvariant — Progress and Milestone Register
 
-**Version:** 1.20 | **Stage:** I10 fixture pilot closeout
+**Version:** 1.21 | **Stage:** I11 fixture monitoring
 
 ## Current status
+
+## I11 fixture monitoring
+
+**ACCEPTED · FIXTURE LOCAL** · `i11/fixture-reliability` from merged `7da6a13` (PR #12). D085–D087. I12 awaits separate authorization.
+
+- AV-C01/C02/C05/N05. `apps/operator/schedule.ts` and `monitor.ts` bind an immutable term to one project and daily desktop assertion. Expected local slots survive restarts. Due jobs reserve internal units in the same SQLite transaction. Claims serialize across processes. Fences and a random holder protect terminal writes. A retry retains its occurrence, charges another internal attempt and cannot increase the zero requested-run allowance.
+- AV-C03/C04/C08. The existing evidence parser and confirmation engine separate denied, partial, pass and candidate observations. Review checks compatible repeat evidence and digests. A later pass requires explicit resolution review. The local outbox retains failed and uncertain deliveries. Frozen weekly counts include gaps. A read-only probe distinguishes stale ticks, lost workers, failing circuits and delivery backlog from database liveness.
+- `apps/operator/maintenance.ts` uses I07 purge and I09 observed time. A disposable drill backs up the operator, evidence, usage and monitoring stores, checks copies against SHA-256 manifests, freezes pending actions, removes publication authority and preserves interrupted usage. No old copy becomes an active ledger. I06 unknown and same-boot work stays interlocked on the original host.
+- `tests/integration/monitor.test.ts` covers DST, leap month, outage, clock rollback, stale result, revocation, exhausted budget, incident recurrence, corrupt evidence, sink failures and retention. A verbose targeted run measured 125 ms for 31 simulated daily slots with duplicate ticks (30 valid, one blocked 429, zero paid spend). Disposable restores took 68 ms with simulated seven-day expiry and 49 ms with a 5,000 ms post-snapshot revocation gap. These measurements exclude real provider recovery and browser latency.
+- `package.json` and `scripts/verify-monitor.mjs` exercise four Node processes on one temporary ledger, abrupt winner exit, rejected stale completion, bounded retry and terminal pause. No added packages. No paid activity, external execution, real notifications or deployment.
+
+### I11 final review
+
+- Final `pnpm verify:i11` exited 0 with 115 TypeScript and 13 Python tests, the execution-disabled smoke and the four-process race. This run included the integration and security suites. The unchanged I10 offline QEMU path reused the successful three-guest run below.
+- D087 records the regression fixes for retained corroboration, recurrence history and queued alert suppression. The restore drill rejected a pre-restore worker ticket and fresh claims with permissive fixture authority against the stopped copy.
+- GitHub fixture verification is manual. The review used local checks to preserve the cost boundary.
+
+### I11 verification
+
+- `HOME=/tmp pnpm install --frozen-lockfile` exited 0 with the pinned versions. The default home store was unavailable. No manifest dependencies or lockfile changed.
+- `pnpm verify:i11` exited 0 with source scan, lint and import boundaries, format, typecheck, build, 114 TypeScript and 13 Python tests, execution-disabled smoke and the four-process race with independent read-only readiness checks. Separate `pnpm test:integration` (55) and `pnpm test:security` (59 TypeScript and 13 Python) also exited 0. These are subsets of the full run. `git diff --check` exited 0.
+- Earlier failures corrected during the work included a purge assertion expecting an empty read where I04 rejects missing artifacts, a scanner match on a synthetic diagnostic field and malformed multiline query quoting. No scanner or security policy changed.
+- Browser execution stays outside I11's queue. The separate `node --env-file=db/seeds/runner.env scripts/verify-operator.mjs --closeout` exited 0. Two offline QEMU captures returned HTTP 404 for NAV-02 and a fresh fixed build returned HTTP 200. Closeout resolved that assertion. Digest `971ad66c1fa2b547df0882738eabec15a19149f911e85ecaf23eaa97895541a3`. The existing ledger settled 668,271 host ms with zero reserved. No hosted, provider or customer tests were run.
 
 ## I10 fixture retest and closeout
 
@@ -14,7 +37,7 @@
 - The integration regression exercises incompatible captures and timeout, before/after/reopened assertions, wrong scope and source, idempotent replay, budget exhaustion, stale closeout approval, source revocation and observed expiry while a retest is running. The retest and I09 pilot integration files passed all five cases. The operator UI uses the existing authenticated workspace. Browser layout and assistive-technology checks for the new controls were not performed.
 
 - Final `pnpm verify:i10` exited 0 on `e6429cc`. Source scan, lint and boundaries, format, typecheck, build, 100 TypeScript tests, 13 Python security tests, and the disabled-runner smoke all passed. The same command completed three fresh offline guests. Audit `6882adb0-7a6c-413e-94cd-e26639ff84f6` and its independent corroboration observed HTTP 404. Retest `8336c371-fc37-4e89-8e75-f9363875f5fe` observed HTTP 200 with a matching runtime fingerprint and resolved the single reviewed assertion.
-- Both closeout formats matched digest `fcdd9e02e137b0913ff44f4e4483954025ed169601a09667569b68bf7ea618b6` and contained the original and retest evidence lineage. The verifier rejected a stale approval digest and denied new execution and viewer access after close. The three accepted runs settled 429,982 host ms and left zero open reservations or temporary guests. I11 is unstarted.
+- Both closeout formats matched digest `fcdd9e02e137b0913ff44f4e4483954025ed169601a09667569b68bf7ea618b6` and contained the original and retest evidence lineage. The verifier rejected a stale approval digest and denied new execution and viewer access after close. The three accepted runs settled 429,982 host ms and left zero open reservations or temporary guests. I11 was unstarted at I10 review.
 
 ### I10 final review
 
@@ -276,9 +299,9 @@ Reviewed against P17–P19, P27/P28, P31/P32 and K03. Fixed seed rollback on fix
 | I07 / hosted R2 | Verify selected provider identity/MFA, role and tenant checks, transport, secure storage, grant and named-recipient access, redaction, adapter parity, isolated execution, restore/rollback and revocation/tombstone reconciliation, contractual retention and provider backup aging, approved terms and measured hard cost caps. Keep external publication blocked. |
 | I08 / external acquisition | Recover or independently verify the missing validation and source ledger before relying on their claims. Complete legal/source/permission, named target scope and hosted R2 readiness, sender identity, supported opt-out, recipient and outreach approval. Authorize each external activity separately. |
 | I09 / paid pilot | Recover and approve the structured catalog before enforcing paid entitlements. Verify entity, jurisdiction, tax and privacy readiness, signed agreements and asset authority, exact permitted scope, real manual invoice and trusted payment verification and reconciliation (including withdrawal/reversal, disputes and refunds), approved credential storage, emergency revocation, and measured cost/effort against commercial limits. Require applicable hosted R2 and runtime gates before real customer delivery or testing. |
-| I10 / external pilot close | Fixture-local retest, closeout, access revocation and credential reference cleanup are implemented. Before real closeout verify customer delivery, provider credential rotation, agreed retention/deletion, customer-specific scope and contracts, and the applicable hosted R2 gates. I11 must verify scheduled retention, restore reconciliation and recovery before recurring or hosted use. |
+| I10 / external pilot close | Fixture-local retest, closeout, access revocation and credential reference cleanup are implemented. Before real closeout verify customer delivery, provider credential rotation, agreed retention/deletion, customer-specific scope and contracts, and the applicable hosted R2 gates. I11 rehearses these controls locally. Verify retention and recovery on the approved runtime before recurring use. |
 | I12 / recurring portal | Reconcile approved catalog and recurring entitlements, production identity, portal roles, offboarding and deletion before recurring customer access. Reuse I07 and I11 publication, retention and restore gates. |
-| I11 | Verify scheduled purge and backup drills, queue/lease recovery, meter reconciliation and rollback on the approved runtime, including pilot expiry and revocation reconciliation after restore before recurring operation. Verify an explicitly authorized cadence subset before any I09 pilot that promises it. |
+| I11 | Local synthetic scheduling, purge, fencing, fail-closed restore and pause drills only. Before recurring use prove approved cadence and catalog, distributed clock and atomic quotas, runner isolation and capacity, independent alerts, provider settlement, live recipient authorization and delivery reconciliation, encrypted backups and aging, deletion and revocation replay, credential rotation and measured restore and rollback on the selected runtime. |
 | I13 / conditional P14 | Recover research evidence or replace it with verified sources before commercial or benchmark claims. Runtime prompts and paid AI remain conditional and separately approved. |
 | I01–I13 where applicable | Recover missing expanded task briefs and universal guidance if a material scope question cannot be resolved by tracked specs and P32. |
 

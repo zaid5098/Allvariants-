@@ -1,6 +1,6 @@
 # Allvariant
 
-**Managed web reliability, quality and remediation intelligence** — fixture-local implementation through I10. Working name; trademark/domain/business status not verified. The browser is restricted to the built-in synthetic fixture.
+**Managed web reliability, quality and remediation intelligence** — fixture-local implementation through I11. Working name; trademark/domain/business status not verified. The browser is restricted to the built-in synthetic fixture.
 
 ## What we are building
 A reusable outside-in browser QA system: qualify prospects → permitted discovery → deterministic checks → reproduce and review evidence → private personalized demo → authorized pilot → monitoring, developer-ready issue packets and independent retest. Start as a managed service for small agencies and launched web products. No self-service billing or mandatory paid AI.
@@ -60,7 +60,7 @@ TypeScript/Node, React/Vite, Hono, SQLite, Playwright; hosted adapters subject t
 Public audits, hosted sharing, outreach, payment acceptance and recurring monitoring each have independent release gates in P27/P28/P31 and `docs/legal/LAUNCH_GATES_AND_RECORDS.md`. External invoices/signatures may use approved providers outside the application. [B05](docs/business/PRICING_AND_ECONOMICS.md), [K02](docs/commercial/PLAN_MATRIX.md) and [K03](docs/commercial/ENTITLEMENTS_AND_LIMITS.md) describe proposed pricing and limits. The structured draft catalog is missing from this checkout. Final legal texts, security audit, brand, copy and customer help are deferred to actual-product review at the appropriate stage. Essential security begins with the first code. No promises of coverage, uptime, compliance or model performance yet.
 
 ## Status
-I00 is accepted. I01–I10 and the P33 local administration slice have passed fixture verification. I11–I13 remain unstarted. See the [progress register](context/PROGRESS.md) for verification and release gates.
+I00 is accepted. I01–I10 and the P33 local administration slice have passed fixture verification. I11 passed final fixture review. I12–I13 remain unstarted. See the [progress register](context/PROGRESS.md) for verification and release gates.
 
 ## I06 fixture operator workspace
 
@@ -81,3 +81,13 @@ The view reads the existing local fixture ledgers and writes only its own access
 In the local operator workspace, import the synthetic sample rows and open **Outreach rehearsal**. Review a source and enter the ID of a current approved fixture report, or record abstention. A draft with confirmed evidence can be previewed and recorded as a manual rehearsal. Revoke the rehearsal or record a fixture opt-out to block future access. No message is sent.
 
 `pnpm verify:i08` runs offline checks and the existing isolated QEMU fixture on the approved host, then exercises the rehearsal, preview, revocation, abstention and suppression through the loopback operator API.
+
+## I11 fixture monitoring rehearsal
+
+Run `pnpm verify:i11` with the pinned toolchain after a frozen install. It includes the standard offline checks, synthetic time and recovery tests, then a four-process SQLite race. To repeat just the process drill after a build, run `node scripts/verify-monitor.mjs`. The drills use temporary storage. No daemon, delivery provider or real schedule is installed.
+
+- `apps/operator/schedule.ts` binds one fixture owner, revision, daily local minute, IANA zone and half-open term of up to 31 slots. Gaps skip and folds use the first instant. The dispatch window is 30 minutes clipped to term end.
+- `apps/operator/monitor.ts` exposes explicit ticks, claims, heartbeats, completion, review and a local notification sink. Supply trusted fixture authority on each operation. A lease lasts ten seconds, with at most one safe retry after one to two seconds. Failed probes reopen the five-minute circuit. Only NAV-02 on the synthetic desktop profile contributes observations. Inspect coverage, attempt outcomes, incident history and failed deliveries separately. A missed slot never counts as a pass.
+- `apps/operator/maintenance.ts` exposes an operator maintenance tick. It observes pilot expiry each invocation and runs the existing scoped purge when the daily watermark is due. The disposable restore drill checks four SQLite files and quarantines the copies. No restore path writes into the source ledgers.
+
+For rollback stop tick and delivery callers, invoke `pause()`, verify zero active leases, and retain the stopped queue and usage ledger. Revert the application to the previous compatible build with scheduling disabled. Never restart from a stale snapshot, reset the meter or reissue unknown deliveries. Investigate failures and obtain fresh authorization before any new term. See [I11 evidence and gates](context/PROGRESS.md#i11-fixture-monitoring).

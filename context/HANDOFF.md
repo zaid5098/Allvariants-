@@ -1,16 +1,18 @@
-# Allvariant — Current handoff V20
+# Allvariant — Current handoff V21
 
-**I00 accepted · I01–I09 and P33 merged · I10 fixture closeout final review passed**
+**I00 accepted · I01–I10 and P33 merged · I11 fixture review accepted**
 
-I10 is on `i10/fixture-closeout` from merged `c4a232d` ([PR #11](https://github.com/zaid5098/Allvariants-/pull/11)). See [D084](DECISIONS.md#d084--i10-scoped-fixture-retest-and-closeout), [D085](DECISIONS.md#d085--i10-final-fixture-review), [I10 verification](PROGRESS.md#i10-fixture-retest-and-closeout) and the [blocker map](PROGRESS.md#deferred-blockers-by-milestone).
+Branch `i11/fixture-reliability` starts at merged main `7da6a13` (PR #12). [D085](DECISIONS.md#d085--i10-final-fixture-review) remains in force. See [D086](DECISIONS.md#d086--i11-bounded-fixture-rehearsal), [verification](PROGRESS.md#i11-fixture-monitoring), [local instructions](../README.md#i11-fixture-monitoring-rehearsal) and [blocker map](PROGRESS.md#deferred-blockers-by-milestone).
 
-The operator can corroborate a pilot candidate, approve a verified finding, request a fresh authorized retest and review the original and retest evidence together. Exact-digest closeout revokes pilot viewer and execution access. Operator exports remain subject to evidence expiry and source approval. Final `pnpm verify:i10` passed with 100 TypeScript tests, 13 Python security tests, and an offline QEMU failure, corroboration and fixed-build retest. Decision D085 records the final review and remaining release gates. I11 is ready for a separate fixture-local start.
+I11 adds an isolated SQLite queue, review and local delivery contracts, expiry and retention ticks and disposable restore verification. The recurring rehearsal uses supplied synthetic NAV-02 evidence only. It gives no pilot a cadence or requested-run entitlement. Keep the I10 QEMU and ledger gates intact. D087 records the final local review. I12 is ready for separate fixture-local authorization. See the blocker map for hosted requirements.
+
+Final local verification passed with 115 TypeScript tests, 13 Python tests, four-process recovery and disposable restore drills. The separate I10 offline QEMU regression reproduced the 404 twice and verified the fixed build. No open guest reservation remained.
 
 ## Start here
 
 - The cloud Git checkout contains the 65 supplied Markdown documents in their specified locations, plus safe root configuration templates. P33 is registered as a supplemental founder administration proposal. D062 records its place in the roadmap.
 - Restoration commit `bec6f6f` is in [PR #1](https://github.com/zaid5098/Allvariants-/pull/1). The GitHub tree matched every committed path, file mode and blob ID.
-- The founder accepted I00. See [progress](PROGRESS.md#i00-preflight--accepted) for the evidence and [deferred blockers by milestone](PROGRESS.md#deferred-blockers-by-milestone). I11–I13 remain unstarted.
+- The founder accepted I00. See [progress](PROGRESS.md#i00-preflight--accepted) for the evidence and [deferred blockers by milestone](PROGRESS.md#deferred-blockers-by-milestone). I12–I13 remain unstarted.
 - Load root AGENTS, this section, the applicable current decisions and one [task route](TASK_ROUTES.md). Open only the matching P31/P32 sections and linked domain contracts. Skip archived handoffs for current instructions.
 
 ## Product direction and constraints

@@ -1,16 +1,16 @@
 # Allvariant — Current handoff V16
 
-**I00 accepted · I01–I06 merged · P33 local slice final review passed**
+**I00 accepted · I01–I06 and P33 merged · I07 local review pending**
 
-P33 is on `p33/founder-read-view` from merged I06 `c584e51` (PR #7). See [D076](DECISIONS.md#d076--p33-local-founder-read-capability), [progress](PROGRESS.md#p33-local-founder-read-view) and [local startup](../README.md#p33-local-founder-read-view). The local founder view uses a separate loopback mode and key in the I06 shell, scoped redacted metadata and a separate access journal. D077 gives founder mode its own loopback host to isolate host-scoped cookies. Source ledgers are read-only in founder mode.
+I07 is on `i07/local-private-contracts` from merged main `338043d` (PR #8). See [D078](DECISIONS.md#d078--i07-local-private-delivery-contract) and [verification](PROGRESS.md#i07-local-private-delivery-contracts). Local grants and sessions bind an exact approved redacted fixture snapshot to a scoped operator and expire or revoke independently of browser runs. The adapter has no transport listener. Final local verification passed with 92 TypeScript and 12 Python tests. P33 and operator runtime boundaries remain unchanged under D077.
 
-Final review passed on PR #8. Interactive browser coverage remains open. The full P33 specification remains authoritative. Hosted administration, delegated roles, sensitive changes and exports depend on I07 and the relevant owning milestones. I07 remains separately gated. I06 fixture execution retains the offline QEMU and ledger conditions in D074/D075.
+Hosted R2 remains blocked pending actual provider identity/MFA, private transport, redirect and egress isolation, verified storage and lifecycle, backup/restore and rollback reconciliation, and measured commercial and cost caps. Visual screenshot redaction, private asset delivery, audience-specific access and external publication remain gated. Review this work before merging or beginning I08.
 
 ## Start here
 
 - The cloud Git checkout contains the 65 supplied Markdown documents in their specified locations, plus safe root configuration templates. P33 is registered as a supplemental founder administration proposal. D062 records its place in the roadmap.
 - Restoration commit `bec6f6f` is in [PR #1](https://github.com/zaid5098/Allvariants-/pull/1). The GitHub tree matched every committed path, file mode and blob ID.
-- The founder accepted I00. See [progress](PROGRESS.md#i00-preflight--accepted) for the evidence and [deferred blockers by milestone](PROGRESS.md#deferred-blockers-by-milestone). I07–I13 remain unstarted.
+- The founder accepted I00. See [progress](PROGRESS.md#i00-preflight--accepted) for the evidence and [deferred blockers by milestone](PROGRESS.md#deferred-blockers-by-milestone). I08–I13 remain unstarted.
 - Load root AGENTS, this section, the applicable current decisions and one [task route](TASK_ROUTES.md). Open only the matching P31/P32 sections and linked domain contracts. Skip archived handoffs for current instructions.
 
 ## Product direction and constraints

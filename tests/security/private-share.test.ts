@@ -251,3 +251,59 @@ test("restoring an older fixture database does not reactivate its delivery crede
 		rmSync(dir, { force: true, recursive: true });
 	}
 });
+
+test("redemption rolls back on journal failure and overlapping requests consume once", async () => {
+	using db = memory();
+	const { snapshot } = setup(db);
+	const share = localPrivateShare(db, owner, {
+		environment,
+		sharingEnabled: () => true,
+		authorizeOperator,
+	});
+	const grant = share.issue(operator, snapshot.id, snapshot.contentDigest);
+	db.exec(
+		"CREATE TRIGGER test_journal_failure BEFORE INSERT ON i07_event WHEN NEW.event='exchanged' BEGIN SELECT raise(ABORT,'fixture'); END;",
+	);
+	expect(share.exchange(grant.token).status).toBe(404);
+	expect(
+		db.prepare("SELECT exchanged FROM i07_grant").get()?.exchanged,
+	).toBeNull();
+	expect(db.prepare("SELECT count(*) AS n FROM i07_session").get()?.n).toBe(0);
+	db.exec("DROP TRIGGER test_journal_failure");
+	const results = await Promise.all(
+		[1, 2].map(async () => {
+			await Promise.resolve();
+			return share.exchange(grant.token);
+		}),
+	);
+	expect(results.map((result) => result.status).sort()).toEqual([303, 404]);
+	expect(db.prepare("SELECT count(*) AS n FROM i07_session").get()?.n).toBe(1);
+});
+
+test("observed clock rollback cannot reopen expired delivery and retired instances deny access", () => {
+	using db = memory();
+	const start = Date.now();
+	let now = start;
+	const clock = () => now;
+	const { snapshot } = setup(db, owner, clock);
+	const share = localPrivateShare(
+		db,
+		owner,
+		{ environment, sharingEnabled: () => true, authorizeOperator },
+		clock,
+	);
+	const old = share.issue(operator, snapshot.id, snapshot.contentDigest, 2000);
+	const fresh = share.issue(operator, snapshot.id, snapshot.contentDigest);
+	now += 1500;
+	expect(share.exchange(old.token).status).toBe(404);
+	now += 500;
+	expect(share.exchange(old.token).status).toBe(404);
+	now = start;
+	expect(share.exchange(old.token).status).toBe(404);
+	const credential = session(share.exchange(fresh.token));
+	share.retire();
+	expect(share.view(credential, snapshot.id).status).toBe(404);
+	expect(() =>
+		share.issue(operator, snapshot.id, snapshot.contentDigest),
+	).toThrow();
+});

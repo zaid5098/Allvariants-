@@ -47,10 +47,20 @@ export function localPrivateShare(
 	db: DatabaseSync,
 	owner: Owner,
 	policy: LocalPolicy,
-	clock = Date.now,
+	wallClock = Date.now,
 ) {
 	if (policy.environment !== "local-fixture")
 		throw Error("Sharing adapter unavailable");
+	let retired = false;
+	let highWater = 0;
+	function clock() {
+		const now = wallClock();
+		if (!Number.isSafeInteger(now) || now <= 0)
+			throw Error("Sharing clock unavailable");
+		highWater = Math.max(highWater, now);
+		return highWater;
+	}
+
 	const scope = Object.freeze({
 		tenantId: owner.tenantId,
 		projectId: owner.projectId,
@@ -130,12 +140,13 @@ export function localPrivateShare(
 
 	function requireOperator(credential: unknown) {
 		const actor = policy.authorizeOperator(credential, scope);
-		if (!actor || !/^local-operator-\d{1,10}$/.test(actor))
+		if (retired || !actor || !/^local-operator-\d{1,10}$/.test(actor))
 			throw Error("Sharing unavailable");
 		return actor;
 	}
 	function requireEnabled() {
-		if (policy.sharingEnabled() !== true) throw Error("Sharing unavailable");
+		if (retired || policy.sharingEnabled() !== true || retired)
+			throw Error("Sharing unavailable");
 	}
 	function record(
 		grantId: string,
@@ -166,6 +177,9 @@ export function localPrivateShare(
 		});
 	}
 	return {
+		retire() {
+			retired = true;
+		},
 		issue(
 			credential: unknown,
 			snapshotId: string,
@@ -224,6 +238,7 @@ export function localPrivateShare(
 				return current(grant, () => {
 					const now = clock();
 					const expires = Math.min(grant.expires, now + sessionMs);
+					if (expires - now < 1000) throw Error("Sharing unavailable");
 					const changed = db
 						.prepare(`UPDATE i07_grant SET exchanged=? WHERE tenant=? AND project=? AND property=?
        AND id=? AND epoch=? AND exchanged IS NULL AND revoked IS NULL AND expires>?`)

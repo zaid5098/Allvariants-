@@ -277,3 +277,15 @@ Expire access at read time, reclaim expired delivery rows on authorized use, and
 Retire every existing delivery adapter and close its database before restoring a fixture backup. Retirement is irreversible for that adapter. Start a fresh adapter with a new delivery epoch before reopening access. Hot database replacement is unsupported. Use a per-instance time high-water mark so an observed backward clock step cannot extend a credential. Decline redemption when less than one full second remains. Redemption, session creation and the audit event commit together.
 
 These local checks do not satisfy hosted R2 identity, egress, private transport, secure storage, redaction, scheduled purge, recovery reconciliation or cost gates. I08 fixture-local work requires separate authorization. External execution and publication remain blocked by the existing release gates.
+
+## D080 — I08 fixture acquisition rehearsal
+
+Use the existing operator session and tenant/project/property scope for manual synthetic source review and outreach rehearsal. Intake, commercial fit and a rehearsal decision grant no execution or contact authority. Any audit used by the workflow must be owned by the existing fixed offline fixture runner and usage ledger. Preparing a rehearsal schedules no requests, reserves no browser time and adds no spend.
+
+Bind a versioned rehearsal message to an exact I05 approval with confirmed fixture evidence. Record abstention when evidence is absent or a verified coverage report has zero confirmed findings. Recheck source withdrawal, suppression, and the current report before draft review or preview. Render an operator-only recipient rehearsal through D078/D079 and revoke its local grant before returning the HTML. Keep delivery credentials inside the process. Journal a manual rehearsal outcome separately from actual outreach. Suppression of the synthetic host is durable within the scoped workspace and applies across aliases, reimport and cases. This is no substitute for jurisdiction, source, consent and sender review before real activity.
+
+## D081 — I08 final local review
+
+A rehearsal draft, preview or manual review must match the template version recorded in the draft event as well as the exact current I05 report digest. A missing or unsupported version fails closed. D080's source, tenant, opt-out and private preview checks remain mandatory. A fixture rehearsal does not establish consent, external recipient identity, or commercial readiness.
+
+Keep hosted R2 and external outreach blocked under D079/D080. I09 fixture work requires separate authorization. Paid pilot activation still requires approved scope and agreements, identity and isolation checks, legal/tax clearance and a verified manual payment record.

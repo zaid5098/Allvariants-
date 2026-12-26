@@ -18,6 +18,7 @@ import { reports } from "../../packages/persistence/report.js";
 import { fixtureUsage } from "../../packages/persistence/reservations.js";
 import { renderReport } from "../../packages/reports/render.js";
 import { fixtureReservationMs, runFixture } from "../runner/run.js";
+import { acquisition, workflowActions } from "./acquisition.js";
 import { operatorState } from "./state.js";
 
 const id = z.string().refine((value) => {
@@ -32,6 +33,7 @@ const revision = z.int().min(1).max(2);
 const permission = z.strictObject({ exports: z.boolean() });
 const fingerprint = z.string().regex(/^[a-f0-9]{64}$/);
 const actions = z.discriminatedUnion("action", [
+	...workflowActions,
 	z.strictObject({ action: z.literal("import"), rows: z.unknown() }),
 	z.strictObject({
 		action: z.literal("withdraw"),
@@ -90,6 +92,13 @@ export function workspace(
 	const state = operatorState(databases.operator, owner, bootId);
 	const evidence = evidenceStore(databases.evidence, owner);
 	const report = reports(databases.evidence, owner);
+	const workflow = acquisition(
+		databases.operator,
+		databases.evidence,
+		owner,
+		state,
+		actor,
+	);
 	const usage = () => fixtureUsage(databases.usage, Date.now(), 3600000);
 	let running:
 		| { id: string; stop: AbortController; done: Promise<void> }
@@ -168,6 +177,7 @@ export function workspace(
 		summary() {
 			return {
 				prospects: state.prospects(),
+				acquisition: workflow.summary(),
 				jobs: state.jobs(),
 				blocked: capacity(),
 				budget: usage(),
@@ -228,6 +238,12 @@ export function workspace(
 			if (format !== "html") state.exported(value, format, actor);
 			return body;
 		},
+		preview(key: string) {
+			return workflow.preview(key);
+		},
+		assertPreviewAvailable(key: string) {
+			workflow.assertPreviewAvailable(key);
+		},
 		action(input: unknown) {
 			const request = actions.parse(input);
 			switch (request.action) {
@@ -286,6 +302,12 @@ export function workspace(
 					);
 					return { id: approved.id };
 				}
+				case "acquisition-open":
+				case "acquisition-prepare":
+				case "acquisition-rehearse":
+				case "acquisition-revoke":
+				case "acquisition-suppress":
+					return workflow.action(request);
 				case "revoke":
 					if (!report.revoke(request.report, actor))
 						throw Error("Report unavailable");
@@ -294,6 +316,7 @@ export function workspace(
 		},
 		async stop() {
 			draining = true;
+			workflow.stop();
 			if (running) {
 				running.stop.abort();
 				await running.done;

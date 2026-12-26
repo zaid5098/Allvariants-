@@ -9,6 +9,9 @@ import { operatorServer } from "../dist/apps/operator/http.js";
 import { workspace } from "../dist/apps/operator/workspace.js";
 import { fixtureOwner, openState } from "../dist/apps/runner/state.js";
 
+const acquisition =
+	process.argv.length === 3 && process.argv[2] === "--acquisition";
+assert(process.argv.length === 2 || acquisition);
 const root = process.cwd();
 const dir = mkdtempSync(join(tmpdir(), "i06-live-"));
 const start = performance.now();
@@ -127,6 +130,52 @@ try {
 				);
 			assert.doesNotMatch(body, /<(?:script|iframe|img)/i);
 		}
+		if (acquisition) {
+			const key = randomUUID();
+			await post({ action: "acquisition-open", key, source: "manual-one" });
+			assert.equal(
+				(
+					await post({
+						action: "acquisition-prepare",
+						key,
+						report: approved.id,
+					})
+				).status,
+				"draft",
+			);
+			await post({ action: "acquisition-rehearse", key }, 409);
+			const route = `/acquisition/preview/${key}`;
+			await call(route, undefined, 401);
+			const preview = await read(route);
+			assert.equal(preview.headers.get("set-cookie"), null);
+			assert.match(await preview.text(), /Synthetic fixture report/);
+			await post({ action: "acquisition-rehearse", key });
+			await post({ action: "acquisition-revoke", key });
+			await read(route, 404);
+			const abstain = randomUUID();
+			await post({
+				action: "acquisition-open",
+				key: abstain,
+				source: "manual-two",
+			});
+			assert.equal(
+				(
+					await post({
+						action: "acquisition-prepare",
+						key: abstain,
+						report: null,
+					})
+				).status,
+				"abstained",
+			);
+			await post({ action: "acquisition-suppress", source: "manual-two" });
+			const { acquisition: queue } = await (
+				await read("/api/workspace")
+			).json();
+			assert(queue.suppressed);
+			assert(queue.cases.every((item) => item.draft === null));
+		}
+
 		await post({ action: "revoke", report: approved.id });
 		await read(`${base}/html`, 404);
 		await read(`${base}/json`, 404);
@@ -137,7 +186,7 @@ try {
 		assert(summary.budget.settledMs > 0);
 		console.log(
 			JSON.stringify({
-				fixture: "I06 offline QEMU",
+				fixture: acquisition ? "I08 offline QEMU" : "I06 offline QEMU",
 				first,
 				repeat,
 				approvedDigest: digest,

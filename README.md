@@ -75,3 +75,9 @@ Run `pnpm verify` for offline checks or `pnpm verify:i06` on the approved fixtur
 Run `pnpm build` and `pnpm run workspace:founder` under the trusted founder OS account. Open `http://127.0.0.2:8643/founder` on that host and use the private founder key file printed as a path in the launching terminal. The operator session does not authorize this view. Keep the private workspace and OS account under founder control.
 
 The view reads the existing local fixture ledgers and writes only its own access journal. It shows synthetic intake, historical report counts, a filterable job queue, the shared UTC allowance, local status, and recent access. Missing ledgers show unavailable. Sign out to revoke the current session or stop the process to invalidate its key and session.
+
+## I08 fixture outreach rehearsal
+
+In the local operator workspace, import the synthetic sample rows and open **Outreach rehearsal**. Review a source and enter the ID of a current approved fixture report, or record abstention. A draft with confirmed evidence can be previewed and recorded as a manual rehearsal. Revoke the rehearsal or record a fixture opt-out to block future access. No message is sent.
+
+`pnpm verify:i08` runs offline checks and the existing isolated QEMU fixture on the approved host, then exercises the rehearsal, preview, revocation, abstention and suppression through the loopback operator API.

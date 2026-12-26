@@ -79,6 +79,8 @@ function signedOut() {
 	selected = undefined;
 	retryRun = undefined;
 	lastSummary = lastJobs = lastProspects = "";
+	lastAcquisition = "";
+	find("acquisition-list").replaceChildren();
 	find("workspace").hidden = true;
 	find("sign-out").hidden = true;
 	find("login").hidden = false;
@@ -184,6 +186,156 @@ function syncControls() {
 	find("run").disabled = blocked || pending || !signedIn;
 	find("refresh").disabled = pending;
 }
+let lastAcquisition = "";
+function renderAcquisition(view) {
+	const serialized = JSON.stringify(view);
+	if (serialized === lastAcquisition) return;
+	lastAcquisition = serialized;
+	const list = find("acquisition-list");
+	const hadFocus = list.contains(document.activeElement);
+	const basis = line(view.basis);
+	const content = [basis];
+	if (view.suppressed)
+		content.push(
+			line("Fixture host suppressed. Draft and preview access are blocked."),
+		);
+	if (!view.sources.length)
+		content.push(line("Import a synthetic source to start a review."));
+	for (const row of view.sources) {
+		if (view.cases.some((item) => item.source === row.id)) continue;
+		content.push(
+			button(
+				`Review source ${row.id}`,
+				() =>
+					mutate(
+						{
+							action: "acquisition-open",
+							key: crypto.randomUUID(),
+							source: row.id,
+						},
+						"Source review recorded.",
+					),
+				view.suppressed,
+			),
+		);
+	}
+	if (!view.suppressed && view.sources.length) {
+		content.push(
+			button("Record fixture opt-out", () => {
+				if (
+					confirm(
+						"Suppress this synthetic host and block all its drafts and previews?",
+					)
+				)
+					mutate(
+						{ action: "acquisition-suppress", source: view.sources[0].id },
+						"Fixture opt-out recorded.",
+					);
+			}),
+		);
+	}
+	for (const item of view.cases) {
+		const card = create(
+			"article",
+			null,
+			create("h3", `Source ${item.source}`),
+			line(`Status: ${item.status}`),
+		);
+		if (
+			item.status === "review" &&
+			!view.suppressed &&
+			view.sources.some((row) => row.id === item.source)
+		) {
+			const field = create("input");
+			field.id = `fixture-report-${item.id}`;
+			field.maxLength = 36;
+			field.autocomplete = "off";
+			const label = create("label", "Approved fixture report ID");
+			label.htmlFor = field.id;
+			card.append(
+				label,
+				field,
+				button("Prepare reviewed draft", () =>
+					mutate(
+						{
+							action: "acquisition-prepare",
+							key: item.id,
+							report: field.value.trim(),
+						},
+						"Fixture review decision recorded.",
+					),
+				),
+				button("Record honest abstention", () =>
+					mutate(
+						{ action: "acquisition-prepare", key: item.id, report: null },
+						"Abstention recorded.",
+					),
+				),
+			);
+		}
+		if (item.status === "abstained")
+			card.append(
+				line(
+					"No supported finding selected for this rehearsal. No draft prepared.",
+				),
+			);
+		if (item.available) {
+			const preview = link(
+				"Open recipient preview (new tab)",
+				`/acquisition/preview/${item.id}`,
+			);
+			preview.target = "_blank";
+			preview.rel = "noopener";
+			card.append(
+				line(item.draft),
+				line(`Message reference: ${item.version}`),
+				preview,
+			);
+			if (item.status === "draft")
+				card.append(
+					button(
+						"Record manual rehearsal",
+						() => {
+							if (
+								confirm(
+									"Record review of the simulated outreach draft? No message is sent.",
+								)
+							)
+								mutate(
+									{ action: "acquisition-rehearse", key: item.id },
+									"Manual rehearsal recorded.",
+								);
+						},
+						!item.previewed,
+					),
+				);
+		}
+		if (!["revoked", "abstained"].includes(item.status))
+			card.append(
+				button("Revoke rehearsal access", () => {
+					if (confirm("Revoke this rehearsal draft and its future previews?"))
+						mutate(
+							{ action: "acquisition-revoke", key: item.id },
+							"Rehearsal access revoked.",
+						);
+				}),
+			);
+		content.push(card);
+	}
+	if (view.history.length) {
+		const history = create("ul");
+		for (const row of view.history)
+			history.append(
+				create(
+					"li",
+					`${time(row.at)} · ${row.event} · ${row.id}${row.version ? ` · ${row.version}` : ""}`,
+				),
+			);
+		content.push(disclosure("Recent rehearsal activity", history));
+	}
+	list.replaceChildren(...content);
+	if (hadFocus) find("acquisition-title").focus();
+}
 async function loadSummary(manual = false) {
 	if (activeRead) return;
 	activeRead = true;
@@ -200,6 +352,7 @@ async function loadSummary(manual = false) {
 		find("run-blocked").textContent =
 			view.blocked ??
 			"Fixture requests available, subject to isolated preflight.";
+		renderAcquisition(view.acquisition);
 		const { budget, fixture } = view;
 		const summary = JSON.stringify([budget, fixture]);
 		if (summary !== lastSummary) {
@@ -251,6 +404,7 @@ async function loadSummary(manual = false) {
 async function mutate(input, success, source = document.activeElement) {
 	if (pending) return;
 	pending = true;
+	const acquisitionAction = find("acquisition").contains(source);
 	const temporary = source instanceof HTMLButtonElement && !source.disabled;
 	if (temporary) source.disabled = true;
 	syncControls();
@@ -275,6 +429,12 @@ async function mutate(input, success, source = document.activeElement) {
 			source.disabled = false;
 			if (document.activeElement === document.body) source.focus();
 		}
+		if (
+			acquisitionAction &&
+			!source?.isConnected &&
+			document.activeElement === document.body
+		)
+			find("acquisition-title").focus();
 		syncControls();
 	}
 }

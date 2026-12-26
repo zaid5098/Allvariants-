@@ -127,6 +127,27 @@ test("acquisition rehearsal uses confirmed scoped evidence and immediate private
 	);
 	expect(() => outsider.preview(key)).toThrow();
 	expect(outsider.summary().cases).toEqual([]);
+	const version = operator
+		.prepare(
+			"SELECT message_version AS version FROM i08_event WHERE case_id=? AND event='draft'",
+		)
+		.get(key);
+	const updateVersion = operator.prepare(
+		"UPDATE i08_event SET message_version=? WHERE case_id=? AND event='draft'",
+	);
+	updateVersion.run("unsupported-version", key);
+	expect(
+		workflow.summary().cases.find((item) => item.id === key)?.draft,
+	).toBeNull();
+	expect(() => workflow.preview(key)).toThrow();
+	expect(() =>
+		workflow.action({ action: "acquisition-rehearse", key }),
+	).toThrow();
+	updateVersion.run(String(version?.version), key);
+	expect(
+		workflow.summary().cases.find((item) => item.id === key)?.available,
+	).toBe(true);
+
 	state.withdraw("manual-one");
 	expect(() => workflow.preview(key)).toThrow();
 	expect(

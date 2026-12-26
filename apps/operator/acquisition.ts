@@ -101,6 +101,13 @@ export function acquisition(
 			!entry.snapshot
 		)
 			throw Error("Rehearsal unavailable");
+		const approvedDraft = db
+			.prepare(
+				"SELECT message_version FROM i08_event WHERE scope=? AND case_id=? AND event='draft'",
+			)
+			.get(scope, entry.id);
+		if (approvedDraft?.message_version !== packetVersion)
+			throw Error("Rehearsal unavailable");
 		const approved = verified(entry.snapshot);
 		if (
 			!approved.content.issues.length ||

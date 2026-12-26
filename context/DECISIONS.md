@@ -289,3 +289,11 @@ Bind a versioned rehearsal message to an exact I05 approval with confirmed fixtu
 A rehearsal draft, preview or manual review must match the template version recorded in the draft event as well as the exact current I05 report digest. A missing or unsupported version fails closed. D080's source, tenant, opt-out and private preview checks remain mandatory. A fixture rehearsal does not establish consent, external recipient identity, or commercial readiness.
 
 Keep hosted R2 and external outreach blocked under D079/D080. I09 fixture work requires separate authorization. Paid pilot activation still requires approved scope and agreements, identity and isolation checks, legal/tax clearance and a verified manual payment record.
+
+## D082 — I09 fixture pilot commercial boundaries
+
+Use the existing local operator and tenant/project/property scope for synthetic quote, agreement, invoice, receipt, plan and scope records. Explicit activation starts a seven-day fixture window only after full payment and separate scope valid for the whole window. Scope binds the existing offline QEMU GET journey, its expected behavior and optional fixture credential reference. A trusted resolver must confirm any supplied reference. No credential value is passed to the runner.
+
+Keep the fixture seed's zero customer-requested runs. One internal verification per pilot is reserved with the scoped operator job and uses the existing I02 sandbox, network controls and usage budget. The generic repeat path cannot run a pilot audit. Revocation and expiry deny dispatch and access and cancel active work. The in-process customer-view contract requires a trusted scoped caller and the exact current approved report from the pilot verification. No new public route, billing integration or paid pricing values.
+
+Record measured host time and retained evidence bytes separately from fixture-entered operator effort. Treat the structured catalog, real payment and legal readiness, signed written authority, production credential storage, identity, publication, and verified security and cost ceilings as paid pilot release gates. I10 owns independent retest and closeout, I11 owns durable scheduling and restore, and I12 owns recurring portal and entitlement controls.

@@ -17,7 +17,12 @@ export async function runFixture(
 	config: ReturnType<typeof runnerConfig.parse>,
 	options: { website: boolean; capture: boolean; repeat?: string; id?: string },
 	signal: AbortSignal,
-	state?: { usage: DatabaseSync; evidence: DatabaseSync; owner: Owner },
+	state?: {
+		usage: DatabaseSync;
+		evidence: DatabaseSync;
+		owner: Owner;
+		allowed?: () => boolean;
+	},
 ) {
 	const now = Date.now();
 	const { website, capture, repeat, id = randomUUID() } = options;
@@ -69,9 +74,11 @@ export async function runFixture(
 		},
 		signal,
 	);
-	if (store && audit) store.finish(audit, id, result, artifact, diagnostic);
+	let terminal = result;
+	if (state?.allowed && !state.allowed()) terminal = "cancelled";
+	if (store && audit) store.finish(audit, id, terminal, artifact, diagnostic);
 	return {
-		result,
+		result: terminal,
 		audit,
 		attempt: audit ? id : undefined,
 		diagnostic,

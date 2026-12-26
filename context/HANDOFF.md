@@ -1,16 +1,16 @@
-# Allvariant — Current handoff V16
+# Allvariant — Current handoff V17
 
-**I00 accepted · I01–I07 and P33 merged · I08 fixture final review passed**
+**I00 accepted · I01–I08 and P33 merged · I09 fixture implementation ready for review**
 
-I08 is on `i08/fixture-acquisition` from merged `223b277` (PR #9). See [D080](DECISIONS.md#d080--i08-fixture-acquisition-rehearsal), the [I08 evidence](PROGRESS.md#i08-fixture-acquisition-rehearsal) and the [consolidated blocker map](PROGRESS.md#deferred-blockers-by-milestone). The operator workspace adds scoped source review, abstention, local recipient preview, versioned rehearsal and durable opt-out. Existing I02–I07 and D077 isolation and authority still apply. Offline verification passed with 95 TypeScript and 12 Python tests, and the live two-capture fixture rehearsal passed.
+I09 is on `i09/fixture-pilot` from merged `6bfce62` (PR #10). See [D082](DECISIONS.md#d082--i09-fixture-pilot-commercial-boundaries), the [I09 verification record](PROGRESS.md#i09-fixture-pilot) and the [blocker map](PROGRESS.md#deferred-blockers-by-milestone). The local operator can record a synthetic agreement, quote, invoice and receipts. Explicit activation requires full payment and separate valid scope. The fixture permit allows one budgeted offline verification and an authorized in-process view of the exact approved report while scope and evidence remain valid.
 
-Final review is recorded in PR #10 and D081. Work stops before I09. Hosted R2, external prospect intake, live website execution, contact and publication remain gated. I09 requires separate authorization and its paid-scope prerequisites.
+The final local suite and the live QEMU verifier stage of `pnpm verify:i09` passed. Review the I09 branch before merging or starting I10. Real paid activation remains blocked on the catalog, agreements, jurisdiction and tax review, verified manual payment, signed testing authority, operational readiness and applicable hosted R2 gates.
 
 ## Start here
 
 - The cloud Git checkout contains the 65 supplied Markdown documents in their specified locations, plus safe root configuration templates. P33 is registered as a supplemental founder administration proposal. D062 records its place in the roadmap.
 - Restoration commit `bec6f6f` is in [PR #1](https://github.com/zaid5098/Allvariants-/pull/1). The GitHub tree matched every committed path, file mode and blob ID.
-- The founder accepted I00. See [progress](PROGRESS.md#i00-preflight--accepted) for the evidence and [deferred blockers by milestone](PROGRESS.md#deferred-blockers-by-milestone). I09–I13 remain unstarted.
+- The founder accepted I00. See [progress](PROGRESS.md#i00-preflight--accepted) for the evidence and [deferred blockers by milestone](PROGRESS.md#deferred-blockers-by-milestone). I10–I13 remain unstarted.
 - Load root AGENTS, this section, the applicable current decisions and one [task route](TASK_ROUTES.md). Open only the matching P31/P32 sections and linked domain contracts. Skip archived handoffs for current instructions.
 
 ## Product direction and constraints

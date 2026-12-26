@@ -1,10 +1,10 @@
 # Allvariant — Current handoff V16
 
-**I00 accepted · I01–I06 and P33 merged · I07 local review pending**
+**I00 accepted · I01–I06 and P33 merged · I07 local final review passed**
 
-I07 is on `i07/local-private-contracts` from merged main `338043d` (PR #8). See [D078](DECISIONS.md#d078--i07-local-private-delivery-contract) and [verification](PROGRESS.md#i07-local-private-delivery-contracts). Local grants and sessions bind an exact approved redacted fixture snapshot to a scoped operator and expire or revoke independently of browser runs. The adapter has no transport listener. Final local verification passed with 92 TypeScript and 12 Python tests. P33 and operator runtime boundaries remain unchanged under D077.
+I07 is on `i07/local-private-contracts` from merged main `338043d` (PR #8). See [D078](DECISIONS.md#d078--i07-local-private-delivery-contract) and [verification](PROGRESS.md#i07-local-private-delivery-contracts). Local grants and sessions bind an exact approved redacted fixture snapshot to a scoped operator and expire or revoke independently of browser runs. The adapter has no transport listener. Final local verification passed with 94 TypeScript and 12 Python tests. P33 and operator runtime boundaries remain unchanged under D077.
 
-Hosted R2 remains blocked pending actual provider identity/MFA, private transport, redirect and egress isolation, verified storage and lifecycle, backup/restore and rollback reconciliation, and measured commercial and cost caps. Visual screenshot redaction, private asset delivery, audience-specific access and external publication remain gated. Review this work before merging or beginning I08.
+Hosted R2 remains blocked pending actual provider identity/MFA, private transport, redirect and egress isolation, verified storage and lifecycle, backup/restore and rollback reconciliation, and measured commercial and cost caps. Visual screenshot redaction, private asset delivery, audience-specific access and external publication remain gated. Final review is recorded in PR #9 and D079. Any I08 work requires separate authorization and must honor the hosted R2 gates.
 
 ## Start here
 

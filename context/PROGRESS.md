@@ -6,12 +6,17 @@
 
 ## I07 local private delivery contracts
 
-**LOCAL REVIEW PENDING · HOSTED R2 BLOCKED** · Branch `i07/local-private-contracts` from merged `338043d`. P11/P25, P16–P21 and P27–P32 govern AV-A10/N01/N02/N05/N08. See D071, D077 and D078.
+**LOCAL FINAL REVIEW PASSED · HOSTED R2 BLOCKED** · Branch `i07/local-private-contracts` from merged `338043d`. P11/P25, P16–P21 and P27–P32 govern AV-A10/N01/N02/N05/N08. See D071, D077 and D078.
 
 - The in-process SQLite adapter binds single-use digest-only grants and short sessions to current exact I05 approval, fixture scope and retention. Shared views reuse the existing safe HTML projection and revalidate evidence and grant state. The scoped operator verifier and independent sharing switch gate delivery, and a minimal structured journal records issuance, exchange and revocation. No listener, recipient UI, operator publication button, artifact endpoint or export endpoint was added.
 - Local lifecycle checks cover stale and revoked grants, report revocation or missing evidence, credential expiry, scoped row purge and fresh-instance restore denial. The maintenance contract was exercised only on disposable fixture databases. Source and report row deletion does not establish privacy erasure from SQLite files or backups. A hosted scheduler and backup aging/tombstone reconciliation are still required.
 - Final `pnpm verify:i07` exited 0 with 92 TypeScript and 12 Python tests, plus source scan, lint, module boundaries, format, typecheck, build and the disabled-runner smoke. The three I07 security tests exercised exact renderer parity, unauthorized founder/operator inputs, cross-snapshot and cross-tenant denial, expiry, kill switch, revocation, no dispatch tables on read, credential-free logs, retention and SQLite backup restoration into a new instance. The live QEMU path was outside this contract change and was not rerun.
 - Local renderer and SQLite integration parity were exercised. Hosted adapter parity, provider identity/MFA, protected key storage, private transport, network isolation across destinations and redirects, runtime resource/budget enforcement, backup/rollback and commercial terms have no new provider evidence. Screenshot redaction, named-recipient sharing, private assets and external publication remain gated. Existing QEMU fixture isolation and D077 authority are preserved. I08 remains unstarted.
+
+### I07 final review
+
+- PR #9 and D079 record the final review. The supported restore procedure retires old adapters, closes their database and opens a fresh epoch. Expiry uses an observed time high-water mark. Credentials with less than one second remaining cannot be redeemed.
+- `pnpm verify:i07` exited 0 with 94 TypeScript and 12 Python tests. Regressions covered competing in-process redemption calls, transaction rollback if the audit write fails, clock rollback, retired adapters and fresh-epoch backup restore. GitHub reported no required checks. Hosted concurrency, live provider isolation, identity, redaction, restore and scheduled retention remain unverified. I08 remains unstarted.
 
 ## P33 local founder read view
 

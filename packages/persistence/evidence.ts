@@ -22,7 +22,7 @@ type Attempt = {
 	outcome: string | null;
 	diagnostic: string | null;
 };
-const ttl = 7 * 86400000;
+export const evidenceRetentionMs = 7 * 86400000;
 const reasonCodes = {
 	confirm: ["fixture-expectation-checked"],
 	dismiss: ["expected-behavior", "insufficient-corroboration"],
@@ -112,7 +112,7 @@ export function evidenceStore(
 			stored.attempt !== attempt.id ||
 			stored.revision !== attempt.revision ||
 			stored.capturedAt !== attempt.finished ||
-			stored.expiresAt !== stored.capturedAt + ttl ||
+			stored.expiresAt !== stored.capturedAt + evidenceRetentionMs ||
 			JSON.stringify(stored.owner) !== JSON.stringify(keys) ||
 			clock() >= stored.expiresAt
 		)
@@ -258,7 +258,7 @@ export function evidenceStore(
 						attempt: id,
 						revision: row.revision,
 						capturedAt: finished,
-						expiresAt: finished + ttl,
+						expiresAt: finished + evidenceRetentionMs,
 						capture,
 					});
 					db.prepare("INSERT INTO i04_artifact VALUES(?,?,?,?,?,?,?)").run(

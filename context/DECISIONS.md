@@ -263,3 +263,17 @@ Project only counts, bounded scoped jobs and allowlisted diagnostics, usage and 
 Bind founder mode to `127.0.0.2` and operator mode to `127.0.0.1`. Cookies are host-scoped across ports, so the separate host address complements D076's distinct cookie namespace and role. Require the exact bound address and origin. Hide authenticated content on navigation away and require server reauthorization on a persisted history restore. The private local OS account remains the trust boundary.
 
 Keep P33's full roadmap. I07 gates hosted identity, MFA, revocation and transport. I09 owns pilot commercial actions, I11 durable operations and monitoring, and I12 tenant and recurring plan controls. Support, security/privacy actions, settings, billing/refunds, delegated access and exports require their owning service, scoped authorization and applicable review before release. Interactive reflow, keyboard, assistive technology and browser history restoration require browser validation.
+
+## D078 — I07 local private delivery contract
+
+Implement an in-process SQLite fixture adapter without a listener, operator UI publication action, execution dependency or provider. Require an explicit local environment identity, a trusted scoped operator verifier, the sharing kill switch and the exact current I05 approval digest. Reuse the I05 evidence and approval transaction for issue, exchange and delivery. No caller-provided ownership or role grants authority. D077 founder and operator boundaries remain in force.
+
+Use digest-only, single-use fixture grants with a seven-day default, fourteen-day cap and shorter snapshot/evidence expiry. Exchange for a digest-only session of at most fifteen minutes and a clean location. Revalidate grant, session, tenant/project/property, exact snapshot and source evidence on each view. Use private no-store, noindex, no-referrer and restrictive content headers. Deliver sanitized HTML only. Separate audit events hold scoped IDs, normalized actors, action and time. Disable delivery through the kill switch while retaining revocation and authorized maintenance.
+
+Expire access at read time, reclaim expired delivery rows on authorized use, and provide a separate scoped maintenance contract for expired source and report rows. Keep attempt and review history. Local row deletion is distinct from physical erasure, backup aging and scheduled provider retention. Restore only into a fresh instance with an in-memory delivery epoch so older grants and sessions cannot resume. Provider restore still requires authority, retention and tombstone reconciliation before reopening access.
+
+## D079 — I07 final local security review
+
+Retire every existing delivery adapter and close its database before restoring a fixture backup. Retirement is irreversible for that adapter. Start a fresh adapter with a new delivery epoch before reopening access. Hot database replacement is unsupported. Use a per-instance time high-water mark so an observed backward clock step cannot extend a credential. Decline redemption when less than one full second remains. Redemption, session creation and the audit event commit together.
+
+These local checks do not satisfy hosted R2 identity, egress, private transport, secure storage, redaction, scheduled purge, recovery reconciliation or cost gates. I08 fixture-local work requires separate authorization. External execution and publication remain blocked by the existing release gates.

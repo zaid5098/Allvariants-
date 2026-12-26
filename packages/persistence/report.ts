@@ -1,7 +1,12 @@
 import { createHash } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
 import { approvedReport, reportProjection } from "../contracts/report.js";
-import { evidenceStore, type Owner, requireId } from "./evidence.js";
+import {
+	evidenceRetentionMs,
+	evidenceStore,
+	type Owner,
+	requireId,
+} from "./evidence.js";
 
 const hash = (text: string) => createHash("sha256").update(text).digest("hex");
 type Audit = ReturnType<ReturnType<typeof evidenceStore>["read"]>;
@@ -87,7 +92,7 @@ function projection(view: Audit, exportsAllowed: boolean) {
 		outcome: latest.outcome,
 		observedAt: latest.finished,
 		expiresAt: Math.min(
-			latest.finished + 7 * 86400000,
+			latest.finished + evidenceRetentionMs,
 			...manifests.map((item) => item.expiresAt),
 		),
 		scope:
@@ -159,6 +164,41 @@ export function reports(db: DatabaseSync, owner: Owner, clock = Date.now) {
 				"SELECT audit,body,digest FROM i05_report WHERE tenant=? AND project=? AND property=? AND id=?",
 			)
 			.get(...keys, id);
+	function withApproved<T>(
+		id: string,
+		exporting: boolean,
+		use: (report: ReturnType<typeof approvedReport.parse>) => T,
+	) {
+		requireId(id);
+		const index = lookup(id);
+		if (typeof index?.audit !== "string") throw Error("Report unavailable");
+		return evidence.withRead(index.audit, (view) => {
+			const row = lookup(id);
+			if (
+				!row ||
+				row.audit !== view.audit ||
+				typeof row.body !== "string" ||
+				hash(row.body) !== row.digest ||
+				db
+					.prepare(
+						"SELECT 1 FROM i05_revocation WHERE tenant=? AND project=? AND property=? AND id=?",
+					)
+					.get(...keys, id)
+			)
+				throw Error("Report unavailable");
+			const stored = approvedReport.parse(JSON.parse(row.body));
+			if (
+				stored.id !== id ||
+				stored.content.audit !== view.audit ||
+				hash(JSON.stringify(stored.content)) !== stored.contentDigest ||
+				hash(JSON.stringify(content(view, stored.content.exportsAllowed))) !==
+					stored.contentDigest ||
+				(exporting && !stored.content.exportsAllowed)
+			)
+				throw Error("Report unavailable");
+			return use(stored);
+		});
+	}
 	return {
 		ids(audit: string) {
 			requireId(audit);
@@ -230,36 +270,9 @@ export function reports(db: DatabaseSync, owner: Owner, clock = Date.now) {
 				return record;
 			});
 		},
+		withApproved,
 		read(id: string, exporting: boolean) {
-			requireId(id);
-			const index = lookup(id);
-			if (typeof index?.audit !== "string") throw Error("Report unavailable");
-			return evidence.withRead(index.audit, (view) => {
-				const row = lookup(id);
-				if (
-					!row ||
-					row.audit !== view.audit ||
-					typeof row.body !== "string" ||
-					hash(row.body) !== row.digest ||
-					db
-						.prepare(
-							"SELECT 1 FROM i05_revocation WHERE tenant=? AND project=? AND property=? AND id=?",
-						)
-						.get(...keys, id)
-				)
-					throw Error("Report unavailable");
-				const stored = approvedReport.parse(JSON.parse(row.body));
-				if (
-					stored.id !== id ||
-					stored.content.audit !== view.audit ||
-					hash(JSON.stringify(stored.content)) !== stored.contentDigest ||
-					hash(JSON.stringify(content(view, stored.content.exportsAllowed))) !==
-						stored.contentDigest ||
-					(exporting && !stored.content.exportsAllowed)
-				)
-					throw Error("Report unavailable");
-				return stored;
-			});
+			return withApproved(id, exporting, (record) => record);
 		},
 		revoke(id: string, actor: string) {
 			requireId(id);

@@ -38,3 +38,22 @@ export function fixtureOwner() {
 export function localEvidence(db: DatabaseSync) {
 	return evidenceStore(db, fixtureOwner());
 }
+
+// Review builds before the evidence marker stored the binding only in the operator ledger.
+export function wasPilotRun(audit: string) {
+	if (
+		!lstatSync(".allvariant-data/fixture-operator.sqlite", {
+			throwIfNoEntry: false,
+		})
+	)
+		return false;
+	using operator = openState("fixture-operator", true);
+	return !!(
+		operator
+			.prepare(
+				"SELECT 1 FROM sqlite_schema WHERE type='table' AND name='i09_reservation'",
+			)
+			.get() &&
+		operator.prepare("SELECT 1 FROM i09_reservation WHERE run=?").get(audit)
+	);
+}

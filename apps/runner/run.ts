@@ -9,7 +9,7 @@ import {
 } from "../../packages/persistence/evidence.js";
 import { metered } from "../../packages/persistence/reservations.js";
 import { qemu } from "./qemu.js";
-import { fixtureOwner, openState } from "./state.js";
+import { fixtureOwner, openState, wasPilotRun } from "./state.js";
 
 export const fixtureReservationMs = 710000;
 
@@ -17,7 +17,12 @@ export async function runFixture(
 	config: ReturnType<typeof runnerConfig.parse>,
 	options: { website: boolean; capture: boolean; repeat?: string; id?: string },
 	signal: AbortSignal,
-	state?: { usage: DatabaseSync; evidence: DatabaseSync; owner: Owner },
+	state?: {
+		usage: DatabaseSync;
+		evidence: DatabaseSync;
+		owner: Owner;
+		settlePilot?: (finish: (authorized: boolean) => string) => string;
+	},
 ) {
 	const now = Date.now();
 	const { website, capture, repeat, id = randomUUID() } = options;
@@ -28,7 +33,9 @@ export async function runFixture(
 	const evidenceDb = capture ? (state?.evidence ?? local) : undefined;
 	const store =
 		evidenceDb && evidenceStore(evidenceDb, state?.owner ?? fixtureOwner());
-	const audit = store?.begin(id, repeat);
+	if (!state && repeat && wasPilotRun(repeat))
+		throw Error("Pilot verification cannot use a generic repeat");
+	const audit = store?.begin(id, repeat, !!state?.settlePilot);
 
 	let artifact: FixtureEvidence | undefined;
 	const usage = state?.usage ?? db;
@@ -69,9 +76,16 @@ export async function runFixture(
 		},
 		signal,
 	);
-	if (store && audit) store.finish(audit, id, result, artifact, diagnostic);
+	const finish = (authorized: boolean) => {
+		const outcome = authorized ? result : "cancelled";
+		if (store && audit) store.finish(audit, id, outcome, artifact, diagnostic);
+		return outcome;
+	};
+	const terminal = state?.settlePilot
+		? state.settlePilot((authorized) => finish(authorized && !signal.aborted))
+		: finish(true);
 	return {
-		result,
+		result: terminal,
 		audit,
 		attempt: audit ? id : undefined,
 		diagnostic,

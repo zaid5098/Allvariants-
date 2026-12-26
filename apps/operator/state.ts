@@ -136,6 +136,7 @@ export function operatorState(
 		},
 		job,
 		active,
+		transaction,
 		jobs() {
 			return db
 				.prepare(`SELECT id,repeat,audit,started,finished,cancelled,outcome,diagnostic FROM i06_job WHERE scope=?

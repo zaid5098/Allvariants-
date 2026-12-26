@@ -80,6 +80,9 @@ function signedOut() {
 	retryRun = undefined;
 	lastSummary = lastJobs = lastProspects = "";
 	lastAcquisition = "";
+	lastPilots = "";
+	find("pilot-list").replaceChildren();
+	find("pilot-quote").replaceChildren();
 	find("acquisition-list").replaceChildren();
 	find("workspace").hidden = true;
 	find("sign-out").hidden = true;
@@ -336,6 +339,247 @@ function renderAcquisition(view) {
 	list.replaceChildren(...content);
 	if (hadFocus) find("acquisition-title").focus();
 }
+let lastPilots = "";
+function pilotForm(title, fields, submit) {
+	const form = create("form");
+	for (const [name, label, type] of fields) {
+		const input = create("input");
+		input.name = name;
+		input.type = type;
+		input.required = true;
+		if (type === "text") {
+			input.pattern = "fixture-[a-z0-9-]{1,40}";
+			input.maxLength = 48;
+			input.placeholder = "fixture-reference";
+		}
+		if (type === "number") {
+			input.min = "1";
+			input.step = "1";
+		}
+		form.append(create("label", null, document.createTextNode(label), input));
+	}
+	const action = create("button", title);
+	action.type = "submit";
+	form.append(action);
+	form.addEventListener("submit", async (event) => {
+		event.preventDefault();
+		const values = Object.fromEntries(new FormData(form));
+		const result = await submit(values, action);
+		if (result) form.reset();
+	});
+	return form;
+}
+const timestamp = (value) => new Date(value).getTime();
+function renderPilots(pilots, executionBlocked) {
+	const data = JSON.stringify([pilots, executionBlocked]);
+	if (data === lastPilots) return;
+	lastPilots = data;
+	const list = find("pilot-list");
+	const hadFocus = list.contains(document.activeElement);
+	if (!find("pilot-quote").childElementCount) {
+		find("pilot-quote").append(
+			disclosure(
+				"Record a synthetic quote",
+				pilotForm(
+					"Record fixture quote",
+					[
+						["quote", "Synthetic quote reference", "text"],
+						["agreement", "Synthetic agreement reference", "text"],
+						["total", "Test amount (USD cents)", "number"],
+						["expires", "Quote expiry (local time)", "datetime-local"],
+					],
+					(row, button) =>
+						mutate(
+							{
+								action: "pilot-quote",
+								id: crypto.randomUUID(),
+								quote: row.quote,
+								agreement: row.agreement,
+								totalCents: Number(row.total),
+								expires: timestamp(row.expires),
+							},
+							"Fixture quote recorded.",
+							button,
+						),
+				),
+			),
+		);
+	}
+	list.replaceChildren(
+		...(pilots.length
+			? pilots.map((pilot) => {
+					const card = create(
+						"article",
+						null,
+						create("h3", pilot.quote),
+						labeledValues({
+							"Fixture state": pilot.state,
+							"Plan assignment": `${pilot.plan} · ${pilot.catalog}`,
+							"Invoice reference": pilot.invoice ?? "Pending",
+							"Payment status": `${pilot.payment}${pilot.overdue ? " · overdue" : ""}`,
+							"Synthetic amount": `${pilot.received} / ${pilot.totalCents} USD cents recorded`,
+							"Testing scope": pilot.authorized
+								? "Authorized offline fixture"
+								: "Held or unavailable",
+							"Service expiry": time(pilot.ends),
+							"Verification job": pilot.run ?? "Unused",
+							"Meter outcome": pilot.meter?.outcome ?? "Unavailable",
+							"Host meter":
+								pilot.meter?.elapsed == null
+									? "Unavailable"
+									: `${seconds(pilot.meter.elapsed)} s`,
+							"Retained evidence":
+								pilot.retainedEvidenceBytes == null
+									? "Unavailable"
+									: `${pilot.retainedEvidenceBytes} bytes`,
+							"Operator effort":
+								pilot.operatorMinutes == null
+									? "Unavailable"
+									: `${pilot.operatorMinutes} min`,
+						}),
+					);
+					const submit = (action, fields, element) =>
+						mutate(
+							{ action, id: pilot.id, ...fields },
+							"Fixture pilot record updated.",
+							element,
+						);
+					if (!pilot.invoice && pilot.state === "held")
+						card.append(
+							disclosure(
+								"Record invoice reference",
+								pilotForm(
+									"Record fixture invoice",
+									[
+										["invoice", "Synthetic invoice reference", "text"],
+										["due", "Due date (local time)", "datetime-local"],
+									],
+									(row, element) =>
+										submit(
+											"pilot-invoice",
+											{ invoice: row.invoice, due: timestamp(row.due) },
+											element,
+										),
+								),
+							),
+						);
+					if (pilot.invoice && pilot.received < pilot.totalCents)
+						card.append(
+							disclosure(
+								"Record simulated receipt",
+								pilotForm(
+									"Record fixture receipt",
+									[
+										["receipt", "Synthetic receipt reference", "text"],
+										["amount", "Received fixture amount (USD cents)", "number"],
+									],
+									(row, element) =>
+										submit(
+											"pilot-payment",
+											{
+												invoice: pilot.invoice,
+												receipt: row.receipt,
+												cents: Number(row.amount),
+											},
+											element,
+										),
+								),
+							),
+						);
+					if (!pilot.scope && pilot.state === "held")
+						card.append(
+							disclosure(
+								"Record independent testing authorization",
+								pilotForm(
+									"Record fixture scope",
+									[
+										[
+											"authorization",
+											"Synthetic authorization reference",
+											"text",
+										],
+										[
+											"expires",
+											"Authorization expiry (local time)",
+											"datetime-local",
+										],
+									],
+									(row, element) =>
+										submit(
+											"pilot-authorize",
+											{
+												authorization: row.authorization,
+												expires: timestamp(row.expires),
+												recipe: "fixture-navigation-and-image-v1",
+												secretRef: null,
+											},
+											element,
+										),
+								),
+							),
+						);
+					if (pilot.state === "held" && !pilot.ends)
+						card.append(
+							button(
+								"Activate fixture rehearsal",
+								() => {
+									if (
+										confirm(
+											"Start this synthetic service window? No paid service or automatic renewal is enabled.",
+										)
+									)
+										submit("pilot-activate", {});
+								},
+								pilot.payment !== "confirmed" || !pilot.authorized,
+							),
+						);
+					if (pilot.state === "fixture-active" && !pilot.run)
+						card.append(
+							button(
+								"Request offline pilot verification",
+								() => {
+									if (
+										confirm(
+											"Reserve one verification occurrence against the shared offline fixture budget?",
+										)
+									)
+										submit("pilot-run", { key: crypto.randomUUID() });
+								},
+								executionBlocked,
+							),
+						);
+					if (pilot.state !== "revoked")
+						card.append(
+							button("Revoke fixture scope", () => {
+								if (
+									confirm(
+										"Revoke this fixture scope and stop its verification and viewer access?",
+									)
+								)
+									submit("pilot-revoke", {});
+							}),
+						);
+					card.append(
+						disclosure(
+							"Record operator effort",
+							pilotForm(
+								"Record fixture effort",
+								[["minutes", "Observed operator effort (minutes)", "number"]],
+								(row, element) =>
+									submit(
+										"pilot-effort",
+										{ key: crypto.randomUUID(), minutes: Number(row.minutes) },
+										element,
+									),
+							),
+						),
+					);
+					return card;
+				})
+			: [line("No synthetic quotes recorded.")]),
+	);
+	if (hadFocus) find("pilot-title").focus();
+}
 async function loadSummary(manual = false) {
 	if (activeRead) return;
 	activeRead = true;
@@ -353,6 +597,7 @@ async function loadSummary(manual = false) {
 			view.blocked ??
 			"Fixture requests available, subject to isolated preflight.";
 		renderAcquisition(view.acquisition);
+		renderPilots(view.pilots, !!view.blocked);
 		const { budget, fixture } = view;
 		const summary = JSON.stringify([budget, fixture]);
 		if (summary !== lastSummary) {

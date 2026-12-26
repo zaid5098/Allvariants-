@@ -31,6 +31,7 @@
 		"verify:i03": "pnpm verify && bash -o pipefail -c \"node --env-file=db/seeds/runner.env dist/apps/runner/fixture.js --website-checks | node scripts/verify-website.mjs\"",
 		"verify:i06": "pnpm verify && node --env-file=db/seeds/runner.env scripts/verify-operator.mjs",
 		"verify:i07": "pnpm verify",
+		"verify:i09": "pnpm verify && node --env-file=db/seeds/runner.env scripts/verify-operator.mjs --pilot",
 		"verify:i08": "pnpm verify && node --env-file=db/seeds/runner.env scripts/verify-operator.mjs --acquisition"
 	},
 	"dependencies": {

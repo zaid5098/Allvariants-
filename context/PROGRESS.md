@@ -6,13 +6,18 @@
 
 ## I08 fixture acquisition rehearsal
 
-**LOCAL REVIEW PENDING · HOSTED R2 BLOCKED** · Branch `i08/fixture-acquisition` from merged `223b277` (PR #9). D080 covers AV-A12/A13/N10 and the P06–P11, B06, P22/P23, P27/P28 and P31/P32 fixture gates.
+**LOCAL FINAL REVIEW PASSED · HOSTED R2 BLOCKED** · Branch `i08/fixture-acquisition` from merged `223b277` (PR #9). D080 covers AV-A12/A13/N10 and the P06–P11, B06, P22/P23, P27/P28 and P31/P32 fixture gates.
 
 - The operator workspace records reviewed manual synthetic sources, scoped rehearsal cases, exact report refs, an honest abstention, versioned outreach rehearsal and immediate fixture-host opt-out. A prospect source never authorizes target execution. The rehearsal uses no network target or send channel and records a rehearsal event only. Existing fixed QEMU fixture execution uses the unchanged I02 budget and isolation path.
 - Recipient rehearsal renders redacted HTML from I05 through an in-process I07 exchange. The adapter revokes its grant before the HTML response and checks eligibility again before delivery. Report revocation, expiry, withdrawn sources, suppression and revoked cases deny fresh preview and draft access. Existing material already viewed cannot be recalled.
 - Shared Chrome at 1200 CSS px exercised keyboard sign-in, sample import, source review and abstention in a disposable fixture workspace. No horizontal page overflow was observed. Full responsive, screen-reader, and corrected focus restoration checks remain unverified.
 
 - `pnpm verify` exited 0 with 95 TypeScript and 12 Python tests, including the existing security regressions. The final targeted acquisition test and Biome check also passed. The live second stage of `pnpm verify:i08` exited 0. Offline QEMU captures took 186,546 and 143,731 host ms, with 330,146 ms settled and zero outstanding reservations. One fixture finding was independently corroborated and approved under digest `0d1328dfe279f029e73646ce975b2577c12cb47c22a0bd44dae5722eaa18b894`. The authenticated workflow exercised preview, manual rehearsal, revocation, abstention and opt-out. Delivery credentials never reached the browser. The offline suite additionally tested withdrawal, tenant separation, deduplication, invalid inputs and candidate-only abstention.
+
+### I08 final review
+
+- PR #10 and D081 record the exact-template-version gate. The final `pnpm verify` passed with 95 TypeScript and 12 Python tests, including the regression that denies a stale template across draft, preview and rehearsal. Prior two-capture QEMU and authenticated rehearsal evidence remains applicable. No repeat live capture or hosted CI was needed. GitHub reported no required checks.
+- Reviewed scoped source provenance, current confirmed evidence, no-send routing, private preview grant revocation and alias/withdrawal suppression. External recipient authorization, full accessibility coverage and the hosted R2 gates remain outstanding. I09 fixture-local work is ready for separate authorization. Paid activation remains blocked on its own gates.
 
 ## I07 local private delivery contracts
 

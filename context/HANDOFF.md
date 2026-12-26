@@ -1,10 +1,10 @@
 # Allvariant — Current handoff V16
 
-**I00 accepted · I01–I07 and P33 merged · I08 fixture review pending**
+**I00 accepted · I01–I07 and P33 merged · I08 fixture final review passed**
 
 I08 is on `i08/fixture-acquisition` from merged `223b277` (PR #9). See [D080](DECISIONS.md#d080--i08-fixture-acquisition-rehearsal), the [I08 evidence](PROGRESS.md#i08-fixture-acquisition-rehearsal) and the [consolidated blocker map](PROGRESS.md#deferred-blockers-by-milestone). The operator workspace adds scoped source review, abstention, local recipient preview, versioned rehearsal and durable opt-out. Existing I02–I07 and D077 isolation and authority still apply. Offline verification passed with 95 TypeScript and 12 Python tests, and the live two-capture fixture rehearsal passed.
 
-Stop for I08 review before any merge or I09. Hosted R2, external prospect intake, live website execution, contact and publication remain gated. I09 requires separate authorization and its paid-scope prerequisites.
+Final review is recorded in PR #10 and D081. Work stops before I09. Hosted R2, external prospect intake, live website execution, contact and publication remain gated. I09 requires separate authorization and its paid-scope prerequisites.
 
 ## Start here
 

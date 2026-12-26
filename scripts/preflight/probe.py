@@ -64,11 +64,18 @@ website_responses = {
     "/healthy": 200, "/missing": 404, "/expected": 302, "/landing": 200,
     "/challenge": 403, "/slow": 200, "/image": 200, "/missing-image": 404,
 }
+if website and "avfixed=1" in Path("/proc/cmdline").read_text().split():
+    website_responses.update({"/missing": 200, "/missing-image": 200})
 observation = None
 if website:
     paths.update(website_responses)
 if integrated:
     paths.update({"/gate", "/complete"} if website else {"/gate", "/check", "/complete"})
+
+
+def emit(line):
+    # One write per record. The HTTP fixture serves several permitted paths concurrently.
+    os.write(sys.stdout.fileno(), (line + "\n").encode("ascii"))
 
 
 def reserve(path, host):
@@ -116,8 +123,8 @@ class Fixture(http.server.BaseHTTPRequestHandler):
             except ValueError:
                 self.send_error(403)
                 return
+        emit(f"GET {self.server.server_port} {self.path}")
         hits.append((self.server.server_port, self.path))
-        print("GET", self.server.server_port, self.path, flush=True)
         if self.path == "/redirect":
             self.send_response(302)
             self.send_header("Location", "http://127.0.0.1:8082/redirected")
@@ -130,7 +137,7 @@ class Fixture(http.server.BaseHTTPRequestHandler):
             return
         self.send_response(status)
         if website and self.path in website_responses:
-            print("SERVED", self.path, status, flush=True)
+            emit(f"SERVED {self.path} {status}")
         if website and self.path == "/expected":
             self.send_header("Location", "/landing")
         if website and self.path == "/challenge":
@@ -159,7 +166,7 @@ class Fixture(http.server.BaseHTTPRequestHandler):
                     })();
                 </script>""")
 
-        if website and self.path == "/image":
+        if website and self.path in {"/image", "/missing-image"} and status == 200:
             self.wfile.write(b'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><rect width="16" height="16"/></svg>')
 
     def send_error(self, code, *args):
@@ -208,7 +215,7 @@ def sandboxed_renderer():
                 and int(status["Seccomp"]) == 2 and int(status["NoNewPrivs"]) == 1
                 and int(status["CapEff"], 16) == 0
             ):
-                print("renderer", pid, "uid=10001 seccomp=2 nnp=1 caps=0 separate user,pid,net")
+                emit(f"renderer {pid} uid=10001 seccomp=2 nnp=1 caps=0 separate user,pid,net")
                 return True
         except FileNotFoundError:
             continue
@@ -248,12 +255,12 @@ def main():
             if failure.is_set():
                 raise RuntimeError("fixture policy denied")
             if step % 30 == 0:
-                print("Waiting for browser", step, flush=True)
+                emit(f"Waiting for browser {step}")
             if (8080, "/allowed") in hits and (8080, "/redirect") in hits:
                 if connection_evidence() and sandboxed_renderer():
                     if integrated and not release.is_set():
                         assert all(port == 8080 or path == "/before" for port, path in hits)
-                        print("LIVE GATE PASS")
+                        emit("LIVE GATE PASS")
                         release.set()
                     if (not integrated or (8080, "/complete") in hits) and not paths:
                         break

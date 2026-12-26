@@ -32,6 +32,7 @@
 		"verify:i06": "pnpm verify && node --env-file=db/seeds/runner.env scripts/verify-operator.mjs",
 		"verify:i07": "pnpm verify",
 		"verify:i09": "pnpm verify && node --env-file=db/seeds/runner.env scripts/verify-operator.mjs --pilot",
+		"verify:i10": "pnpm verify && node --env-file=db/seeds/runner.env scripts/verify-operator.mjs --closeout",
 		"verify:i08": "pnpm verify && node --env-file=db/seeds/runner.env scripts/verify-operator.mjs --acquisition"
 	},
 	"dependencies": {

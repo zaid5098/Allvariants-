@@ -9,7 +9,7 @@ flock -n -E 75 9
 if [[ $# == 0 ]]; then
     work=$(mktemp -d /tmp/av-preflight.XXXXXXXX)
 else
-    [[ $# == 2 && ( $1 == fixture || $1 == website ) && $2 =~ ^/tmp/av-preflight\.[a-zA-Z0-9]+$ ]]
+    [[ $# == 2 && ( $1 == fixture || $1 == website || $1 == website-fixed ) && $2 =~ ^/tmp/av-preflight\.[a-zA-Z0-9]+$ ]]
     work=$2
     mkdir -m 700 "$work"
 fi

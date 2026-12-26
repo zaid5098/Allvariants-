@@ -11,7 +11,10 @@ import { fixtureOwner, openState } from "../dist/apps/runner/state.js";
 
 const acquisition =
 	process.argv.length === 3 && process.argv[2] === "--acquisition";
-const pilotMode = process.argv.length === 3 && process.argv[2] === "--pilot";
+const closeoutMode =
+	process.argv.length === 3 && process.argv[2] === "--closeout";
+const pilotMode =
+	closeoutMode || (process.argv.length === 3 && process.argv[2] === "--pilot");
 assert(process.argv.length === 2 || acquisition || pilotMode);
 const root = process.cwd();
 const dir = mkdtempSync(join(tmpdir(), "i06-live-"));
@@ -67,10 +70,10 @@ try {
 		const rows = JSON.parse(readFileSync("db/seeds/prospects.json", "utf8"));
 		const imported = await post({ action: "import", rows });
 		assert.equal(imported.prospects.length, 1);
-		async function run(repeat, pilot) {
+		async function run(repeat, pilot, action = "pilot-run", fields = {}) {
 			const key = randomUUID();
 			const submission = pilot
-				? { action: "pilot-run", id: pilot, key }
+				? { action, id: pilot, key, ...fields }
 				: { action: "run", key, repeat };
 			assert.equal((await post(submission)).id, key);
 			assert.equal((await post(submission)).id, key);
@@ -133,45 +136,130 @@ try {
 			await submit("pilot-activate");
 			const first = await run(null, pilotId);
 			await submit("pilot-run", { key: randomUUID() }, 409);
-			const { draft, digest } = await post({
-				action: "draft",
-				audit: first.audit,
-				exports: false,
-			});
-			assert.equal(draft.issues.length, 0);
-			assert(draft.coverage.passed > 0);
-			assert(draft.coverage.unconfirmed > 0);
-			const approved = await post({
-				action: "approve",
-				audit: first.audit,
-				revision: 1,
-				digest,
-				exports: false,
-			});
-			assert.match(
-				service.pilotReport(viewer, pilotId, approved.id),
-				/No confirmed issues in the sampled coverage/,
-			);
-			assert.throws(() => service.pilotReport(undefined, pilotId, approved.id));
-			await submit("pilot-effort", { key: randomUUID(), minutes: 1 });
-			const view = (await (await read("/api/workspace")).json()).pilots[0];
-			assert(view.meter.elapsed > 0);
-			assert(view.retainedEvidenceBytes > 0);
-			assert.equal(view.operatorMinutes, 1);
-			await submit("pilot-revoke");
-			assert.throws(() => service.pilotReport(viewer, pilotId, approved.id));
-			await submit("pilot-run", { key: randomUUID() }, 409);
-			console.log(
-				JSON.stringify({
-					fixture: "I09 offline QEMU",
-					first,
-					coverage: draft.coverage,
-					meter: view.meter,
-					evidenceBytes: view.retainedEvidenceBytes,
-					fixtureOperatorMinutes: view.operatorMinutes,
-					revocation: "verified",
-				}),
-			);
+			if (closeoutMode) {
+				await post(
+					{ action: "run", key: randomUUID(), repeat: first.audit },
+					409,
+				);
+				const corroboration = await run(null, pilotId, "pilot-corroborate");
+				assert.equal(corroboration.audit, first.audit);
+				await post({
+					action: "review",
+					audit: first.audit,
+					target: "/missing",
+					revision: 2,
+					sequence: 0,
+					decision: "confirm",
+					reason: "fixture-expectation-checked",
+				});
+				const original = await post({
+					action: "draft",
+					audit: first.audit,
+					exports: true,
+				});
+				assert.equal(original.draft.issues.length, 1);
+				const approved = await post({
+					action: "approve",
+					audit: first.audit,
+					revision: 2,
+					digest: original.digest,
+					exports: true,
+				});
+				const fields = {
+					report: approved.id,
+					digest: original.digest,
+					target: "/missing",
+					build: "fixed",
+				};
+				await submit(
+					"pilot-retest",
+					{ ...fields, key: randomUUID(), digest: "a".repeat(64) },
+					409,
+				);
+				const after = await run(null, pilotId, "pilot-retest", fields);
+				assert.notEqual(after.audit, first.audit);
+				const closing = await submit("pilot-close-draft", {
+					report: approved.id,
+				});
+				assert.equal(closing.content.issues[0].status, "resolved");
+				assert.equal(closing.content.issues[0].retests[0].result, "pass");
+				assert.equal(closing.content.issues[0].originalEvidence.length, 2);
+				assert.match(
+					service.pilotReport(viewer, pilotId, approved.id),
+					/Fixture details link returns 404/,
+				);
+				await submit("pilot-close", {
+					report: approved.id,
+					digest: closing.digest,
+				});
+				assert.throws(() => service.pilotReport(viewer, pilotId, approved.id));
+				await submit("pilot-retest", { ...fields, key: randomUUID() }, 409);
+				const exported = await submit("pilot-close-export", { format: "json" });
+				assert.equal(exported.digest, closing.digest);
+				assert.deepEqual(JSON.parse(exported.body), closing.content);
+				const markdown = await submit("pilot-close-export", {
+					format: "markdown",
+				});
+				assert.equal(markdown.digest, closing.digest);
+				for (const hash of [
+					...closing.content.originalEvidence,
+					closing.content.issues[0].retests[0].evidence,
+				])
+					assert(markdown.body.includes(hash));
+				console.log(
+					JSON.stringify({
+						fixture: "I10 offline QEMU",
+						first,
+						corroboration,
+						after,
+						digest: closing.digest,
+						result: closing.content.issues[0],
+						budget: (await (await read("/api/workspace")).json()).budget,
+					}),
+				);
+			} else {
+				const { draft, digest } = await post({
+					action: "draft",
+					audit: first.audit,
+					exports: false,
+				});
+				assert.equal(draft.issues.length, 0);
+				assert(draft.coverage.passed > 0);
+				assert(draft.coverage.unconfirmed > 0);
+				const approved = await post({
+					action: "approve",
+					audit: first.audit,
+					revision: 1,
+					digest,
+					exports: false,
+				});
+				assert.match(
+					service.pilotReport(viewer, pilotId, approved.id),
+					/No confirmed issues in the sampled coverage/,
+				);
+				assert.throws(() =>
+					service.pilotReport(undefined, pilotId, approved.id),
+				);
+				await submit("pilot-effort", { key: randomUUID(), minutes: 1 });
+				const view = (await (await read("/api/workspace")).json()).pilots[0];
+				assert(view.meter.elapsed > 0);
+				assert(view.retainedEvidenceBytes > 0);
+				assert.equal(view.operatorMinutes, 1);
+				await submit("pilot-revoke");
+				assert.throws(() => service.pilotReport(viewer, pilotId, approved.id));
+				await submit("pilot-run", { key: randomUUID() }, 409);
+				console.log(
+					JSON.stringify({
+						fixture: "I09 offline QEMU",
+						first,
+						coverage: draft.coverage,
+						meter: view.meter,
+						evidenceBytes: view.retainedEvidenceBytes,
+						fixtureOperatorMinutes: view.operatorMinutes,
+						revocation: "verified",
+					}),
+				);
+			}
 		} else {
 			const first = await run(null);
 			const { audit } = first;

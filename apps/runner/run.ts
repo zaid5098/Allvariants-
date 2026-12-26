@@ -21,11 +21,20 @@ export async function runFixture(
 		usage: DatabaseSync;
 		evidence: DatabaseSync;
 		owner: Owner;
+		pilotPhase?: "corroborate" | "before" | "fixed";
 		settlePilot?: (finish: (authorized: boolean) => string) => string;
 	},
 ) {
 	const now = Date.now();
 	const { website, capture, repeat, id = randomUUID() } = options;
+	if (
+		state?.pilotPhase &&
+		(!state.settlePilot ||
+			!website ||
+			!capture ||
+			(state.pilotPhase === "corroborate") !== !!repeat)
+	)
+		throw Error("Invalid pilot fixture dispatch");
 	let pendingEvidence: string | undefined;
 	let diagnostic: string | undefined;
 	using db = state ? undefined : openState("fixture-usage");
@@ -35,7 +44,15 @@ export async function runFixture(
 		evidenceDb && evidenceStore(evidenceDb, state?.owner ?? fixtureOwner());
 	if (!state && repeat && wasPilotRun(repeat))
 		throw Error("Pilot verification cannot use a generic repeat");
-	const audit = store?.begin(id, repeat, !!state?.settlePilot);
+	const audit = store?.begin(
+		id,
+		repeat,
+		state?.settlePilot
+			? state.pilotPhase === "corroborate"
+				? "corroborate"
+				: true
+			: false,
+	);
 
 	let artifact: FixtureEvidence | undefined;
 	const usage = state?.usage ?? db;
@@ -50,6 +67,7 @@ export async function runFixture(
 			(phase) => {
 				diagnostic = phase;
 			},
+			state?.pilotPhase === "fixed",
 		),
 		Number(config.GLOBAL_DAILY_BROWSER_SECONDS) * 1000,
 	);

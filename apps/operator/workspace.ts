@@ -1,5 +1,5 @@
-import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import type { DatabaseSync } from "node:sqlite";
 import { z } from "zod";
 import { runnerConfig } from "../../packages/config/runner.js";
@@ -19,7 +19,8 @@ import { fixtureUsage } from "../../packages/persistence/reservations.js";
 import { renderReport } from "../../packages/reports/render.js";
 import { fixtureReservationMs, runFixture } from "../runner/run.js";
 import { acquisition, workflowActions } from "./acquisition.js";
-import { fixturePilots, pilotActions, type PilotPorts } from "./pilot.js";
+import { closeoutActions, closeouts } from "./closeout.js";
+import { fixturePilots, type PilotPorts, pilotActions } from "./pilot.js";
 import { operatorState } from "./state.js";
 
 const id = z.string().refine((value) => {
@@ -36,6 +37,7 @@ const fingerprint = z.string().regex(/^[a-f0-9]{64}$/);
 const actions = z.discriminatedUnion("action", [
 	...workflowActions,
 	...pilotActions,
+	...closeoutActions,
 	z.strictObject({ action: z.literal("pilot-run"), id, key: id }),
 	z.strictObject({ action: z.literal("import"), rows: z.unknown() }),
 	z.strictObject({
@@ -104,6 +106,14 @@ export function workspace(
 		actor,
 		pilotPorts,
 	);
+	const closeout = closeouts(
+		databases.operator,
+		databases.evidence,
+		owner,
+		state,
+		pilots,
+		actor,
+	);
 	const workflow = acquisition(
 		databases.operator,
 		databases.evidence,
@@ -133,16 +143,23 @@ export function workspace(
 		repeat: string | null,
 		profile: ReturnType<typeof runnerConfig.parse>,
 		pilotRun = false,
+		occurrence?: NonNullable<ReturnType<typeof closeout.job>>,
 	) {
 		const stop = new AbortController();
 		const allowed = (now: number) => {
-			const current = state.job(job);
-			return (
-				!stop.signal.aborted &&
-				current?.finished === null &&
-				current.cancelled === null &&
-				pilots.allowed(job, now)
-			);
+			try {
+				const current = state.job(job);
+				return (
+					!stop.signal.aborted &&
+					current?.finished === null &&
+					current.cancelled === null &&
+					(occurrence
+						? closeout.allowed(occurrence, now)
+						: pilots.allowed(job, now))
+				);
+			} catch {
+				return false;
+			}
 		};
 		const cancel = () => {
 			try {
@@ -173,6 +190,7 @@ export function workspace(
 					{
 						...databases,
 						owner,
+						pilotPhase: occurrence?.mode,
 						settlePilot: pilotRun
 							? (finish) => {
 									pilots.observe();
@@ -230,7 +248,10 @@ export function workspace(
 				jobs: state.jobs(),
 				blocked: capacity(),
 				budget: usage(),
-				pilots: pilots.list().map((value) => pilots.status(value, now)),
+				pilots: pilots.list().map((value) => ({
+					...pilots.status(value, now),
+					closeout: closeout.summary(value),
+				})),
 				fixture: {
 					policy: "i03-v1",
 					method: "GET",
@@ -243,7 +264,14 @@ export function workspace(
 		},
 		audit(value: string) {
 			const view = audit(value);
+			const pilotId = pilots.reservation(value)?.pilot;
+			const pilot = pilotId && pilots.status(pilotId, pilots.observe());
 			return {
+				pilot: pilot && {
+					id: pilot.id,
+					active: pilot.state === "fixture-active",
+					closedReport: closeout.summary(pilot.id).report,
+				},
 				audit: view.audit,
 				revision: view.revision,
 				attempts: view.attempts,
@@ -265,6 +293,7 @@ export function workspace(
 				reviews: view.reviews,
 				repeat:
 					!pilots.reservation(value) &&
+					!closeout.job(value) &&
 					view.attempts.length === 1 &&
 					view.findings.some(
 						(item) => item.state === "candidate" && item.check !== "UI-02",
@@ -276,6 +305,8 @@ export function workspace(
 							id: key,
 							available: true,
 							exports: stored.content.exportsAllowed,
+							digest: stored.contentDigest,
+							targets: stored.content.issues.map((issue) => issue.target),
 							expires: stored.content.expiresAt,
 						};
 					} catch {
@@ -320,7 +351,11 @@ export function workspace(
 					return pilots.action(request);
 				case "pilot-revoke": {
 					const result = pilots.action(request);
-					if (running && pilots.reservation(running.id)?.pilot === request.id)
+					if (
+						running &&
+						(pilots.reservation(running.id)?.pilot ??
+							closeout.job(running.id)?.pilot) === request.id
+					)
 						running.stop.abort();
 					return result;
 				}
@@ -345,14 +380,61 @@ export function workspace(
 					return state.job(key);
 				}
 
+				case "pilot-corroborate":
+				case "pilot-retest": {
+					const { key } = request;
+					pilots.observe();
+					const existing = closeout.job(key);
+					if (existing) {
+						closeout.replay(existing, request);
+						return state.job(key);
+					}
+					const repeat =
+						request.action === "pilot-corroborate"
+							? (pilots.baseline(request.id) ?? null)
+							: null;
+					const accepted = state.start(key, repeat, () => {
+						if (!config.success || capacity())
+							throw Error("Fixture execution unavailable");
+						closeout.reserve(request, pilots.clock());
+					});
+					const occurrence = closeout.job(key);
+					if (!occurrence) throw Error("Fixture job key conflict");
+					closeout.replay(occurrence, request);
+					if (accepted && config.success)
+						launch(key, occurrence.repeat_of, config.data, true, occurrence);
+					return state.job(key);
+				}
+				case "pilot-close-draft":
+					pilots.observe();
+					return state.transaction(() =>
+						closeout.draft(request.id, request.report),
+					);
+				case "pilot-close":
+					pilots.observe();
+					return state.transaction(() =>
+						closeout.close(
+							request.id,
+							request.report,
+							request.digest,
+							pilots.clock(),
+						),
+					);
+				case "pilot-close-export":
+					pilots.observe();
+					return state.transaction(() =>
+						closeout.export(request.id, request.format),
+					);
+
 				case "run": {
 					const { key, repeat } = request;
-					if (pilots.reservation(key)) throw Error("Fixture job key conflict");
+					if (pilots.reservation(key) || closeout.job(key))
+						throw Error("Fixture job key conflict");
 					const accepted = state.start(key, repeat, () => {
 						if (!config.success || capacity())
 							throw Error("Fixture execution unavailable");
 						if (repeat) {
-							if (pilots.reservation(repeat))
+							if (pilots.reservation(repeat) || closeout.job(repeat))
 								throw Error("Pilot verification cannot use a generic repeat");
 							const view = audit(repeat);
 							if (
@@ -380,8 +462,10 @@ export function workspace(
 					const { audit, revision, target, sequence, decision, reason } =
 						request;
 					const args = [audit, revision, target, sequence] as const;
-					if (decision === "revoke") evidence.revoke(...args, actor, reason);
-					else evidence.review(...args, decision, actor, reason);
+					state.transaction(() => {
+						if (decision === "revoke") evidence.revoke(...args, actor, reason);
+						else evidence.review(...args, decision, actor, reason);
+					});
 					return { ok: true };
 				}
 				case "draft":
@@ -406,9 +490,11 @@ export function workspace(
 				case "acquisition-suppress":
 					return workflow.action(request);
 				case "revoke":
-					if (!report.revoke(request.report, actor))
-						throw Error("Report unavailable");
-					return { ok: true };
+					return state.transaction(() => {
+						if (!report.revoke(request.report, actor))
+							throw Error("Report unavailable");
+						return { ok: true };
+					});
 			}
 		},
 		async stop() {

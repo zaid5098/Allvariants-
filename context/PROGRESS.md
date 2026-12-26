@@ -1,8 +1,24 @@
 # Allvariant — Progress and Milestone Register
 
-**Version:** 1.18 | **Stage:** I09 fixture pilot
+**Version:** 1.20 | **Stage:** I10 fixture pilot closeout
 
 ## Current status
+
+## I10 fixture retest and closeout
+
+**LOCAL FINAL REVIEW PASSED** · Branch `i10/fixture-closeout` from merged `c4a232d` (PR #11). D084 covers AV-B05/B07/B08 and T-B03 with P09/P12/P26/P27/P28 and the remediation handoff.
+
+- Explicit corroboration stays on the original audit for I04 confirmation. A retest after approval is a new audit bound to the original assertion, approval digest, scope and fixed fixture build. All captures use the same existing hard reservation and isolation controls. A pending job and conflicting replay cannot change the approved source or start an alternate repeat.
+- The comparison preserves unresolved, resolved, reopened and inconclusive results, including the original evidence hashes and separate retest lineage. Closeout lists agreed and observed coverage, limits and next steps. The exact approved closeout revokes pilot execution and viewing and drops the local credential reference. Operator export revalidates source approval and evidence. Real credential rotation, end-user delivery and scheduled deletion remain gated.
+- The first live comparison showed that the two fresh baseline guest archives had different hashes. Their policy digest matched. The guest archive now normalizes timestamps, device and inode metadata, and member ordering so compatible captures can use the same runtime fingerprint. A later run reached guest preflight success but failed the host evidence check when concurrent HTTP handlers interleaved serial markers. The guest now writes each marker atomically, with the same host verification requirements.
+- The integration regression exercises incompatible captures and timeout, before/after/reopened assertions, wrong scope and source, idempotent replay, budget exhaustion, stale closeout approval, source revocation and observed expiry while a retest is running. The retest and I09 pilot integration files passed all five cases. The operator UI uses the existing authenticated workspace. Browser layout and assistive-technology checks for the new controls were not performed.
+
+- Final `pnpm verify:i10` exited 0 on `e6429cc`. Source scan, lint and boundaries, format, typecheck, build, 100 TypeScript tests, 13 Python security tests, and the disabled-runner smoke all passed. The same command completed three fresh offline guests. Audit `6882adb0-7a6c-413e-94cd-e26639ff84f6` and its independent corroboration observed HTTP 404. Retest `8336c371-fc37-4e89-8e75-f9363875f5fe` observed HTTP 200 with a matching runtime fingerprint and resolved the single reviewed assertion.
+- Both closeout formats matched digest `fcdd9e02e137b0913ff44f4e4483954025ed169601a09667569b68bf7ea618b6` and contained the original and retest evidence lineage. The verifier rejected a stale approval digest and denied new execution and viewer access after close. The three accepted runs settled 429,982 host ms and left zero open reservations or temporary guests. I11 is unstarted.
+
+### I10 final review
+
+- D085 records the review of environment fingerprints, atomic serial records, verified lineage, scope, expiry, cancellation, and closeout. Added coverage that a manually cancelled fixed-build retest yields an inconclusive closeout entry with no evidence. The final local suite passed 101 TypeScript and 13 Python tests. Reused the successful three-guest run because the final changes affect tests and documentation only.
 
 ## I09 fixture pilot
 
@@ -256,11 +272,11 @@ Reviewed against P17–P19, P27/P28, P31/P32 and K03. Fixed seed rollback on fix
 | I01 / CI | Confirm included runner minutes, hard spend ceiling, permissions and approval before hosted CI use. Local suites remain available. |
 | I02 / runtime parity (I07) | Prove deny-by-default network and redirect controls, non-root sandbox, cancellation and resource ceilings on the selected runtime. The current QEMU fixture is local; investigate intermittent Chromium startup before relying on hosted operation. |
 | I04–I05 / evidence release (I07) | Before screenshot display/export prove visual redaction, metadata stripping, safe encoding and recorded review. Preserve structured evidence expiry, revision checks and revocation. |
-| I06 / P33 / I09 usability | Complete narrow viewport, keyboard, zoom and assistive-technology coverage where open. P33 hosted identity waits for I07; individual admin actions depend on owning service and explicit authorization. |
+| I06 / P33 / I09 / I10 usability | Complete narrow viewport, keyboard, zoom and assistive-technology coverage where open. P33 hosted identity waits for I07; individual admin actions depend on owning service and explicit authorization. |
 | I07 / hosted R2 | Verify selected provider identity/MFA, role and tenant checks, transport, secure storage, grant and named-recipient access, redaction, adapter parity, isolated execution, restore/rollback and revocation/tombstone reconciliation, contractual retention and provider backup aging, approved terms and measured hard cost caps. Keep external publication blocked. |
 | I08 / external acquisition | Recover or independently verify the missing validation and source ledger before relying on their claims. Complete legal/source/permission, named target scope and hosted R2 readiness, sender identity, supported opt-out, recipient and outreach approval. Authorize each external activity separately. |
 | I09 / paid pilot | Recover and approve the structured catalog before enforcing paid entitlements. Verify entity, jurisdiction, tax and privacy readiness, signed agreements and asset authority, exact permitted scope, real manual invoice and trusted payment verification and reconciliation (including withdrawal/reversal, disputes and refunds), approved credential storage, emergency revocation, and measured cost/effort against commercial limits. Require applicable hosted R2 and runtime gates before real customer delivery or testing. |
-| I10 / pilot close | Verify independent retest and evidence lineage, handling of inconclusive results, closing report, access and test-credential revocation, and scoped expiry and cleanup before promising closeout. |
+| I10 / external pilot close | Fixture-local retest, closeout, access revocation and credential reference cleanup are implemented. Before real closeout verify customer delivery, provider credential rotation, agreed retention/deletion, customer-specific scope and contracts, and the applicable hosted R2 gates. I11 must verify scheduled retention, restore reconciliation and recovery before recurring or hosted use. |
 | I12 / recurring portal | Reconcile approved catalog and recurring entitlements, production identity, portal roles, offboarding and deletion before recurring customer access. Reuse I07 and I11 publication, retention and restore gates. |
 | I11 | Verify scheduled purge and backup drills, queue/lease recovery, meter reconciliation and rollback on the approved runtime, including pilot expiry and revocation reconciliation after restore before recurring operation. Verify an explicitly authorized cadence subset before any I09 pilot that promises it. |
 | I13 / conditional P14 | Recover research evidence or replace it with verified sources before commercial or benchmark claims. Runtime prompts and paid AI remain conditional and separately approved. |

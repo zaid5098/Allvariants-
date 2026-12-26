@@ -136,6 +136,8 @@ export function fixturePilots(
 	const observe = () => {
 		const now = clock();
 		persist.run(scope, now);
+		db.prepare(`UPDATE i09_pilot SET secret_ref=NULL WHERE scope=? AND secret_ref IS NOT NULL
+ AND (revoked IS NOT NULL OR ends<=? OR auth_end<=?)`).run(scope, now, now);
 		return clock();
 	};
 	const report = reports(evidence, owner, clock);
@@ -312,7 +314,7 @@ export function fixturePilots(
 				case "pilot-revoke":
 					if (pilot.revoked !== null) return { ok: true };
 					db.prepare(
-						"UPDATE i09_pilot SET revoked=? WHERE scope=? AND id=?",
+						"UPDATE i09_pilot SET revoked=?,secret_ref=NULL WHERE scope=? AND id=?",
 					).run(now, scope, pilot.id);
 					break;
 				case "pilot-effort": {
@@ -371,6 +373,27 @@ export function fixturePilots(
 				now,
 			);
 			record(pilot.id, "fixture-verification-reserved", now);
+		},
+		requireActive(pilotId: string, now: number, duration = 0) {
+			const pilot = requirePilot(pilotId);
+			if (!active(pilot, now) || (pilot.ends ?? 0) - now < duration)
+				throw Error("Fixture pilot unavailable");
+			return pilot.authorization;
+		},
+		close(pilotId: string, now: number) {
+			requirePilot(pilotId);
+			db.prepare(
+				"UPDATE i09_pilot SET revoked=?,secret_ref=NULL WHERE scope=? AND id=? AND revoked IS NULL",
+			).run(now, scope, pilotId);
+			record(pilotId, "fixture-closeout", now);
+		},
+		baseline(pilotId: string) {
+			requirePilot(pilotId);
+			return forPilot(pilotId)?.run;
+		},
+		requireStarted(pilotId: string) {
+			if (requirePilot(pilotId).started === null)
+				throw Error("Pilot never started");
 		},
 		allowed(runId: string, now: number) {
 			const row = reservation(runId);

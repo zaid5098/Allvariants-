@@ -46,19 +46,32 @@ class GuestTests(unittest.TestCase):
     def test_website_routes_use_the_same_gate_and_reservation_lock(self):
         original = Path.read_text
 
-        def read(path, *args, **kwargs):
-            if str(path) == "/proc/cmdline":
-                return "avfixture=1 avwebsite=1"
-            return original(path, *args, **kwargs)
+        def load(flags):
+            def read(path, *args, **kwargs):
+                if str(path) == "/proc/cmdline":
+                    return "avfixture=1 avwebsite=1 " + flags
+                return original(path, *args, **kwargs)
 
-        with patch.object(Path, "read_text", read):
-            guest = runpy.run_path(str(GUEST))
-        self.assertEqual(len(guest["paths"]), 13)
-        authority = "127.0.0.1:8080"
-        self.assertFalse(guest["reserve"]("/healthy", authority))
-        self.assertTrue(guest["failure"].is_set())
-        guest["release"].set()
-        self.assertFalse(guest["reserve"]("/healthy", authority))
+            with patch.object(Path, "read_text", read):
+                return runpy.run_path(str(GUEST))
+
+        baseline, fixed = load(""), load("avfixed=1")
+        self.assertEqual(len(baseline["paths"]), 13)
+        self.assertEqual(baseline["paths"], fixed["paths"])
+        expected = {**baseline["website_responses"], "/missing": 200, "/missing-image": 200}
+        self.assertEqual(fixed["website_responses"], expected)
+        for guest in (baseline, fixed):
+            authority = "127.0.0.1:8080"
+            self.assertFalse(guest["reserve"]("/healthy", authority))
+            self.assertTrue(guest["failure"].is_set())
+            guest["release"].set()
+            self.assertFalse(guest["reserve"]("/healthy", authority))
+
+    def test_fixture_serial_record_uses_one_write(self):
+        with patch("os.write") as write:
+            self.guest["emit"]("GET 8080 /missing")
+        write.assert_called_once()
+        self.assertEqual(write.call_args.args[1], b"GET 8080 /missing\n")
 
     def test_wrong_order(self):
         self.guest["release"].set()

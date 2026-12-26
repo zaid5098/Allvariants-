@@ -1,12 +1,12 @@
 # Allvariant — Progress and Milestone Register
 
-**Version:** 1.17 | **Stage:** I09 fixture pilot
+**Version:** 1.18 | **Stage:** I09 fixture pilot
 
 ## Current status
 
 ## I09 fixture pilot
 
-**VERIFIED_AWAITING_REVIEW** · Branch `i09/fixture-pilot` from merged `6bfce62` (PR #10). D082 covers AV-B01–B04/B06, P12/P17/P18/P27, K02–K06 and L01/L02/L04.
+**LOCAL FINAL REVIEW PASSED · PAID PILOT GATED** · Branch `i09/fixture-pilot` from merged `6bfce62` (PR #10). D082 covers AV-B01–B04/B06, P12/P17/P18/P27, K02–K06 and L01/L02/L04.
 
 - The operator workspace records synthetic quote and agreement references, an invoice due date, bounded receipt amounts and independently expiring testing authorization. Payment, scope and explicit activation are separate. Pilot state and journal are scoped to tenant, project and property. The seven-day fixture clock starts on activation. The only permitted recipe is the fixed offline guest GET journey. Credential references fail closed without an approved fixture reference check.
 - Pilot dispatch atomically reserves its one internal verification alongside the operator job. Existing I02 safeguards and host time limits apply. Scope is checked before dispatch, while running and before retaining successful evidence. The customer-view contract has no HTTP endpoint and requires an injected scoped verifier, active pilot and the exact current approved I05 report from the pilot run. Reports reuse the existing safe HTML renderer.
@@ -14,6 +14,13 @@
 - The live QEMU stage, `node --env-file=db/seeds/runner.env scripts/verify-operator.mjs --pilot`, exited 0. Audit `2aef950b-2dd4-4c86-9e04-d2dad400b4e9` recorded 208,005 settled host ms against 710,000 reserved and 1,148 retained evidence bytes. The usage ledger showed no open reservations and no temporary QEMU guest directory remained. The operator entered one synthetic effort minute. Coverage was four passed, one blocked, one inconclusive, three skipped or inapplicable and three unconfirmed signals. Zero findings were confirmed. The authorized fixture viewer saw the reviewed report. Anonymous access, extra pilot dispatch and access after revocation were denied.
 - Shared Chrome at 1200 CSS px verified keyboard submission of the labeled quote form and disabled activation without payment and authorization. Page content fit the viewport. Narrow viewport, full keyboard workflow and assistive-technology checks remain open.
 - The recorded trial measurements apply to the fixture only. No real customer identity, legal document, payment processor, secret provider, external site, outreach or hosted publication was exercised. I10 closeout and independent retest, I11 scheduled operations and I12 recurring portal controls remain gated.
+
+### I09 final review
+
+- [PR #11](https://github.com/zaid5098/Allvariants-/pull/11) and D083 record the review against AV-B01–B04/B06. Code commit `2940c60` binds receipts to an immutable invoice, keeps observed expiry durable through reopen, gates terminal evidence writes and private views on current scope, and denies generic repeats through the standalone evidence path.
+- Regressions cover mismatched invoices, duplicate references across invoices, conflicting amounts, activation replay without extension, scope and project boundaries, clock rollback after observed expiry, quota and job replay, queued revocation, and a stale success after running revocation. The local stage passed with 97 TypeScript and 12 Python tests plus scan, lint, format, typecheck, build and disabled-runner smoke.
+- Final `pnpm verify:i09` exited 0. The live verifier submitted duplicate receipts concurrently, rejected a mismatched invoice, required independent scope after full payment, and denied anonymous and revoked access. Audit `ffac1977-e91f-4f61-a72e-abebbef538d2` settled 152,637 host ms against 710,000 reserved, retained 1,148 evidence bytes and left zero open reservations or guest processes. The approved report recorded four passes, one blocked, one inconclusive, three skipped, three unconfirmed signals and zero confirmed findings. GitHub reported no required checks, and the manual hosted workflow was not dispatched.
+- Earlier browser evidence covers quote submission and activation guards at 1200 CSS px. Narrow viewport, full keyboard workflow and assistive technology remain open. No hosted or provider workflow was exercised. I10 closeout and independent retest require a separate start.
 
 ## I08 fixture acquisition rehearsal
 
@@ -252,10 +259,10 @@ Reviewed against P17–P19, P27/P28, P31/P32 and K03. Fixed seed rollback on fix
 | I06 / P33 / I09 usability | Complete narrow viewport, keyboard, zoom and assistive-technology coverage where open. P33 hosted identity waits for I07; individual admin actions depend on owning service and explicit authorization. |
 | I07 / hosted R2 | Verify selected provider identity/MFA, role and tenant checks, transport, secure storage, grant and named-recipient access, redaction, adapter parity, isolated execution, restore/rollback and revocation/tombstone reconciliation, contractual retention and provider backup aging, approved terms and measured hard cost caps. Keep external publication blocked. |
 | I08 / external acquisition | Recover or independently verify the missing validation and source ledger before relying on their claims. Complete legal/source/permission, named target scope and hosted R2 readiness, sender identity, supported opt-out, recipient and outreach approval. Authorize each external activity separately. |
-| I09 / paid pilot | Recover and approve the structured catalog before enforcing paid entitlements. Verify entity, jurisdiction, tax and privacy readiness, signed agreements and asset authority, exact permitted scope, real manual invoice and payment verification, approved credential storage, emergency revocation, and measured cost/effort against commercial limits. Require applicable hosted R2 and runtime gates before real customer delivery or testing. |
+| I09 / paid pilot | Recover and approve the structured catalog before enforcing paid entitlements. Verify entity, jurisdiction, tax and privacy readiness, signed agreements and asset authority, exact permitted scope, real manual invoice and trusted payment verification and reconciliation (including withdrawal/reversal, disputes and refunds), approved credential storage, emergency revocation, and measured cost/effort against commercial limits. Require applicable hosted R2 and runtime gates before real customer delivery or testing. |
 | I10 / pilot close | Verify independent retest and evidence lineage, handling of inconclusive results, closing report, access and test-credential revocation, and scoped expiry and cleanup before promising closeout. |
 | I12 / recurring portal | Reconcile approved catalog and recurring entitlements, production identity, portal roles, offboarding and deletion before recurring customer access. Reuse I07 and I11 publication, retention and restore gates. |
-| I11 | Verify scheduled purge and backup drills, queue/lease recovery, meter reconciliation and rollback on the approved runtime before recurring operation. Verify an explicitly authorized cadence subset before any I09 pilot that promises it. |
+| I11 | Verify scheduled purge and backup drills, queue/lease recovery, meter reconciliation and rollback on the approved runtime, including pilot expiry and revocation reconciliation after restore before recurring operation. Verify an explicitly authorized cadence subset before any I09 pilot that promises it. |
 | I13 / conditional P14 | Recover research evidence or replace it with verified sources before commercial or benchmark claims. Runtime prompts and paid AI remain conditional and separately approved. |
 | I01–I13 where applicable | Recover missing expanded task briefs and universal guidance if a material scope question cannot be resolved by tracked specs and P32. |
 

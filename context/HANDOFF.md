@@ -1,10 +1,10 @@
-# Allvariant — Current handoff V17
+# Allvariant — Current handoff V18
 
-**I00 accepted · I01–I08 and P33 merged · I09 fixture implementation ready for review**
+**I00 accepted · I01–I08 and P33 merged · I09 fixture final review passed**
 
-I09 is on `i09/fixture-pilot` from merged `6bfce62` (PR #10). See [D082](DECISIONS.md#d082--i09-fixture-pilot-commercial-boundaries), the [I09 verification record](PROGRESS.md#i09-fixture-pilot) and the [blocker map](PROGRESS.md#deferred-blockers-by-milestone). The local operator can record a synthetic agreement, quote, invoice and receipts. Explicit activation requires full payment and separate valid scope. The fixture permit allows one budgeted offline verification and an authorized in-process view of the exact approved report while scope and evidence remain valid.
+I09 is reviewed in [PR #11](https://github.com/zaid5098/Allvariants-/pull/11), based on merged `6bfce62`. See [D082](DECISIONS.md#d082--i09-fixture-pilot-commercial-boundaries), [D083](DECISIONS.md#d083--i09-final-local-security-review), the [I09 verification record](PROGRESS.md#i09-fixture-pilot) and the [blocker map](PROGRESS.md#deferred-blockers-by-milestone). The local operator can record a synthetic agreement, quote, invoice and receipts. Explicit activation requires full payment and separate valid scope. The fixture permit allows one budgeted offline verification and an authorized in-process view of the exact approved report while scope and evidence remain valid.
 
-The final local suite and the live QEMU verifier stage of `pnpm verify:i09` passed. Review the I09 branch before merging or starting I10. Real paid activation remains blocked on the catalog, agreements, jurisdiction and tax review, verified manual payment, signed testing authority, operational readiness and applicable hosted R2 gates.
+The final review verifies invoice binding and receipt replay, durable observed expiry, cancellation and revocation at evidence completion, and alternate repeat denial. Final `pnpm verify:i09` passed, including the offline QEMU acceptance run. I10 is the next fixture-local milestone after the I09 merge and separate authorization. Real paid activation remains blocked on the catalog, agreements, jurisdiction and tax review, verified manual payment, signed testing authority, operational readiness and applicable hosted R2 gates.
 
 ## Start here
 

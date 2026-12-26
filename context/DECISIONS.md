@@ -297,3 +297,11 @@ Use the existing local operator and tenant/project/property scope for synthetic 
 Keep the fixture seed's zero customer-requested runs. One internal verification per pilot is reserved with the scoped operator job and uses the existing I02 sandbox, network controls and usage budget. The generic repeat path cannot run a pilot audit. Revocation and expiry deny dispatch and access and cancel active work. The in-process customer-view contract requires a trusted scoped caller and the exact current approved report from the pilot verification. No new public route, billing integration or paid pricing values.
 
 Record measured host time and retained evidence bytes separately from fixture-entered operator effort. Treat the structured catalog, real payment and legal readiness, signed written authority, production credential storage, identity, publication, and verified security and cost ceilings as paid pilot release gates. I10 owns independent retest and closeout, I11 owns durable scheduling and restore, and I12 owns recurring portal and entitlement controls.
+
+## D083 — I09 final local security review
+
+Require each fixture receipt submission to identify the recorded invoice. The quote and invoice remain immutable. Replaying the same receipt against that invoice with the same amount is idempotent. Conflicting amounts, mismatched invoices, reuse on another invoice and totals above the quote are rejected. Payment reconciliation conveys no scope authority.
+
+Persist the last observed time by fixture scope in the local operator ledger so restarting against that ledger cannot undo observed expiry. Use the existing operator transaction to serialize pilot evidence completion and customer-view permission checks against persisted revocation and cancellation. Require a verified owned job for the approved report view. Keep the pilot binding with the evidence so standalone and operator repeat paths both deny pilot audits. The local standalone command also checks the operator reservation for pre-marker fixture audits.
+
+Preserve D082's commercial, legal, tax, isolation and hosted R2 gates. Provider receipts, reversals, disputes, credits and scheduled monitoring require separate approved scope and evidence. Restore of pilot state must reconcile expiry and revocations before reopening access under I11.

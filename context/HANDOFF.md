@@ -1,16 +1,16 @@
-# Allvariant — Current handoff V18
+# Allvariant — Current handoff V19
 
-**I00 accepted · I01–I08 and P33 merged · I09 fixture final review passed**
+**I00 accepted · I01–I09 and P33 merged · I10 fixture closeout ready for review**
 
-I09 is reviewed in [PR #11](https://github.com/zaid5098/Allvariants-/pull/11), based on merged `6bfce62`. See [D082](DECISIONS.md#d082--i09-fixture-pilot-commercial-boundaries), [D083](DECISIONS.md#d083--i09-final-local-security-review), the [I09 verification record](PROGRESS.md#i09-fixture-pilot) and the [blocker map](PROGRESS.md#deferred-blockers-by-milestone). The local operator can record a synthetic agreement, quote, invoice and receipts. Explicit activation requires full payment and separate valid scope. The fixture permit allows one budgeted offline verification and an authorized in-process view of the exact approved report while scope and evidence remain valid.
+I10 is on `i10/fixture-closeout` from merged `c4a232d` ([PR #11](https://github.com/zaid5098/Allvariants-/pull/11)). See [D084](DECISIONS.md#d084--i10-scoped-fixture-retest-and-closeout), [I10 verification](PROGRESS.md#i10-fixture-retest-and-closeout) and the [blocker map](PROGRESS.md#deferred-blockers-by-milestone).
 
-The final review verifies invoice binding and receipt replay, durable observed expiry, cancellation and revocation at evidence completion, and alternate repeat denial. Final `pnpm verify:i09` passed, including the offline QEMU acceptance run. I10 is the next fixture-local milestone after the I09 merge and separate authorization. Real paid activation remains blocked on the catalog, agreements, jurisdiction and tax review, verified manual payment, signed testing authority, operational readiness and applicable hosted R2 gates.
+The operator can corroborate a pilot candidate, approve a verified finding, request a fresh authorized retest and review the original and retest evidence together. Exact-digest closeout revokes pilot viewer and execution access. Operator exports remain subject to evidence expiry and source approval. Final `pnpm verify:i10` passed with 100 TypeScript tests, 13 Python security tests, and an offline QEMU failure, corroboration and fixed-build retest. Stop for final review before merging or starting I11.
 
 ## Start here
 
 - The cloud Git checkout contains the 65 supplied Markdown documents in their specified locations, plus safe root configuration templates. P33 is registered as a supplemental founder administration proposal. D062 records its place in the roadmap.
 - Restoration commit `bec6f6f` is in [PR #1](https://github.com/zaid5098/Allvariants-/pull/1). The GitHub tree matched every committed path, file mode and blob ID.
-- The founder accepted I00. See [progress](PROGRESS.md#i00-preflight--accepted) for the evidence and [deferred blockers by milestone](PROGRESS.md#deferred-blockers-by-milestone). I10–I13 remain unstarted.
+- The founder accepted I00. See [progress](PROGRESS.md#i00-preflight--accepted) for the evidence and [deferred blockers by milestone](PROGRESS.md#deferred-blockers-by-milestone). I11–I13 remain unstarted.
 - Load root AGENTS, this section, the applicable current decisions and one [task route](TASK_ROUTES.md). Open only the matching P31/P32 sections and linked domain contracts. Skip archived handoffs for current instructions.
 
 ## Product direction and constraints
